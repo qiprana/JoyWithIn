@@ -53,5 +53,5 @@ function selectEmotionSection(section){
 }
 document.querySelectorAll('[data-emotion-section]').forEach(b=>b.addEventListener('click',()=>selectEmotionSection(b.dataset.emotionSection)));
 renderChips();renderPrompts();renderLibrary();renderHistory();
-selectEmotionSection('library');
+selectEmotionSection(location.hash==='#release'?'checkin':'library');
 })();
