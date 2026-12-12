@@ -43,3 +43,32 @@
 #drEmotionLibrary .em-prompt-controls{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
 #drEmotionLibrary .em-prompt-controls .dr-action{font-size:.9rem;padding:6px 12px}
 @media(max-width:760px){#drEmotionLibrary .em-lesson{grid-template-columns:1fr}}
+
+
+/* JoyWithIn: emotion reader aligned with the shared sage/ivory practice theme. */
+#dailyReflections #drEmotions,#dailyReflections #drEmotionLibrary{max-width:100%;width:100%;box-sizing:border-box}
+#dailyReflections #emLibraryDetail{grid-template-columns:minmax(160px,210px) minmax(0,1fr);gap:16px;align-items:start}
+#dailyReflections #emLibraryDetail[hidden]{display:none!important}
+#dailyReflections #emLibraryTitles{position:sticky;top:100px;max-height:calc(100vh - 120px);overflow-y:auto;gap:3px;padding:8px;background:#f5faef;border-color:var(--aj-line);border-radius:12px}
+#dailyReflections #emLibraryTitles .dr-title{min-height:44px;padding:8px 12px;font:500 1rem/1.35 Georgia,serif;color:var(--aj-ink);border:1px solid transparent;border-radius:8px}
+#dailyReflections #emLibraryTitles .dr-title:hover{background:#edf5e8}
+#dailyReflections #emLibraryTitles .dr-title[aria-current=true]{background:var(--aj-sage);border-color:#89ae83;color:var(--aj-ink);box-shadow:none;font-weight:700}
+#dailyReflections #emLibraryTitles .dr-title:focus-visible{outline:2px solid var(--aj-green);outline-offset:-2px}
+#dailyReflections #emLibraryReader{min-width:0}
+#dailyReflections #emLibraryReader .dr-card{padding:clamp(16px,2.3vw,28px);gap:12px}
+#dailyReflections #emLibraryReader .em-intro{max-width:65ch;margin:0 auto 4px;font-size:1.05rem;line-height:1.6}
+#dailyReflections #emLibraryReader .em-lesson{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#dailyReflections #emLibraryReader .em-lesson-part{padding:14px;background:#f5faef;border:1px solid var(--aj-line);border-radius:10px}
+#dailyReflections #emLibraryReader .em-lesson-part h3{font-size:1rem;line-height:1.4;margin-bottom:7px}
+#dailyReflections #emLibraryReader .em-lesson-part p{font-size:1rem;line-height:1.6}
+#dailyReflections #emLibraryReader .em-reflection-heading{font-size:1.1rem;margin:8px 0 0}
+#dailyReflections #emLibraryReader .dr-question{background:#fffefa;border-color:var(--aj-line);border-top-color:#8eb685;padding:clamp(20px,3vw,32px) 16px;min-height:0;font-size:clamp(1.2rem,2vw,1.55rem);line-height:1.5}
+#dailyReflections #emLibraryReader .em-prompt-controls{margin:0;color:var(--aj-text)}
+#dailyReflections #emLibraryReader .dr-action,#dailyReflections #emLibraryReader .em-back-link{color:var(--aj-green);border-color:#b8d0b3}
+#dailyReflections #emLibraryReader textarea{font-size:1rem;line-height:1.6;min-height:120px}
+#dailyReflections #drEmotionLibrary .em-overview-card{background:#f5faef;border-color:var(--aj-line);color:var(--aj-ink)}
+#dailyReflections #drEmotionLibrary .em-overview-card p,#dailyReflections #drEmotionLibrary .em-learning-principles{color:var(--aj-text)}
+#dailyReflections #drEmotionLibrary .em-learning-principles{border-color:var(--aj-line)}
+#dailyReflections #drEmotionLibrary .em-learning-principles strong{color:var(--aj-green)}
+@media(max-width:1050px){#dailyReflections #emLibraryReader .em-lesson{grid-template-columns:1fr}#dailyReflections #emLibraryReader .em-lesson-part{padding:12px 14px}}
+@media(max-width:760px){#dailyReflections #emLibraryDetail{grid-template-columns:1fr;gap:10px}#dailyReflections #emLibraryTitles{position:static;display:flex;max-height:none;overflow-x:auto;padding:6px}#dailyReflections #emLibraryTitles .dr-title{width:auto;flex:0 0 auto;white-space:nowrap}#dailyReflections #emLibraryReader .dr-card{padding:16px 12px}}
