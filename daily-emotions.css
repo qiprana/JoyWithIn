@@ -72,3 +72,10 @@
 #dailyReflections #drEmotionLibrary .em-learning-principles strong{color:var(--aj-green)}
 @media(max-width:1050px){#dailyReflections #emLibraryReader .em-lesson{grid-template-columns:1fr}#dailyReflections #emLibraryReader .em-lesson-part{padding:12px 14px}}
 @media(max-width:760px){#dailyReflections #emLibraryDetail{grid-template-columns:1fr;gap:10px}#dailyReflections #emLibraryTitles{position:static;display:flex;max-height:none;overflow-x:auto;padding:6px}#dailyReflections #emLibraryTitles .dr-title{width:auto;flex:0 0 auto;white-space:nowrap}#dailyReflections #emLibraryReader .dr-card{padding:16px 12px}}
+
+#dailyReflections .em-guided-prompts{border-color:var(--aj-line);max-width:760px;margin:12px auto 0;padding:16px 0}
+#dailyReflections .em-guided-prompts label{color:var(--aj-ink)}
+#dailyReflections .em-guided-prompts ul{padding-left:1.3em;color:var(--aj-ink);line-height:1.7;margin:10px 0 18px}
+#dailyReflections #emFocus{min-height:44px;padding:8px 14px;color:var(--aj-ink);background:#fffefa;border-color:var(--aj-line)}
+#dailyReflections #emReflection{min-height:180px;line-height:1.6;margin:8px 0}
+#dailyReflections #emFlush{color:var(--aj-green);border-color:#b8d0b3;background:#f5faef;min-height:44px}
