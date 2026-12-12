@@ -13,7 +13,7 @@ const $=id=>document.getElementById(id);
 function node(tag,cls,text){const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el;}
 function hash(text){let h=2166136261;for(let i=0;i<text.length;i++){h^=text.charCodeAt(i);h=Math.imul(h,16777619);}return (h>>>0).toString(36);}
 const items=questions.map(([title,question])=>({title,question,id:'contemplation-'+hash(question)}));
-let selected=0,view='panel',mode='journey',journeyDay=0,journeyView='panel',collection='deep';const drafts=new Map();
+let selected=0,view='panel',mode=({'#reflect':'explore','#release':'emotions','#journal':'write'}[location.hash]||'journey'),journeyDay=0,journeyView='panel',collection='deep';const drafts=new Map();
 function read(){const raw=localStorage.getItem(key);const data=raw?JSON.parse(raw):[];if(!Array.isArray(data))throw Error('Invalid notes');return data;}
 function write(fn){const next=fn(read());localStorage.setItem(key,JSON.stringify(next));}
 function button(text,fn,primary=false){const b=node('button','dr-action'+(primary?' dr-primary':''),text);b.type='button';b.addEventListener('click',fn);return b;}
