@@ -1,0 +1,21 @@
+name: Import preserved JoyWithIn source
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Copy pinned source snapshot
+        run: |
+          git clone --depth 1 --branch joywithin https://github.com/qiprana/InnerDivine.git /tmp/joywithin-source
+          test "$(git -C /tmp/joywithin-source rev-parse HEAD)" = 2988cc9fb2fbe586225ee4cd106e4b8a9c5d2c41
+          rsync -a --exclude=/.git --exclude=/.github --exclude=/CNAME /tmp/joywithin-source/ ./
+          test -f index.html
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add .
+          git diff --cached --quiet || git commit -m 'Import preserved JoyWithIn source snapshot'
+          git push origin HEAD:main
