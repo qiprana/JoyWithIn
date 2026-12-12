@@ -1,0 +1,527 @@
+/* InnerDivine Daily Practice: one cohesive layout for journey, exploration and writing. */
+:root{--id-ink:#4f3d4d;--id-plum:#61455b;--id-gold:#b38b4d;--id-border:#e7ddd7;--id-muted:#867482;--id-paper:#fffdf9;--id-cream:#faf6f1;--id-nav-top:var(--id-global-nav-height,76px)}
+body{overflow-x:hidden}
+
+
+
+
+
+.daily-shell{width:100%;max-width:none;margin:0 auto 58px!important;padding:0 clamp(18px,1.6vw,30px)!important;box-sizing:border-box}
+.daily-shell *{box-sizing:border-box}
+.daily-shell [hidden],#personalWorkspace[hidden],#journeyNotesPanel[hidden],#journeyFavoritePanel[hidden],#exploreNotesPanel[hidden],#exploreFavoritePanel[hidden]{display:none!important}
+.daily-shell button,.daily-shell input,.daily-shell select,.daily-shell textarea{font-family:inherit}
+.daily-shell button:focus-visible,.daily-shell a:focus-visible,.daily-shell input:focus-visible,.daily-shell summary:focus-visible{outline:2px solid var(--id-gold);outline-offset:3px}
+/* Daily Practice navigation: same full-width, four-tab gold-underline treatment as the original website. */
+body nav.practice-choice-panel#dailyPracticeNav{
+ position:sticky!important;
+ top:var(--id-global-nav-height,76px)!important;
+ z-index:45!important;
+ width:100%!important;max-width:none!important;
+ margin:0 0 6px!important;padding:0 clamp(18px,1.6vw,30px)!important;
+ border:0!important;border-bottom:1px solid #e5d8cd!important;border-radius:0!important;
+ background:rgba(255,250,245,.985)!important;
+ box-shadow:0 4px 12px rgba(85,60,76,.07)!important;
+ backdrop-filter:blur(12px)!important;
+ box-sizing:border-box;
+}
+body #affirmationTabs.practice-choice-inner{
+ display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ align-items:stretch!important;justify-content:stretch!important;
+ width:100%!important;max-width:none!important;
+ min-height:53px!important;gap:0!important;
+ margin:0 auto!important;padding:0!important;
+ background:transparent!important;border:0!important;
+ overflow:visible!important;white-space:normal!important;
+}
+body #affirmationTabs.practice-choice-inner>button{
+ display:flex!important;flex:none!important;
+ align-items:center!important;justify-content:center!important;
+ width:100%!important;min-width:0!important;min-height:53px!important;
+ margin:0!important;padding:11px 8px 9px!important;
+ border:0!important;border-bottom:3px solid transparent!important;
+ border-radius:0!important;background:transparent!important;box-shadow:none!important;
+ color:#70546a!important;
+ font:500 clamp(.91rem,1.22vw,1.05rem)/1.3 Georgia,"Times New Roman",serif!important;
+ text-align:center!important;white-space:normal!important;
+ cursor:pointer!important;
+}
+body #affirmationTabs.practice-choice-inner>button:hover{
+ background:transparent!important;color:#51334f!important;
+ border-bottom-color:#dcbf8a!important;
+}
+body #affirmationTabs.practice-choice-inner>button[aria-selected="true"],
+body #affirmationTabs.practice-choice-inner>button[aria-selected="true"]:hover{
+ background:transparent!important;color:#51334f!important;
+ border-bottom-color:#bf9648!important;font-weight:700!important;
+}
+body #affirmationTabs.practice-choice-inner>button:focus-visible{
+ outline:2px solid #bf9648!important;outline-offset:-3px!important;
+}
+.practice-section-head{text-align:center;margin:14px auto 28px;max-width:950px}
+.practice-section-head .practice-eyebrow{font:600 .79rem/1.5 Georgia,serif;letter-spacing:.13em;text-transform:uppercase;color:var(--id-gold);margin:0 0 9px}
+.practice-section-head h2{font:italic 500 clamp(1.8rem,3vw,2.55rem)/1.2 Georgia,serif;color:var(--id-plum);margin:0 0 9px}
+.practice-section-head>p:last-child{font:400 1.04rem/1.6 Georgia,serif;color:var(--id-muted);margin:0}
+#journeySection.id-journey,#exploreSection.id-explore,#personalWorkspace{width:100%;margin:0 auto;padding:0}
+
+/* 21-Day Journey — preserve the original 30-Day page's reading experience. */
+#journeySection.id-journey{width:100%;max-width:none;margin:0 auto;padding:0 0 7px}
+#journeySection .journey-grace-layout{
+ display:grid;grid-template-columns:minmax(290px,23%) minmax(0,1fr);gap:clamp(16px,1.7vw,31px);
+ align-items:start;max-width:none;margin:0 auto;
+}
+#journeySection .day-rail{
+ align-self:start;position:sticky;top:calc(var(--id-nav-top) + 79px);
+ min-width:0;max-height:calc(100vh - var(--id-nav-top) - 100px);overflow-y:auto;overflow-x:hidden;
+ padding:20px 18px;border:1px solid #e6d5c9;border-radius:20px;
+ background:linear-gradient(155deg,#fffaf5,#f9f0eb);
+ box-shadow:0 3px 12px rgba(75,48,64,.025);
+}
+#journeySection .day-rail h3{margin:0 0 5px;color:#62465f;
+ font:italic 600 1.45rem/1.28 Georgia,"Times New Roman",serif}
+#journeySection .day-count{display:block;margin:0;color:#796979;
+ font:400 .95rem/1.5 Georgia,serif}
+#journeySection .day-progress{display:block;width:100%;height:8px;margin:15px 0 20px;
+ background:#eadfe0;border-radius:999px;overflow:hidden}
+#journeySection .day-progress #journeyProgress{height:100%;width:0;
+ border-radius:999px;background:linear-gradient(90deg,#cba14d,#76536d);transition:width .25s}
+#journeySection .day-grid{display:grid;grid-template-columns:1fr;gap:8px;
+ max-height:none;overflow:visible;margin:0;padding:0}
+#journeySection .day-grid .journey-day-button{
+ display:flex;align-items:center;gap:12px;width:100%;min-height:52px;margin:0;padding:9px 12px;
+ border:0;border-radius:0;background:transparent;
+ color:#61465e;text-align:left;white-space:normal;cursor:pointer;box-shadow:none;
+}
+#journeySection .day-grid .journey-day-button:hover{background:#f7edf1}
+#journeySection .day-grid .journey-day-button[aria-current="true"]{
+ background:transparent;color:#50324c;font-weight:700}
+#journeySection .day-grid .day-no{
+ display:grid;place-items:center;flex:0 0 36px;min-width:36px;width:36px;height:36px;
+ border-radius:50%;background:#f2e9dd;color:#9c752b;
+ font:700 .94rem/1 Georgia,serif;
+}
+#journeySection .day-grid .journey-day-button[aria-current="true"] .day-no{background:#76536d;color:#fff}
+#journeySection .day-grid .journey-list-title{
+ min-width:0;flex:1;white-space:normal;overflow:visible;text-overflow:clip;
+ font:500 .98rem/1.35 Georgia,"Times New Roman",serif;
+}
+#journeySection .day-grid .journey-day-button[aria-current="true"] .journey-list-title{font-weight:700}
+#journeySection .day-grid .journey-list-done{display:inline-block;flex:0 0 auto;color:#64886e;font:.88rem Georgia,serif}
+#journeySection .day-grid .journey-day-button.done .journey-list-done{color:#64886e}
+#journeySection .day-rail-controls{
+ display:grid;grid-template-columns:1fr;gap:6px;margin:15px 0 0;padding:12px 0 0;border-top:1px solid #ebddd6;
+}
+#journeySection .day-rail-controls button{
+ display:block;width:100%;margin:0;padding:10px 12px;border:1px solid #dfccd1;
+ border-radius:10px;background:#fffaf7;color:#76566c;
+ font:600 .89rem/1.3 Georgia,serif;text-align:center;cursor:pointer;
+}
+#journeySection .day-rail-controls button:hover{background:#f6ecf0}
+#journeySection .day-content{
+ min-width:0;display:block;padding:clamp(24px,3vw,40px) clamp(22px,3.5vw,47px) 20px;
+ border:1px solid #e7d8ce;border-radius:23px;
+ background:linear-gradient(135deg,#fffaf5 0%,#fffdfa 54%,#faf0f2 100%);
+ box-shadow:0 7px 24px rgba(86,58,73,.035);
+ scroll-margin-top:calc(var(--id-nav-top) + 86px);
+}
+#journeySection .document-om{margin:0 auto 15px;font:400 2.55rem/1.1 Georgia,serif;color:#bf8834;text-align:center}
+#journeySection .day-header{position:relative;display:flex;align-items:center;justify-content:center;min-height:118px;
+ padding:0 132px;margin:0 0 14px;text-align:center}
+#journeySection .day-heading{min-width:0;text-align:center}
+#journeySection .day-header #journeyDayLabel{margin:0 0 7px;color:#886c7f;letter-spacing:0;
+ font:400 .99rem/1.5 Georgia,"Times New Roman",serif;text-transform:none;text-align:center}
+#journeySection .day-header #journeyDayTitle{
+ margin:0;color:#62415c;text-align:center;
+ font:italic 500 clamp(1.95rem,3vw,2.85rem)/1.22 Georgia,"Times New Roman",serif;
+}
+#journeySection .day-header .journey-header-next{
+ position:absolute;right:0;top:20px;min-height:39px;
+ padding:9px 15px;border:1px solid #d2b9c5;border-radius:999px;
+ background:#fffaf7;color:#62445b;font:600 .92rem/1.3 Georgia,serif;cursor:pointer;
+}
+#journeySection .day-header .journey-header-next:hover{background:#f7edf1}
+#journeySection .day-header .journey-header-next:disabled{opacity:.4;cursor:default}
+#journeySection .affirmation-words{
+ display:flex;flex-direction:column;justify-content:center;align-items:center;
+ width:100%;max-width:920px;min-height:270px;margin:23px auto 15px;
+ padding:38px clamp(22px,3.6vw,52px);border:1px solid #e4d2c2;border-top:4px solid #c69b51;
+ border-radius:24px;background:rgba(255,251,246,.85);text-align:center;
+}
+#journeySection .affirmation-words strong{display:block;margin:0 0 23px;color:#b48948;
+ font:italic 500 1.23rem/1.3 Georgia,serif}
+#journeySection .affirmation-words #journeyWords{
+ width:100%;max-width:840px;margin:0;color:#5b4056;
+ font:500 clamp(1.35rem,2.05vw,1.77rem)/1.64 Georgia,"Times New Roman",serif;
+ text-align:center;overflow-wrap:break-word;
+}
+#journeySection .reader-meaning{max-width:920px;margin:13px auto 0}
+#journeySection .journey-quiet-actions{max-width:920px;justify-content:center;margin:21px auto 4px;gap:10px}
+#journeySection .journey-quiet-actions button{min-height:42px}
+#journeySection .journey-quiet-actions button.primary-practice-action{margin-left:0}
+#journeySection .favorite-editor,#journeySection .reflection-panel{max-width:920px;margin:16px auto 0}
+#journeySection .journey-reader-foot{max-width:920px;margin:20px auto 0}
+.reader-eyebrow{font:600 .78rem/1.5 Georgia,serif;letter-spacing:.11em;text-transform:uppercase;color:#ad884b;margin:0 0 25px}
+#exploreWords{font:400 clamp(1.2rem,2vw,1.53rem)/1.68 Georgia,"Times New Roman",serif;color:#4f3d4c;margin:0;overflow-wrap:anywhere}
+.reader-meaning{max-width:800px;width:100%;margin:12px auto 0}
+.reader-meaning>details{padding:0!important;margin:12px 0!important;border:0!important;background:transparent!important}
+.reader-meaning>details summary{font:500 .98rem/1.4 Georgia,serif!important;color:#7b5674!important;cursor:pointer}
+.reader-action-row{display:flex;align-items:center;justify-content:flex-start;flex-wrap:wrap;gap:8px;margin-top:32px}
+.reader-action-row button{min-height:42px;background:#fffaf8;border:1px solid #e1d3d9;border-radius:100px;color:#775d70;
+ padding:10px 15px;font:600 .9rem/1.2 Georgia,serif;cursor:pointer}
+.reader-action-row button:hover{background:#f5ebef;border-color:#bea4b3}
+.reader-action-row button[aria-pressed="true"]{color:#9d5471;background:#fff1f5}
+.reader-action-row button.primary-practice-action{background:#71516c;border-color:#71516c;color:#fff;padding:11px 20px;margin-left:auto}
+.reader-action-row button.primary-practice-action[aria-pressed="true"]{background:#557b62;border-color:#557b62}
+.journey-reader-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:24px;padding-top:17px;border-top:1px solid var(--id-border)}
+.journey-reader-foot button{border:0;background:transparent;color:#74576c;font:600 .91rem/1.4 Georgia,serif;cursor:pointer;padding:7px}
+.journey-reader-foot button:disabled{opacity:.36;cursor:default}
+.journey-reader-foot span{font:italic .83rem/1.4 Georgia,serif;color:#a0929b}
+.practice-history{max-width:1190px;margin:23px auto 0;border:1px solid var(--id-border);border-radius:13px;background:#fffdfb}
+.practice-history>summary{padding:18px 23px;cursor:pointer;color:var(--id-plum);font:600 1rem/1.4 Georgia,serif}
+.practice-history>summary span{font:400 .89rem Georgia,serif;color:var(--id-muted);margin-left:13px}
+.practice-history-list{padding:0 20px 18px;max-height:300px;overflow:auto}
+.history-row{padding:12px 6px;border-bottom:1px solid #eee4e0;display:flex;justify-content:space-between;align-items:center;gap:12px;cursor:pointer}
+.history-description{display:grid;gap:3px;color:var(--id-plum);font:400 .9rem/1.3 Georgia,serif}
+.history-description span,.history-notes{font:400 .79rem/1.3 Georgia,serif;color:var(--id-muted)}
+.history-empty{color:var(--id-muted)}
+
+/* Accessible text is visually hidden rather than occupying the search/filter row. */
+.sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;
+ overflow:hidden!important;clip:rect(0,0,0,0)!important;clip-path:inset(50%)!important;
+ white-space:nowrap!important;border:0!important}
+
+.explore-search-label:focus-within{border-color:#b28d67;box-shadow:0 0 0 3px rgba(178,141,103,.12)}
+.explore-list-actions{position:relative;display:flex;align-items:center;justify-content:flex-end;flex:0 0 auto;gap:9px}
+.explore-favorites-pill,.explore-lists-pill{
+ min-height:43px;padding:10px 18px;border:1px solid #dcccd4;border-radius:999px;background:#fffaf7;
+ color:#76576d;font:600 .94rem/1.35 Georgia,serif;white-space:nowrap;cursor:pointer;
+}
+.explore-favorites-pill:hover,.explore-lists-pill:hover{background:#f7ebef;border-color:#bea6b4}
+.explore-favorites-pill[aria-pressed="true"],.explore-lists-pill[aria-pressed="true"]{
+ background:#f2e5eb;border-color:#bd9cad;color:#68445f;
+}
+.explore-lists-panel{
+ position:absolute;z-index:29;right:0;top:calc(100% + 9px);width:min(340px,90vw);
+ padding:16px 18px;border:1px solid #e2d4d9;border-radius:13px;background:#fffdfa;
+ box-shadow:0 16px 35px rgba(80,54,71,.13);text-align:left;
+}
+.explore-lists-heading{margin:0 0 10px;font:600 .95rem/1.35 Georgia,serif;color:#604458}
+.explore-lists-choices{max-height:245px;overflow:auto;display:grid;gap:4px}
+.explore-list-choice{
+ display:flex;align-items:center;justify-content:space-between;gap:9px;width:100%;padding:11px 10px;
+ border:1px solid transparent;border-radius:9px;background:transparent;
+ color:#694f62;font:500 .94rem/1.35 Georgia,serif;text-align:left;cursor:pointer;
+}
+.explore-list-choice:hover,.explore-list-choice[aria-pressed="true"]{background:#f7eff2;border-color:#eadbe1}
+.explore-list-choice small{color:#8f7a89;font:.82rem Georgia,serif}
+.favorite-manager-create{display:flex;align-items:center;gap:8px;margin:12px 0 6px}
+.favorite-manager-create input{min-width:0;flex:1;height:38px;padding:9px 11px;border:1px solid #ddcfd7;border-radius:8px;
+ background:white;color:#624b5d;font:.9rem Georgia,serif}
+.favorite-manager-create button{height:38px;padding:8px 12px;border:0;border-radius:8px;background:#74536c;
+ color:#fff;font:600 .88rem Georgia,serif;cursor:pointer}
+.explore-list-hint{font:.85rem/1.45 Georgia,serif;color:#98838f;margin:3px 0}
+/* Original Gratitude Affirmations: all seven cards, full-width two-column layout. */
+.universal-feature{width:100%;max-width:none;margin:0 auto}
+.universal-feature #coreSection{width:100%;margin:0}
+.universal-feature .core-overall-section{padding:0!important;margin:0 auto 21px!important;max-width:none}
+.universal-feature .core-cards-section{width:100%;max-width:none;margin:24px auto}
+.universal-feature .core-cards-section>.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.universal-feature .core-cards-section>.grid-2>article.card{display:block;min-width:0}
+/* Self-Affirmations reuse their existing complete reflection grid, unchanged. */
+.self-feature{width:100%;max-width:none;margin:0 auto}
+.self-feature #selfSection{width:100%}
+.self-feature #selfSection .self-affirmation-grid{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px
+}
+.self-feature #selfSection .self-affirmation-grid>article.card{display:block;min-width:0}
+#selfFeature[hidden]{display:none!important}
+@media(max-width:700px){
+ .universal-feature .core-cards-section>.grid-2,
+ .self-feature #selfSection .self-affirmation-grid{grid-template-columns:1fr}
+}
+.universal-feature .core-afterword{margin:12px auto 0!important}
+#exploreReferenceLibrary[hidden],#universalFeature[hidden],#exploreWorkspace[hidden],#exploreListsPanel[hidden]{display:none!important}
+
+/* One personal writing flow: thoughtful guidance, drafting, then the saved library. */
+#personalWorkspace .personalized-key-idea{
+ width:100%;max-width:1120px;margin:0 auto 25px;padding:clamp(23px,3.1vw,40px);
+ border:1px solid #e7d6c8;border-radius:23px;background:#fffaf6;
+ box-shadow:0 6px 24px rgba(74,48,61,.045);color:#4b3549;
+}
+#personalWorkspace .personalized-key-idea .page-kicker{
+ display:block;margin:0 0 12px;color:#986a27;
+ font:700 .84rem/1.4 Georgia,"Times New Roman",serif;letter-spacing:.09em;text-transform:uppercase;
+}
+#personalWorkspace .personalized-key-idea h2{
+ margin:0 0 17px;color:#593c55;
+ font:italic 600 clamp(1.8rem,2.65vw,2.4rem)/1.2 Georgia,"Times New Roman",serif;
+ letter-spacing:-.014em;
+}
+#personalWorkspace .personalized-key-idea .intro{
+ max-width:900px;margin:0 0 18px;
+ color:#574657;font:400 clamp(1.02rem,1.3vw,1.18rem)/1.64 Georgia,"Times New Roman",serif;
+}
+#personalWorkspace .personalized-key-idea .action-flow{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin:23px 0;
+}
+#personalWorkspace .personalized-key-idea .action-flow>div{
+ min-width:0;min-height:135px;padding:22px 20px;border:1px solid #e7d4c7;
+ border-radius:17px;background:#fffdf9;
+}
+#personalWorkspace .personalized-key-idea .action-flow>div:nth-child(2){background:#fcf3f5}
+#personalWorkspace .personalized-key-idea .action-flow>div:nth-child(3){background:#f9f4e9}
+#personalWorkspace .personalized-key-idea .action-flow strong{
+ display:block;margin:0 0 10px;color:#694867;
+ font:700 1.12rem/1.35 Georgia,"Times New Roman",serif;
+}
+#personalWorkspace .personalized-key-idea .action-flow span{
+ display:block;color:#594959;font:400 1.05rem/1.55 Georgia,"Times New Roman",serif;
+}
+#personalWorkspace .personalized-key-idea .callout{
+ margin:0;padding:16px 20px;border:0;border-left:4px solid #b88e43;
+ border-radius:0 12px 12px 0;background:#f7eddf;color:#584557;
+ font:400 1.04rem/1.6 Georgia,"Times New Roman",serif;
+}
+#personalWorkspace #savedAffirmations{
+ max-width:1120px;margin:10px auto 27px;padding-top:17px;
+ border-top:1px solid #e8d7d0;
+ scroll-margin-top:calc(var(--id-global-nav-height,76px) + 92px);
+}
+#personalWorkspace #savedAffirmations .practice-section-head{
+ padding:5px 0 16px;margin:0 auto 12px;
+}
+#personalWorkspace #savedAffirmations .practice-section-head h2{margin-bottom:6px}
+#personalWorkspace .id-create-editor{scroll-margin-top:calc(var(--id-global-nav-height,76px) + 92px)}
+#personalWorkspace .pa-writing-helper{scroll-margin-top:calc(var(--id-global-nav-height,76px) + 92px)}
+#journeySection,#exploreSection,#createSection{scroll-margin-top:calc(var(--id-global-nav-height,76px) + 92px)}
+#personalWorkspace .saved-link-note{margin:14px 0 0;color:#786472;font:400 .94rem/1.45 Georgia,serif}
+#personalWorkspace .saved-link-note a{font-weight:600}
+@media(max-width:770px){
+ #personalWorkspace .personalized-key-idea .action-flow{grid-template-columns:1fr;gap:10px}
+ #personalWorkspace .personalized-key-idea .action-flow>div{min-height:auto;padding:18px}
+ body #affirmationTabs.practice-choice-inner>button{white-space:normal!important;min-height:65px!important}
+}
+@media(max-width:480px){
+ #personalWorkspace .personalized-key-idea{padding:23px 17px}
+ #personalWorkspace .personalized-key-idea h2{font-size:1.78rem}
+ body #affirmationTabs.practice-choice-inner>button{min-height:67px!important;padding:10px 5px!important;font-size:.83rem!important;line-height:1.25!important}
+}
+
+/* Explore is intentionally theme-first, not an Around Me / Within Me toggle. */
+.explore-tools{
+ max-width:1110px;margin:0 auto 17px;display:flex;align-items:center;justify-content:space-between;
+ flex-wrap:wrap;column-gap:15px;row-gap:10px;
+}
+.explore-search-label{
+ flex:1 1 420px;display:flex;align-items:center;gap:10px;min-width:220px;max-width:690px;min-height:47px;
+ padding:0 17px;border:1px solid #ded2d7;border-radius:11px;background:#fffdfb;cursor:text;
+}
+.explore-search-label .search-glyph{font:400 1.6rem/1 Georgia,serif;color:#ab8fa1;flex:none;}
+#exploreSearch{
+ display:block;flex:1;min-width:0;width:100%;min-height:44px;padding:0;border:0!important;outline:0!important;
+ box-shadow:none!important;border-radius:0!important;background:transparent!important;
+ font:400 1.02rem/1.4 Georgia,serif;color:#604b5d;
+}
+
+
+.explore-topic-strip{
+ display:flex;justify-content:center;flex-wrap:wrap;align-items:center;gap:9px;
+ max-width:1140px;margin:2px auto 25px!important;padding:0 8px;
+}
+.explore-topic{
+ padding:11px 17px!important;border:1px solid #e1d4d6!important;border-radius:999px!important;
+ background:#fffaf8!important;color:#71566b!important;
+ font:500 .94rem/1.25 Georgia,serif!important;cursor:pointer;white-space:nowrap;
+}
+.explore-topic[aria-pressed="true"]{
+ background:#f3e9ed!important;border-color:#b895aa!important;color:#5a3d54!important;
+ box-shadow:0 2px 0 rgba(175,136,81,.12)!important;font-weight:700!important;
+}
+.explore-count{
+ max-width:1110px;margin:13px auto 16px;text-align:left;color:#96808c;font:500 .86rem/1.3 Georgia,serif;
+}
+.explore-workspace{max-width:1190px;margin:auto;display:grid;grid-template-columns:minmax(235px,34%) minmax(0,1fr);gap:20px;align-items:start}
+.explore-results{padding:8px;background:#fffcfa;border:1px solid var(--id-border);border-radius:15px;max-height:650px;overflow:auto;scrollbar-color:#d6c0cb transparent}
+.explore-result{width:100%;display:grid;gap:7px;text-align:left;padding:13px 14px;border:1px solid transparent;background:transparent;border-radius:10px;cursor:pointer}
+.explore-result[aria-current="true"]{background:#f5edf1;border-color:#e6d7e0}
+.explore-result:hover{background:#f8f1f3}
+.explore-result-top{display:flex;justify-content:space-between;gap:9px;align-items:start}
+.explore-result-name{color:var(--id-plum);font:600 .96rem/1.3 Georgia,serif}
+.explore-result-heart{color:#b26885}
+.explore-result-snippet{color:#8c7885;font:400 .83rem/1.35 Georgia,serif;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.explore-reader{background:var(--id-paper);border:1px solid var(--id-border);border-radius:17px;padding:clamp(25px,3.5vw,42px);scroll-margin-top:calc(var(--id-nav-top) + 90px);box-shadow:0 8px 22px rgba(85,61,73,.04)}
+.explore-reader h3{font-size:clamp(1.6rem,2.6vw,2.1rem)}
+
+.explore-empty{padding:12px;color:var(--id-muted);line-height:1.5}
+
+
+
+
+
+
+/* Accessible inline favorite lists and dated notes, attached to every affirmation. */
+.favorite-editor,.reflection-panel{max-width:830px;padding:18px;margin:15px 0 0;border:1px solid #e6d9d8;border-radius:13px;background:#fffbf8}
+.favorite-editor-title{color:var(--id-plum);font:600 .98rem Georgia,serif;margin-bottom:8px}
+.favorite-check-row{display:flex;align-items:center;gap:9px;padding:7px 2px;color:#684d60;font:.94rem/1.4 Georgia,serif;cursor:pointer}
+.favorite-check-row input{accent-color:#825b78;width:16px;height:16px}
+.favorite-create-row{display:flex;gap:9px;margin-top:12px}
+.favorite-create-row input{min-width:0;flex:1;border:1px solid var(--id-border);border-radius:8px;padding:10px;background:white}
+.favorite-create-row button,.reflection-save{border:0;border-radius:8px;background:#76566d;color:white;padding:10px 16px;font:600 .9rem Georgia,serif;cursor:pointer}
+.reflection-heading{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;margin-bottom:10px}
+.reflection-heading strong{color:var(--id-plum);font:600 1.02rem Georgia,serif}
+.reflection-subtitle{color:var(--id-muted);font:.83rem Georgia,serif}
+.reflection-textarea{display:block;width:100%;min-height:110px;padding:12px;border:1px solid #dbcbd3;border-radius:10px;background:white;resize:vertical;
+ font:400 1rem/1.5 Georgia,serif;color:var(--id-ink)}
+.reflection-editor-actions{display:flex;align-items:center;gap:10px;margin:10px 0}
+.reflection-cancel{border:1px solid #dcc9d0;border-radius:8px;background:white;padding:10px;color:var(--id-plum);cursor:pointer}
+.reflection-feedback{font:.84rem Georgia,serif;color:#58775f}
+.reflection-entry{border-top:1px solid var(--id-border);padding:12px 0}
+.reflection-entry-top{display:flex;align-items:center;justify-content:space-between;gap:9px}
+.reflection-entry time{color:#977e90;font:.82rem Georgia,serif}
+.reflection-entry-buttons{display:flex;gap:4px}
+.reflection-entry-buttons button{border:0;background:transparent;color:#79556d;font:500 .83rem Georgia,serif;padding:6px;cursor:pointer}
+.reflection-entry p{margin:8px 0 0;color:var(--id-ink);font:400 .95rem/1.6 Georgia,serif;white-space:pre-wrap;overflow-wrap:anywhere}
+.reflection-empty{color:var(--id-muted);font:italic .92rem/1.4 Georgia,serif}
+.personal-notes-area{margin-top:12px}
+.personal-notes-area[hidden]{display:none}
+/* Personal writing is distinct from the saved-only My Affirmations section. */
+.personal-workspace{max-width:1130px!important;margin:0 auto}
+#personalWorkspace .practice-section-head{padding-top:9px}
+#personalWorkspace .pa-writing-helper{margin-top:0!important}
+#personalWorkspace .id-create-editor{margin:24px auto!important;padding:25px clamp(17px,3vw,34px)!important;background:var(--id-paper);border:1px solid var(--id-border);border-radius:15px}
+#personalWorkspace .id-create-editor h2{font:italic 500 1.7rem/1.3 Georgia,serif;color:var(--id-plum);margin:0 0 15px}
+#personalWorkspace .id-saved-list{margin:0 auto 25px!important;background:var(--id-paper);border:1px solid var(--id-border);border-radius:16px;padding:clamp(17px,3vw,35px)!important}
+#personalWorkspace .id-saved-list .personalized-items{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+#personalWorkspace .saved-link-note{margin-top:13px;color:var(--id-muted)}
+#personalWorkspace .saved-link-note a,.writing-guide-link{color:#744c6a;text-decoration:underline;text-underline-offset:4px}
+#personalWorkspace .create-examples-disclosure{margin:22px auto;padding:0;border:1px solid var(--id-border);background:#fffcf8;border-radius:15px;overflow:hidden}
+#personalWorkspace .create-examples-disclosure>summary{padding:20px 24px;cursor:pointer;color:var(--id-plum);font:600 1.1rem Georgia,serif}
+#personalWorkspace .create-examples-disclosure>summary span{font:400 .88rem Georgia,serif;color:var(--id-muted);margin-left:10px}
+#personalWorkspace .create-examples-disclosure[open]>summary{border-bottom:1px solid var(--id-border)}
+#personalWorkspace .create-examples-disclosure>.custom-page{padding:14px!important;max-width:none!important}
+#personalWorkspace .writing-guide-link{display:inline-block;margin:13px 0 24px;font:600 .96rem Georgia,serif}
+#personalWorkspace .id-saved-list .personalized-empty{color:var(--id-muted)}
+.practice-backup{margin:0 auto 22px;padding:23px;border:1px solid var(--id-border);border-radius:14px;background:#fffcf8}
+.practice-backup h3{font:italic 500 1.4rem Georgia,serif;color:var(--id-plum);margin:0 0 7px}
+.practice-backup p{font:.93rem/1.6 Georgia,serif;color:var(--id-muted)}
+.practice-backup-buttons{display:flex;flex-wrap:wrap;gap:12px}
+.practice-backup-buttons button,.practice-backup-buttons label{display:inline-flex;align-items:center;min-height:42px;padding:10px 15px;border:1px solid #d9c9cd;border-radius:9px;
+ background:white;color:var(--id-plum);font:600 .92rem Georgia,serif;cursor:pointer}
+.practice-backup-buttons label input{max-width:190px;margin-left:8px;font-size:.76rem}
+body:not(.id-ready) #coreSection,body:not(.id-ready) #selfSection,body:not(.id-ready) #customSection{display:none!important}
+#personalWorkspace .personalized-item-actions{flex-wrap:wrap}
+@media (max-width:960px){
+
+
+ .explore-workspace{grid-template-columns:minmax(190px,34%) minmax(0,1fr);gap:13px}
+ .explore-reader{padding:28px 23px}
+}
+@media (max-width:700px){
+ .daily-shell{padding:0 10px!important}
+ body nav.practice-choice-panel#dailyPracticeNav{margin-bottom:7px!important;padding:0 10px!important}
+ body #affirmationTabs.practice-choice-inner{min-height:51px!important}
+ body #affirmationTabs.practice-choice-inner>button{min-height:51px!important;padding:9px 4px 8px!important;font-size:.86rem!important;line-height:1.3!important}
+ .practice-section-head{margin:13px auto 19px}
+ .practice-section-head h2{font-size:1.7rem}
+ .journey-progress{display:block;margin:0 8px 17px}
+ .journey-progress-track{max-width:none;margin-top:9px}
+ .explore-workspace{display:flex;flex-direction:column;gap:12px}
+
+
+
+
+
+
+
+
+
+
+ #exploreWords{font-size:1.18rem}
+ .reader-action-row{margin-top:21px}
+ .reader-action-row button{padding:9px 12px;font-size:.85rem}
+ .reader-action-row .primary-practice-action{margin-left:0!important}
+ .journey-reader-foot span{display:none}
+ .practice-history>summary span{display:block;margin:4px 0 0}
+ .explore-tools{display:grid;grid-template-columns:1fr}
+ .explore-list-actions{width:100%;justify-content:flex-start}
+ .explore-lists-panel{left:0;right:auto;width:min(330px,calc(100vw - 44px))}
+ .explore-topic-strip{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;padding:0 5px 11px;scrollbar-width:thin}
+ .explore-topic{flex:none}
+ .explore-search-label{min-width:0;max-width:none}
+
+
+
+ .explore-results{max-height:250px;width:100%}
+ .explore-reader{width:100%}
+ #personalWorkspace .id-saved-list .personalized-items{grid-template-columns:1fr}
+ #personalWorkspace .create-examples-disclosure>summary span{display:block;margin:5px 0 0}
+ .favorite-create-row{flex-wrap:wrap}
+ .favorite-create-row button{flex:1}
+}
+
+.journey-mobile-toggle{display:none}
+@media(max-width:1100px){
+ #journeySection .journey-grace-layout{grid-template-columns:minmax(240px,280px) minmax(0,1fr);gap:15px}
+ #journeySection .day-header{padding:0 0 48px;min-height:135px}
+ #journeySection .day-header .journey-header-next{top:auto;bottom:0;right:0}
+}
+@media(max-width:820px){
+ #journeySection .journey-grace-layout{display:flex;flex-direction:column;gap:13px}
+ #journeySection .journey-grace-layout .journey-sidebar{position:static;width:100%;max-height:430px;overflow:auto}
+ #journeySection .day-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ #journeySection .day-content{width:100%;padding:23px 19px}
+ #journeySection .day-header{padding:0 0 45px;min-height:120px}
+ #journeySection .affirmation-words{min-height:230px;padding:28px 21px}
+}
+
+@media(max-width:700px){
+ .journey-mobile-toggle{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:45px;padding:10px 15px;border-radius:10px;border:1px solid #e3d2c8;background:#fffaf5;color:#62465f;font:600 .94rem Georgia,serif;cursor:pointer}
+ #journeySection .journey-grace-layout .journey-sidebar{display:none}
+ #journeySection .journey-grace-layout .journey-sidebar.is-open{display:block}
+ #journeySection .day-grid{grid-template-columns:1fr;max-height:310px;overflow:auto}
+ #journeySection .day-grid .journey-day-button{min-height:47px;padding:7px 11px}
+ #journeySection .day-header{padding:0 0 44px}
+ #journeySection .day-header #journeyDayTitle{font-size:2rem}
+ #journeySection .affirmation-words{min-height:200px}
+ #journeySection .affirmation-words #journeyWords{font-size:1.28rem}
+ #journeySection .journey-quiet-actions button{flex:1 1 auto}
+}
+
+.favorites-manage-toggle{
+ display:block;width:100%;border:0;border-top:1px solid #eee2e1;border-radius:0;
+ margin:12px 0 0;padding:11px 4px 3px;text-align:left;background:transparent;
+ color:#79556f;font:600 .88rem/1.4 Georgia,serif;cursor:pointer;
+}
+.favorites-manage-panel{
+ margin:9px 0 0;max-height:305px;overflow:auto;padding:12px 3px 3px;border:0;border-top:1px solid #ebe0de;
+ background:transparent;
+}
+.favorite-manager-title{font:600 .96rem Georgia,serif;color:var(--id-plum)}
+.favorite-manager-empty{color:var(--id-muted);font:.9rem/1.45 Georgia,serif}
+.favorite-manager-row{display:flex;align-items:center;gap:12px;border-top:1px solid var(--id-border);padding:11px 0;margin-top:8px}
+.favorite-manager-row span{flex:1;min-width:0;color:var(--id-plum);font:.93rem Georgia,serif}
+.favorite-manager-row button{border:1px solid var(--id-border);background:transparent;color:#79556e;
+ padding:6px 10px;border-radius:8px;cursor:pointer;font:.83rem Georgia,serif}
+.innerdivine-card-actions{display:flex;flex-wrap:wrap;gap:7px;padding-top:17px;margin-top:18px;border-top:1px solid #e9dcd9}
+.innerdivine-card-actions>button{padding:8px 11px;border:1px solid #e5d8de;border-radius:100px;
+ background:#fffaf8;color:#76576e;font:600 .83rem/1.25 Georgia,serif;cursor:pointer}
+.innerdivine-card-actions>button[aria-pressed="true"]{color:#99526e;background:#faeff3}
+.innerdivine-card-actions>.favorite-editor,.innerdivine-card-actions>.reflection-panel{width:100%;flex:0 0 100%;margin-top:5px}
+@media(max-width:700px){.favorites-manage-toggle{justify-self:start;padding-left:3px}.favorite-manager-row{gap:6px}}
+
+/* The longer tab title stays fully readable without spilling into the content. */
+@media(max-width:700px){
+ body #affirmationTabs.practice-choice-inner{min-height:67px!important}
+ body #affirmationTabs.practice-choice-inner>button{
+  min-height:67px!important;line-height:1.25!important;
+  padding:10px 5px 9px!important;white-space:normal!important;
+ }
+}
+@media(max-width:420px){
+ body #affirmationTabs.practice-choice-inner>button{font-size:.81rem!important;letter-spacing:-.01em}
+}
+
+/* Journey: open numbered headings, without individual card outlines. */
+#journeySection .day-grid .journey-day-button{border:0;border-radius:0;box-shadow:none;background:transparent}
+#journeySection .day-grid .journey-day-button:hover{background:#f7edf1}
+#journeySection .day-grid .journey-day-button[aria-current="true"]{background:transparent}
+#journeySection .day-grid .journey-day-button:focus-visible{outline:2px solid #bf9648;outline-offset:2px}
