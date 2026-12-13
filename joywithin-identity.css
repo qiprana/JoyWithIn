@@ -1,0 +1,53 @@
+/* JoyWithIn design tokens and final visual layer. Layout and behavior remain in the page styles. */
+:root{--jw-bg:#faf8f3;--jw-surface:#fffdf9;--jw-ink:#294039;--jw-muted:#52645b;--jw-brand:#476e60;--jw-brand-dark:#34574b;--jw-soft:#e7efe8;--jw-border:#d9e2d8;--jw-warm:#f4e9da;--jw-rose:#f3e5e3;--jw-blue:#e7edf2;--jw-lilac:#ece7f0;--jw-gold:#79633e;--jw-font:"Avenir Next",Avenir,"Segoe UI",system-ui,-apple-system,sans-serif;--ink:var(--jw-ink);--muted:var(--jw-muted);--plum:var(--jw-brand);--plum-deep:var(--jw-brand-dark);--rose:var(--jw-rose);--gold:var(--jw-gold);--cream:var(--jw-surface);--paper:var(--jw-bg);--paper-deep:var(--jw-soft);--line:var(--jw-border);--sage:var(--jw-soft);--sage-dark:var(--jw-brand-dark);--green:var(--jw-brand);--green-soft:var(--jw-soft);--shadow:transparent;--aj-ink:var(--jw-ink);--aj-text:var(--jw-muted);--aj-ivory:var(--jw-surface);--aj-sage:var(--jw-soft);--aj-mint:var(--jw-soft);--aj-peach:var(--jw-warm);--aj-sun:var(--jw-warm);--aj-line:var(--jw-border);--aj-coral:#8b554c;--aj-green:var(--jw-brand);--id-ink:var(--jw-ink);--id-plum:var(--jw-brand);--id-gold:var(--jw-gold);--id-border:var(--jw-border);--id-muted:var(--jw-muted);--id-paper:var(--jw-surface);--id-cream:var(--jw-bg)}
+html body{font-family:var(--jw-font)!important;font-size:17px;line-height:1.65;background:var(--jw-bg)!important;color:var(--jw-ink)!important}
+html body :is(h1,h2,h3,h4,p,li,label,button,input,textarea,select,small,summary,a,span,strong,em,blockquote,caption,th,td):not(svg *){font-family:var(--jw-font)!important}
+html body :is(h1,h2,h3,h4):not(svg *){font-weight:600!important;letter-spacing:-.02em!important;font-style:normal!important;color:var(--jw-ink)!important}
+html body h1{font-size:clamp(1.9rem,3.7vw,2.8rem)!important;line-height:1.2!important}
+html body h2{font-size:clamp(1.35rem,2.5vw,1.85rem)!important;line-height:1.35!important}
+html body h3{font-size:1.15rem!important;line-height:1.4!important}
+html body p{line-height:1.65}
+html body nav.site-nav{background:var(--jw-surface)!important;border-bottom:1px solid var(--jw-border)!important;box-shadow:none!important;display:flex!important;align-items:center!important;gap:8px 18px!important;padding:12px max(20px,calc((100vw - 1160px)/2))!important}
+html body nav.site-nav>a.brand{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:10px!important;margin-right:auto!important;padding:0!important}
+html body nav.site-nav .joy-wordmark{font-family:var(--jw-font)!important;font-weight:650!important;font-size:1.45rem!important;letter-spacing:-.045em!important;color:var(--jw-brand-dark)!important}
+html body nav.site-nav .joy-wordmark small{font-size:.68rem!important;font-weight:400!important;letter-spacing:.01em!important;color:var(--jw-muted)!important}
+html body nav.site-nav>a:not(.brand){color:var(--jw-ink)!important;font-size:.94rem!important;font-weight:500!important;border:0!important;border-bottom:2px solid transparent!important;border-radius:0!important;background:none!important;padding:10px 4px!important}
+html body nav.site-nav>a[aria-current=page]{border-bottom-color:var(--jw-brand)!important;color:var(--jw-brand-dark)!important}
+html body header.hero{background:var(--jw-soft)!important;color:var(--jw-ink)!important;border:1px solid var(--jw-border)!important;box-shadow:none!important;border-radius:16px!important;max-width:1120px!important;margin:24px auto!important;width:calc(100% - 40px)!important;padding:26px 32px!important;text-align:left!important}
+html body header.hero :is(h1,.theme-line,.subtitle,.eyebrow){color:var(--jw-ink)!important;text-align:left!important;font-style:normal!important;letter-spacing:normal!important}
+html body header.hero :is(.theme-line,.subtitle){font-size:1.05rem!important;font-weight:400!important;color:var(--jw-muted)!important}
+html body header.hero .eyebrow{font-size:.8rem!important;text-transform:none!important;font-weight:600!important;color:var(--jw-brand)!important}
+html body :is(.self-intro,.joy-welcome-new){background:var(--jw-surface)!important;border:1px solid var(--jw-border)!important;box-shadow:none!important;border-radius:18px!important}
+html body .self-intro h1{font-size:clamp(1.9rem,3.7vw,2.8rem)!important;font-weight:600!important;letter-spacing:-.035em!important}
+html body .self-intro p{color:var(--jw-muted)!important}
+html body .self-kicker{color:var(--jw-brand)!important;font-size:.85rem!important;font-weight:600!important}
+html body .self-map .self-node{border:1px solid var(--jw-border)!important;border-radius:14px!important;box-shadow:none!important;color:var(--jw-ink)!important}
+html body .self-map .node-0{background:var(--jw-warm)!important}html body .self-map .node-1{background:var(--jw-soft)!important}html body .self-map .node-2{background:var(--jw-blue)!important}html body .self-map .node-3{background:var(--jw-rose)!important}html body .self-map .node-4{background:var(--jw-blue)!important}html body .self-map .node-5{background:var(--jw-lilac)!important}html body .self-map .node-6{background:var(--jw-warm)!important}
+html body .self-node strong{font-size:1.18rem!important;font-weight:600!important;line-height:1.35!important}
+html body .self-node em{font-size:.9rem!important;color:var(--jw-muted)!important}
+html body .self-node span{font-size:.96rem!important;font-weight:500!important}
+html body .self-node small{font-size:.86rem!important;color:var(--jw-muted)!important;line-height:1.5!important}
+html body .self-map .self-center{background:var(--jw-brand-dark)!important;color:#fff!important}
+html body .self-center strong{font-size:1.35rem!important;font-weight:600!important}
+html body :is(.self-daily,.joy-checkin,.joy-emotion-intro,.joy-guided,.joy-free,.dr-card,.dr-workspace,.dr-reader,.em-group,.em-overview-card,.trial-affirmation-card,.document-boundary,.journey-reader,.day-content,#exploreReader,#contemplationReader,.personalization-hub,.core-afterword){background:var(--jw-surface)!important;border-color:var(--jw-border)!important;color:var(--jw-ink)!important;box-shadow:none!important}
+html body :is(.self-daily,.joy-emotion-intro){background:var(--jw-soft)!important}
+html body #dailyReflections{font-family:var(--jw-font)!important;color:var(--jw-ink)!important}
+html body :is(.dr-card,.dr-reader,.em-group,.em-overview-card,.joy-guided,#exploreReader,#contemplationReader,.trial-affirmation-card) :is(p,li,small,label,summary){color:var(--jw-ink)!important}
+html body :is(.dr-tabs,.dr-toolbar,.em-intro,.dr-title,.practice-topic-tag,.practice-reminder,.practice-intention,.reader-eyebrow,.explore-count,.day-count){color:var(--jw-muted)!important}
+html body :is(.practice-topic-tag,.reader-eyebrow){font-style:normal!important;text-transform:none!important;letter-spacing:.02em!important}
+html body :is(.dr-action,.em-chip,.dr-views button,.joy-checkin-links a,.joy-checkin-links button,.explore-topic,.explore-result,.practice-choice-panel button){background:var(--jw-surface)!important;border-color:var(--jw-border)!important;color:var(--jw-ink)!important;font-weight:500!important}
+html body :is(.dr-primary,.self-cta,.joy-primary){background:var(--jw-brand-dark)!important;color:white!important;border:1px solid var(--jw-brand-dark)!important;border-radius:10px!important;font-weight:500!important}
+html body :is(button[aria-pressed=true],button[aria-selected=true],.explore-result[aria-current=true]){background:var(--jw-soft)!important;color:var(--jw-brand-dark)!important;border-color:var(--jw-brand)!important}
+html body :is(input:not([type=checkbox]):not([type=radio]),textarea,select){background:var(--jw-surface)!important;color:var(--jw-ink)!important;border-color:var(--jw-border)!important;font-size:1rem!important}
+html body :is(.affirmation-words,#exploreWords,.trial-words,.contemplation-reading){background:var(--jw-soft)!important;border-color:var(--jw-border)!important;color:var(--jw-ink)!important;box-shadow:none!important}
+html body :is(.affirmation-words,#exploreWords,.trial-words,.contemplation-reading) p{font-size:clamp(1.08rem,1.8vw,1.35rem)!important;color:var(--jw-ink)!important;line-height:1.75!important}
+html body .affirmation-emphasis{color:var(--jw-brand-dark)!important;text-decoration-color:var(--jw-brand)!important}
+html body .joy-practice-grid .joy-practice,html body .joy-tiles .joy-tile{color:var(--jw-ink)!important;border-color:var(--jw-border)!important;box-shadow:none!important}
+html body .sage{background:var(--jw-soft)!important}html body .peach{background:var(--jw-rose)!important}html body .lavender{background:var(--jw-lilac)!important}html body .blue{background:var(--jw-blue)!important}html body .gold{background:var(--jw-warm)!important}
+html body footer.site-footer{background:var(--jw-soft)!important;border-top:1px solid var(--jw-border)!important;color:var(--jw-muted)!important;box-shadow:none!important}
+html body footer.site-footer a{color:var(--jw-brand-dark)!important}
+html body :focus-visible{outline:3px solid var(--jw-brand)!important;outline-offset:3px}
+@media(max-width:950px){html body nav.site-nav{justify-content:center!important;gap:3px 12px!important;padding:10px 14px!important}html body nav.site-nav>a.brand{flex-basis:100%!important;justify-content:center!important;margin:0!important}}
+@media(max-width:650px){html body{font-size:16px}html body header.hero{padding:20px!important;width:calc(100% - 28px)!important}html body nav.site-nav>a:not(.brand){font-size:.88rem!important}}
+/* Keep the retired journey out of the interface. */
+html body #journeyMode,html body #journeySection{display:none!important}
