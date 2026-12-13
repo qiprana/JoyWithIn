@@ -985,16 +985,16 @@ function scrollToVisibleSection(target,smooth){
  window.scrollTo({top:absoluteTop,behavior:smooth?'smooth':'instant'});
 }
 function switchView(name,updateHash=true,scroll=false){
- const requested=String(name||'journey').replace(/^#/,'');
+ const requested=String(name||'explore').replace(/^#/,'');
  const aliases={
-  today:'journey','21-day':'journey',journey:'journey',
+  today:'explore','21-day':'explore',journey:'explore',
   contemplation:'explore',collection:'explore',around:'explore',within:'explore',self:'explore',core:'explore',
   favorites:'explore',lists:'explore',search:'explore',examples:'explore',
   personalize:'create',personalized:'create',write:'create',my:'create',
   saved:'create',savedAffirmations:'create','saved-affirmations':'create','personalized-library':'create',
   'personalizedKeyIdea':'create','custom-examples':'create'
  };
- mode=['journey','explore','create'].includes(requested)?requested:(aliases[requested]||'journey');
+ mode=['explore','create'].includes(requested)?requested:(aliases[requested]||'explore');
  for(const key of ['journey','explore','create']){
   const tab=$(key+'Mode');
   if(tab)tab.setAttribute('aria-selected',String(key===mode));
@@ -1153,5 +1153,5 @@ function setupContemplations(){
 setupContemplations();
 const originalHash=location.hash.slice(1);
 renderJourney();renderTopics();renderFavoriteFilters();renderExploreList();
-switchView(originalHash||'journey',false,Boolean(originalHash));
+switchView(originalHash||'explore',false,Boolean(originalHash));
 })();
