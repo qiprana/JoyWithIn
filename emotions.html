@@ -1,1 +1,804 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Emotions · JoyWithIn</title><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="innerdivine-theme.css"><link rel="stylesheet" href="innerdivine-nav.css"><link rel="stylesheet" href="daily-reflections.css"><link rel="stylesheet" href="daily-emotions.css?v=20261212b"><link rel="stylesheet" href="aatmikjoy-affirmations-theme.css?v=joy20261212"><link rel="stylesheet" href="joywithin-personal.css?v=20261212d"><link rel="stylesheet" href="joywithin-identity.css?v=20261212e"></head><body><nav class="site-nav" aria-label="Main navigation"><a class="brand" href="index.html"><svg class="home-logo-mark" viewBox="0 0 48 48" width="44" height="44" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#e2eee6"/><circle cx="24" cy="24" r="12" fill="none" stroke="#54756b" stroke-width="1.5"/><path d="M24 10 Q37 24 24 38 Q11 24 24 10Z" fill="none" stroke="#54756b" stroke-width="1.5"/><circle cx="24" cy="24" r="4" fill="#54756b"/></svg><span class="joy-wordmark">JoyWithIn<small>Self-awareness &amp; inner connection</small></span></a><a href="index.html">Home</a><a href="reconnect.html">Reconnect</a><a href="body.html">Body</a><a href="emotions.html" aria-current="page">Emotions</a><a href="affirmations.html">Affirmations</a><a href="journey.html">Reflect &amp; Write</a><a href="bhagavad-gita.html">Wisdom</a></nav><header class="hero"><p class="eyebrow">Emotions</p><h1>Allow yourself to feel</h1><p class="subtitle">Every emotion is welcome here.</p></header><main id="dailyReflections" class="dr-main"><section class="joy-emotion-intro"><div class="joy-wave" aria-hidden="true"><svg viewBox="0 0 400 70" width="100%" height="70"><path d="M0 35 C60 35 60 5 110 5 S170 65 220 65 S280 15 330 15 S370 35 400 35" fill="none" stroke="#8767ae" stroke-width="3"/><path d="M0 35 C60 35 60 20 110 20 S170 50 220 50 S280 25 330 25 S370 35 400 35" fill="none" stroke="#e19a7e" stroke-width="2"/></svg></div><h2>The waves within us</h2><p>We can think of emotions as waves of energy that arise, move and change within us. Rather than suppressing, repressing or resisting them, we can acknowledge them with awareness and compassion, giving them space to move through us in their own time.</p><p>We need not act on every emotion, identify with it or force it to disappear. Some feelings linger or return, and that too is part of being human.</p><p><strong>I experience emotions, but they do not define the entirety of who I am.</strong></p><div class="joy-checkin-links"><a href="reconnect.html#allow">Feel &amp; Allow — a guided practice</a><a href="#release" id="joyRelease">Express &amp; Release</a></div></section><section id="drEmotions"><nav class="dr-category" aria-label="Emotional exploration"><button type="button" data-emotion-section="library" aria-pressed="true">Understanding Emotions</button><button type="button" data-emotion-section="checkin" aria-pressed="false">Express &amp; Release</button><button type="button" data-emotion-section="history" aria-pressed="false">My Emotional Journey</button></nav><div id="emCheckinSection" hidden><article class="dr-card"><div class="dr-om" aria-hidden="true">ॐ</div><h2>How am I feeling right now?</h2><p class="em-intro">All emotions are welcome here. Notice what you feel, or simply begin writing.</p><div id="emGroups" class="em-groups"></div><div class="em-custom"><input id="emOther" aria-label="Another feeling" maxlength="80" placeholder="Something else I'm feeling..."><button id="emAdd" class="dr-action" type="button">Add</button></div><p id="emSelected" aria-live="polite"></p><p class="dr-intention">Whatever I feel, I can make space for it.</p><div id="emGuided"><h2 class="em-flow-heading">Explore what is within you</h2><div class="em-step em-guided-prompts"><div id="emFocusWrap" hidden><label for="emFocus">What am I feeling?</label><select id="emFocus"></select></div><p id="emQuestions"></p><ul><li>What is happening within me?</li><li>What would actually help?</li><li>How do I wish to respond?</li></ul><label for="emReflection">Express yourself freely</label><p>Use any of these questions as a starting point. You do not need to answer them all.</p><textarea id="emReflection" rows="7" placeholder="Write whatever is on your mind and heart…"></textarea><button type="button" id="emFlush" class="dr-action">Flush out</button></div></div><p class="em-intro">This is your space to express. Your writing is not saved.</p><p id="emStatus" class="dr-status" role="status"></p></article></div><div id="drEmotionLibrary"><h2>Befriending Our Emotions</h2><p class="em-intro">Every emotion is welcome. We can learn to listen to our emotions with curiosity and compassion, without judging ourselves or feeling compelled to act on every feeling.</p><div class="em-learning-principles"><strong>Recognize · Name · Acknowledge · Welcome · Understand</strong><p>Choose an emotion to explore how it may feel, what it may bring into awareness, and how you can reflect on your own experience.</p></div><div id="emLibraryOverview" class="em-library-overview"></div><div class="em-library-layout" id="emLibraryDetail" hidden><aside id="emLibraryTitles" aria-label="Choose an emotion"></aside><div id="emLibraryReader"></div></div></div><section id="emHistorySection" class="em-history" hidden><h2>My Emotional Journey</h2><div id="emHistory"></div></section></section></main><footer class="footer site-footer"><strong>JoyWithIn</strong><p>Many pathways. One inner connection.</p><div class="joy-footer-links"><a href="about.html">About</a><a href="why-affirmations.html">Why</a><a href="acknowledgements.html">Gratitude</a><a href="affirmations.html#backup">Data &amp; Privacy</a></div></footer><script src="daily-emotions.js?v=20261212b" defer></script><script>document.getElementById('joyRelease').addEventListener('click',()=>document.querySelector('[data-emotion-section="checkin"]').click());</script></body></html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Emotions · JoyWithIn</title><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="innerdivine-nav.css"><link rel="stylesheet" href="joywithin-personal.css?v=20261212d"><link rel="stylesheet" href="joywithin-identity.css?v=20261212e"><link rel="stylesheet" href="awareness-reader.css?v=3"></head><body><nav class="site-nav" aria-label="Main navigation"><a class="brand" href="index.html"><svg class="home-logo-mark" viewBox="0 0 48 48" width="44" height="44" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#e2eee6"/><circle cx="24" cy="24" r="12" fill="none" stroke="#54756b" stroke-width="1.5"/><path d="M24 10 Q37 24 24 38 Q11 24 24 10Z" fill="none" stroke="#54756b" stroke-width="1.5"/><circle cx="24" cy="24" r="4" fill="#54756b"/></svg><span class="joy-wordmark">JoyWithIn<small>Self-awareness &amp; inner connection</small></span></a><a href="index.html">Home</a><a href="reconnect.html">Reconnect</a><a href="body.html">Body</a><a href="mind.html">Mind</a><a href="emotions.html" aria-current="page">Emotions</a><a href="affirmations.html">Affirmations</a><a href="journey.html">Reflect &amp; Write</a><a href="bhagavad-gita.html">Wisdom</a></nav><main class="aw-shell" data-awareness-reader><header class="aw-intro"><h1>Emotions · Bhāva</h1><p>Recognize, welcome, understand and express what I feel.</p><p><a href="emotions-release.html#release">Express &amp; Release — private, unsaved writing</a> · <a href="reconnect.html#allow">Feel &amp; Allow</a></p></header><div id="aw-tabs" class="aw-tabs" role="group" aria-label="Emotions topics"></div><div id="aw-views" class="aw-views" role="group" aria-label="Reading view"><button type="button" data-view="panel">Panel</button><button type="button" data-view="list">List</button><button type="button" data-view="cards">Cards</button><button type="button" data-view="saved">My Reflections</button></div><div class="aw-workspace" id="aw-workspace"><aside id="aw-rail" class="aw-rail" aria-label="Questions in this topic"></aside><article id="aw-panel" class="aw-panel"><div class="aw-mark" aria-hidden="true">ॐ</div><p id="aw-topic" class="aw-kicker"></p><h2 id="aw-question" class="aw-question" tabindex="-1"></h2><p class="aw-cue">Center · Breathe · Notice · Reflect</p><section class="aw-section"><h3>Wisdom from the texts</h3><div id="aw-verse" class="aw-verse"></div><p id="aw-source" class="aw-source"></p><p id="aw-meaning"></p><h3 class="aw-application">Understanding in daily life</h3><p id="aw-wisdom"></p></section><section class="aw-section"><h3>Make it personal</h3><p>Bring this question into your own experience. You can simply contemplate it, or explore what arises through writing.</p><ul id="aw-deep" class="aw-deep"></ul><button id="aw-open" class="aw-primary" type="button" aria-controls="aw-editor" aria-expanded="false">Explore this within myself</button><div id="aw-editor" class="aw-editor" hidden><label for="aw-field">My reflection</label><textarea id="aw-field" rows="7" maxlength="10000" placeholder="Allow your thoughts to unfold without judgment…"></textarea><p class="aw-privacy">Writing is optional. Nothing is saved unless you choose Save reflection. Saved entries stay in this browser.</p><div class="aw-actions"><button id="aw-clear" type="button">Clear writing</button><button id="aw-save" type="button" class="aw-primary">Save reflection</button></div><p id="aw-status" class="aw-status" role="status"></p></div><div id="aw-related" class="aw-related"></div></section><section class="aw-section"><h3>Live it</h3><p id="aw-live"></p></section><div class="aw-navigation"><button id="aw-prev" type="button">← Previous</button><small id="aw-position"></small><button id="aw-done" type="button" class="aw-primary">Done</button><button id="aw-next" type="button">Next →</button></div></article></div><div id="aw-list" hidden></div><section id="aw-saved" class="aw-saved" hidden></section><p class="aw-note">Explore at your own pace. These questions invite self-awareness, not diagnosis or achievement. The reflections are contemporary applications of traditional teachings.</p><noscript>JavaScript is required for the interactive reader.</noscript></main><footer class="footer site-footer"><strong>JoyWithIn</strong><p>Many pathways. One inner connection.</p><div class="joy-footer-links"><a href="about.html">About</a><a href="why-affirmations.html">Why</a><a href="acknowledgements.html">Gratitude</a><a href="affirmations.html#backup">Data &amp; Privacy</a></div></footer><script type="application/json" id="awareness-data">{
+  "topics": [
+    {
+      "id": "foundation",
+      "title": "Understanding emotions",
+      "sanskrit": "Bhāva"
+    },
+    {
+      "id": "vulnerable",
+      "title": "Difficult feelings",
+      "sanskrit": "Compassion"
+    },
+    {
+      "id": "uncertain",
+      "title": "Unsettled feelings",
+      "sanskrit": "Awareness"
+    },
+    {
+      "id": "connection",
+      "title": "Joy & connection",
+      "sanskrit": "Appreciation"
+    }
+  ],
+  "cards": [
+    {
+      "dimension": "Emotions",
+      "topic": "foundation",
+      "title": "Understanding emotions",
+      "sanskrit": "Bhāva",
+      "id": "awareness-emotions-foundation-1",
+      "question": "Can I make space for whatever I feel?",
+      "source": "Bhagavad Gītā 2.14",
+      "verse": [
+        "मात्रास्पर्शास्तु कौन्तेय शीतोष्णसुखदुःखदाः ।",
+        "आगमापायिनोऽनित्यास्तांस्तितिक्षस्व भारत ॥"
+      ],
+      "iast": [
+        "mātrāsparśās tu kaunteya śītoṣṇasukhaduḥkhadāḥ |",
+        "āgamāpāyino 'nityās tāṃs titikṣasva bhārata ||"
+      ],
+      "meaning": "Sensory contact brings heat and cold, pleasure and pain; these experiences arise and pass. The teaching invites steadiness through change.",
+      "wisdom": "Emotions may be understood as waves that arise, change, linger or return. We need not suppress, act upon or identify with every feeling.",
+      "deep": [
+        "What emotion is present?",
+        "Where do I notice it in my body?",
+        "What happens when I acknowledge it without judgment?"
+      ],
+      "live": "Name the feeling gently and consider whether you need space, support or action."
+    },
+    {
+      "dimension": "Emotions",
+      "topic": "foundation",
+      "title": "Understanding emotions",
+      "sanskrit": "Bhāva",
+      "id": "awareness-emotions-foundation-2",
+      "question": "Can I feel an emotion without becoming defined by it?",
+      "source": "Patañjali Yoga Sūtra 1.3",
+      "verse": [
+        "तदा द्रष्टुः स्वरूपेऽवस्थानम् ॥"
+      ],
+      "iast": [
+        "tadā draṣṭuḥ svarūpe 'vasthānam"
+      ],
+      "meaning": "Then the seer rests in its own nature.",
+      "wisdom": "Witnessing is an invitation to notice experience with care, not deny what hurts.",
+      "deep": [
+        "What story do I tell myself about this feeling?",
+        "Can I distinguish the feeling from my identity?",
+        "What would a compassionate response look like?"
+      ],
+      "live": "Try saying: I am noticing this feeling."
+    },
+    {
+      "dimension": "Emotions",
+      "topic": "vulnerable",
+      "title": "Anger",
+      "sanskrit": "Bhāva",
+      "id": "awareness-emotions-anger",
+      "question": "What boundary or value matters to me?",
+      "source": "Bhagavad Gītā 2.14",
+      "verse": [
+        "मात्रास्पर्शास्तु कौन्तेय शीतोष्णसुखदुःखदाः ।",
+        "आगमापायिनोऽनित्यास्तांस्तितिक्षस्व भारत ॥"
+      ],
+      "iast": [
+        "mātrāsparśās tu kaunteya śītoṣṇasukhaduḥkhadāḥ |",
+        "āgamāpāyino 'nityās tāṃs titikṣasva bhārata ||"
+      ],
+      "meaning": "Sensory contact brings heat and cold, pleasure and pain; these experiences arise and pass. The teaching invites steadiness through change.",
+      "wisdom": "Anger may arise when something feels unfair, threatening or disrespectful. Possible bodily experiences: A tight jaw, heat, tension or an urge to speak or act. What it may invite me to notice: A boundary, an unmet expectation, a sense of injustice or hurt beneath the anger.",
+      "deep": [
+        "How can I express what matters without causing harm?",
+        "What does anger mean to me?",
+        "How did I learn to express or suppress anger?",
+        "What happens in my body before I react?",
+        "Recall a recent experience of anger. What happened, what did I notice, and what did I need?"
+      ],
+      "live": "I can acknowledge anger without letting it decide how I treat myself or others."
+    },
+    {
+      "dimension": "Emotions",
+      "topic": "vulnerable",
+      "title": "Fear",
+      "sanskrit": "Bhāva",
+      "id": "awareness-emotions-fear",
+      "question": "What am I afraid might happen?",
+      "source": "Bhagavad Gītā 2.14",
+      "verse": [
+        "मात्रास्पर्शास्तु कौन्तेय शीतोष्णसुखदुःखदाः ।",
+        "आगमापायिनोऽनित्यास्तांस्तितिक्षस्व भारत ॥"
+      ],
+      "iast": [
+        "mātrāsparśās tu kaunteya śītoṣṇasukhaduḥkhadāḥ |",
+        "āgamāpāyino 'nityās tāṃs titikṣasva bhārata ||"
+      ],
+      "meaning": "Sensory contact brings heat and cold, pleasure and pain; these experiences arise and pass. The teaching invites steadiness through change.",
+      "wisdom": "Fear can draw attention to a perceived threat or uncertainty. Possible bodily experiences: A racing heart, alertness, tension or a wish to withdraw. What it may invite me to notice: A need for safety, preparation, reassurance or support.",
+      "deep": [
+        "What support or practical step could help me feel safer?",
+        "What is the difference between fear and danger in my experience?",
+        "When has fear protected me?",
+        "What does courage mean to me when fear is present?",
+        "Recall a recent experience of fear. What happened, what did I notice, and what did I need?"
+      ],
+      "live": "I can listen to fear without assuming every feared outcome will happen."
+    },
+    {
+      "dimension": "Emotions",
+      "topic": "vulnerable",
+      "title": "Sadness",
+      "sanskrit": "Bhāva",
+      "id": "awareness-emotions-sadness",
+      "question": "What am I missing or longing for?",
+      "source": "Bhagavad Gītā 2.14",
+      "verse": [
+        "मात्रास्पर्शास्तु कौन्तेय शीतोष्णसुखदुःखदाः ।",
+        "आगमापायिनोऽनित्यास्तांस्तितिक्षस्व भारत ॥"
+      ],
+      "iast": [
+        "mātrāsparśās tu kaunteya śītoṣṇasukhaduḥkhadāḥ |",
+        "āgamāpāyino 'nityās tāṃs titikṣasva bhārata ||"
+      ],
+      "meaning": "Sensory contact brings heat and cold, pleasure and pain; these experiences arise and pass. The teaching invites steadiness through change.",
+      "wisdom": "Sadness can accompany loss, disappointment or longing. Possible bodily experiences: Heaviness, tears, quietness or a desire for solitude or companionship. What it may invite me to notice: Something valued, lost, missed or longed for.",
+      "deep": [
+        "What would offer me comfort or compassion today?",
+        "What does sadness mean to me?",
+        "What do I tend to do when sadness arrives?",
+        "How can I offer myself the compassion I offer others?",
+        "Recall a recent experience of sadness. What happened, what did I notice, and what did I need?"
+      ],
+      "live": "I can make room for sadness without demanding that it disappear."
+    },
+    {
+      "dimension": "Emotions",
+      "topic": "vulnerable",
+      "title": "Frustration",
+      "sanskrit": "Bhāva",
+      "id": "awareness-emotions-frustration",
+      "question": "What was I hoping would happen differently?",
+      "source": "Bhagavad Gītā 2.48",
+      "verse": [
+        "योगस्थः कुरु कर्माणि सङ्गं त्यक्त्वा धनञ्जय ।",
+        "सिद्ध्यसिद्ध्योः समो भूत्वा समत्वं योग उच्यते ॥"
+      ],
+      "iast": [
+        "yogasthaḥ kuru karmāṇi saṅgaṃ tyaktvā dhanañjaya |",
+        "siddhyasiddhyoḥ samo bhūtvā samatvaṃ yoga ucyate ||"
+      ],
+      "meaning": "Act established in yoga, relinquishing attachment and remaining even-minded in success and failure. Equanimity is called yoga.",
+      "wisdom": "Frustration may arise when something does not go as hoped. Possible bodily experiences: Restlessness, tension or an urge to push harder. What it may invite me to notice: A blocked goal, unmet expectation or need to change approach.",
+      "deep": [
+        "What is within my control right now?",
+        "What expectations do I place on myself?",
+        "How do I respond when things do not go as planned?",
+        "What would patience look like in this moment?",
+        "Recall a recent experience of frustration. What happened, what did I notice, and what did I need?"
+      ],
+      "live": "I can acknowledge frustration and consider what is possible now."
+    },
+    {
+      "dimension": "Emotions",
+      "topic": "vulnerable",
+      "title": "Anxiety",
+      "sanskrit": "Bhāva",
+      "id": "awareness-emotions-anxiety",
+      "question": "What am I concerned might happen?",
+      "source": "Bhagavad Gītā 2.14",
+      "verse": [
+        "मात्रास्पर्शास्तु कौन्तेय शीतोष्णसुखदुःखदाः ।",
+        "आगमापायिनोऽनित्यास्तांस्तितिक्षस्व भारत ॥"
+      ],
+      "iast": [
+        "mātrāsparśās tu kaunteya śītoṣṇasukhaduḥkhadāḥ |",
+        "āgamāpāyino 'nityās tāṃs titikṣasva bhārata ||"
+      ],
+      "meaning": "Sensory contact brings heat and cold, pleasure and pain; these experiences arise and pass. The teaching invites steadiness through change.",
+      "wisdom": "Anxiety can involve worry, tension or uncertainty about what might happen. Possible bodily experiences: Uneasiness, muscle tension, racing thoughts or difficulty settling. What it may invite me to notice: Uncertainty, perceived risk, responsibilities or a need for support.",
+      "deep": [
+        "What is one manageable step I can take, or who can support me?",
+        "How do I recognize anxiety in myself?",
+        "What helps me distinguish a possibility from a certainty?",
+        "What would make this moment feel more manageable?",
+        "Recall a recent experience of anxiety. What happened, what did I notice, and what did I need?"
+      ],
+      "live": "I can notice anxious thoughts without treating them as predictions."
+    },
+    {
+      "dimension": "Emotions",
+      "topic": "connection",
+      "title": "Joy",
+      "sanskrit": "Bhāva",
+      "id": "awareness-emotions-joy",
+      "question": "What has brought me this joy?",
+      "source": "Patañjali Yoga Sūtra 1.33",
+      "verse": [
+        "मैत्रीकरुणामुदितोपेक्षाणां सुखदुःखपुण्यापुण्यविषयाणां भावनातश्चित्तप्रसादनम् ॥"
+      ],
+      "iast": [
+        "maitrīkaruṇāmuditopekṣāṇāṃ sukhaduḥkhapuṇyāpuṇyaviṣayāṇāṃ bhāvanātaś cittaprasādanam"
+      ],
+      "meaning": "Friendliness toward happiness, compassion toward suffering, joy toward virtue and equanimity toward non-virtue cultivate clarity of mind.",
+      "wisdom": "Joy can arise through connection, discovery, meaning or simple moments of delight. Possible bodily experiences: Lightness, warmth, energy or a quiet sense of delight. What it may invite me to notice: Connection, appreciation, meaning, play or something deeply valued.",
+      "deep": [
+        "What does this moment reveal about what matters to me?",
+        "What does joy mean to me?",
+        "What is the difference between joy and accomplishment in my life?",
+        "How can I make room for simple moments of joy?",
+        "Recall a recent experience of joy. What happened, what did I notice, and what did I need?"
+      ],
+      "live": "I can welcome joy without needing to hold on to it or earn it."
+    },
+    {
+      "dimension": "Emotions",
+      "topic": "connection",
+      "title": "Love",
+      "sanskrit": "Bhāva",
+      "id": "awareness-emotions-love",
+      "question": "When do I feel most connected?",
+      "source": "Patañjali Yoga Sūtra 1.33",
+      "verse": [
+        "मैत्रीकरुणामुदितोपेक्षाणां सुखदुःखपुण्यापुण्यविषयाणां भावनातश्चित्तप्रसादनम् ॥"
+      ],
+      "iast": [
+        "maitrīkaruṇāmuditopekṣāṇāṃ sukhaduḥkhapuṇyāpuṇyaviṣayāṇāṃ bhāvanātaś cittaprasādanam"
+      ],
+      "meaning": "Friendliness toward happiness, compassion toward suffering, joy toward virtue and equanimity toward non-virtue cultivate clarity of mind.",
+      "wisdom": "Love may be experienced through care, connection, affection and belonging. Possible bodily experiences: Warmth, tenderness, openness or a desire to care. What it may invite me to notice: Connection, belonging, affection and values that matter.",
+      "deep": [
+        "How can I express care while honoring my own needs?",
+        "What do I understand by love?",
+        "How do I experience love within myself and around me?",
+        "Can I express love without losing sight of my own needs?",
+        "Recall a recent experience of love. What happened, what did I notice, and what did I need?"
+      ],
+      "live": "I can welcome love while honoring boundaries and my own needs."
+    },
+    {
+      "dimension": "Emotions",
+      "topic": "vulnerable",
+      "title": "Guilt",
+      "sanskrit": "Bhāva",
+      "id": "awareness-emotions-guilt",
+      "question": "Is there something I wish I had done differently?",
+      "source": "Bhagavad Gītā 2.14",
+      "verse": [
+        "मात्रास्पर्शास्तु कौन्तेय शीतोष्णसुखदुःखदाः ।",
+        "आगमापायिनोऽनित्यास्तांस्तितिक्षस्व भारत ॥"
+      ],
+      "iast": [
+        "mātrāsparśās tu kaunteya śītoṣṇasukhaduḥkhadāḥ |",
+        "āgamāpāyino 'nityās tāṃs titikṣasva bhārata ||"
+      ],
+      "meaning": "Sensory contact brings heat and cold, pleasure and pain; these experiences arise and pass. The teaching invites steadiness through change.",
+      "wisdom": "Guilt may arise when we believe our actions did not align with our values. Possible bodily experiences: Heaviness, regret or a wish to make things right. What it may invite me to notice: A possible difference between my actions and values, or responsibility I may have assumed unfairly.",
+      "deep": [
+        "What can I learn or repair without harshly judging myself?",
+        "What responsibility is actually mine?",
+        "What is the difference between guilt and shame for me?",
+        "What could I repair or learn from this experience?",
+        "Recall a recent experience of guilt. What happened, what did I notice, and what did I need?"
+      ],
+      "live": "I can examine guilt with kindness, distinguishing repair from self-punishment."
+    },
+    {
+      "dimension": "Emotions",
+      "topic": "vulnerable",
+      "title": "Jealousy",
+      "sanskrit": "Bhāva",
+      "id": "awareness-emotions-jealousy",
+      "question": "What am I longing for or afraid of losing?",
+      "source": "Bhagavad Gītā 2.14",
+      "verse": [
+        "मात्रास्पर्शास्तु कौन्तेय शीतोष्णसुखदुःखदाः ।",
+        "आगमापायिनोऽनित्यास्तांस्तितिक्षस्व भारत ॥"
+      ],
+      "iast": [
+        "mātrāsparśās tu kaunteya śītoṣṇasukhaduḥkhadāḥ |",
+        "āgamāpāyino 'nityās tāṃs titikṣasva bhārata ||"
+      ],
+      "meaning": "Sensory contact brings heat and cold, pleasure and pain; these experiences arise and pass. The teaching invites steadiness through change.",
+      "wisdom": "Jealousy may involve comparison, insecurity or a longing for something meaningful. Possible bodily experiences: Tension, comparison, uneasiness or fear of losing connection. What it may invite me to notice: A longing, insecurity, need for reassurance or something I value.",
+      "deep": [
+        "How can I respond with awareness and respect?",
+        "What does comparison reveal about my wishes?",
+        "When do I feel secure in my own worth?",
+        "How could I express my needs respectfully?",
+        "Recall a recent experience of jealousy. What happened, what did I notice, and what did I need?"
+      ],
+      "live": "I can acknowledge jealousy without blaming myself or someone else."
+    },
+    {
+      "dimension": "Emotions",
+      "topic": "connection",
+      "title": "Peace",
+      "sanskrit": "Bhāva",
+      "id": "awareness-emotions-peace",
+      "question": "What helps me experience this sense of peace?",
+      "source": "Patañjali Yoga Sūtra 1.33",
+      "verse": [
+        "मैत्रीकरुणामुदितोपेक्षाणां सुखदुःखपुण्यापुण्यविषयाणां भावनातश्चित्तप्रसादनम् ॥"
+      ],
+      "iast": [
+        "maitrīkaruṇāmuditopekṣāṇāṃ sukhaduḥkhapuṇyāpuṇyaviṣayāṇāṃ bhāvanātaś cittaprasādanam"
+      ],
+      "meaning": "Friendliness toward happiness, compassion toward suffering, joy toward virtue and equanimity toward non-virtue cultivate clarity of mind.",
+      "wisdom": "Peace may be felt as ease, presence or inner steadiness. Possible bodily experiences: Ease, steadiness, spaciousness or quiet attention. What it may invite me to notice: A sense of acceptance, safety, rest or connection with the present.",
+      "deep": [
+        "How might I make space for it in everyday life?",
+        "What does inner peace mean to me?",
+        "Can peace coexist with difficult emotions?",
+        "What helps me return to myself in everyday life?",
+        "Recall a recent experience of peace. What happened, what did I notice, and what did I need?"
+      ],
+      "live": "I can appreciate peace without expecting life to remain free of difficulty."
+    },
+    {
+      "dimension": "Emotions",
+      "topic": "uncertain",
+      "title": "Uncertainty",
+      "sanskrit": "Bhāva",
+      "id": "awareness-emotions-uncertainty",
+      "question": "What do I know, and what remains unclear?",
+      "source": "Bhagavad Gītā 2.14",
+      "verse": [
+        "मात्रास्पर्शास्तु कौन्तेय शीतोष्णसुखदुःखदाः ।",
+        "आगमापायिनोऽनित्यास्तांस्तितिक्षस्व भारत ॥"
+      ],
+      "iast": [
+        "mātrāsparśās tu kaunteya śītoṣṇasukhaduḥkhadāḥ |",
+        "āgamāpāyino 'nityās tāṃs titikṣasva bhārata ||"
+      ],
+      "meaning": "Sensory contact brings heat and cold, pleasure and pain; these experiences arise and pass. The teaching invites steadiness through change.",
+      "wisdom": "Uncertainty may arise when we do not yet know what to expect or decide. Possible bodily experiences: Restlessness, hesitation or a mixture of curiosity and apprehension. What it may invite me to notice: An unanswered question, unfamiliar situation or need for more information.",
+      "deep": [
+        "What small step could bring greater clarity?",
+        "How do I relate to not knowing?",
+        "What do I feel compelled to control?",
+        "What might curiosity offer me in uncertainty?",
+        "Recall a recent experience of uncertainty. What happened, what did I notice, and what did I need?"
+      ],
+      "live": "I can make room for not knowing while choosing a manageable next step."
+    },
+    {
+      "dimension": "Emotions",
+      "topic": "uncertain",
+      "title": "Overwhelm",
+      "sanskrit": "Bhāva",
+      "id": "awareness-emotions-overwhelm",
+      "question": "What feels like too much right now?",
+      "source": "Bhagavad Gītā 2.14",
+      "verse": [
+        "मात्रास्पर्शास्तु कौन्तेय शीतोष्णसुखदुःखदाः ।",
+        "आगमापायिनोऽनित्यास्तांस्तितिक्षस्व भारत ॥"
+      ],
+      "iast": [
+        "mātrāsparśās tu kaunteya śītoṣṇasukhaduḥkhadāḥ |",
+        "āgamāpāyino 'nityās tāṃs titikṣasva bhārata ||"
+      ],
+      "meaning": "Sensory contact brings heat and cold, pleasure and pain; these experiences arise and pass. The teaching invites steadiness through change.",
+      "wisdom": "Overwhelm can feel like more demands or sensations than we can comfortably manage. Possible bodily experiences: Fatigue, scattered thoughts, tension or difficulty deciding where to begin. What it may invite me to notice: Demands that may exceed my available time, energy or support.",
+      "deep": [
+        "What can I simplify, postpone or ask for help with?",
+        "How do I recognize when I am reaching my limits?",
+        "What am I expecting myself to carry?",
+        "What can I set aside or ask someone to help with?",
+        "Recall a recent experience of overwhelm. What happened, what did I notice, and what did I need?"
+      ],
+      "live": "I can acknowledge my limits without judging my worth."
+    },
+    {
+      "dimension": "Emotions",
+      "topic": "vulnerable",
+      "title": "Shame",
+      "sanskrit": "Bhāva",
+      "id": "awareness-emotions-shame",
+      "question": "What am I telling myself about my worth?",
+      "source": "Patañjali Yoga Sūtra 1.33",
+      "verse": [
+        "मैत्रीकरुणामुदितोपेक्षाणां सुखदुःखपुण्यापुण्यविषयाणां भावनातश्चित्तप्रसादनम् ॥"
+      ],
+      "iast": [
+        "maitrīkaruṇāmuditopekṣāṇāṃ sukhaduḥkhapuṇyāpuṇyaviṣayāṇāṃ bhāvanātaś cittaprasādanam"
+      ],
+      "meaning": "Friendliness toward happiness, compassion toward suffering, joy toward virtue and equanimity toward non-virtue cultivate clarity of mind.",
+      "wisdom": "Shame can involve feeling fundamentally inadequate or exposed, rather than simply regretting an action. Possible bodily experiences: A wish to hide, heaviness, lowered gaze or tension. What it may invite me to notice: A need for dignity, acceptance or safe connection.",
+      "deep": [
+        "What would I say to a friend who felt this way?",
+        "Recall a recent experience of shame. What happened, what did I notice, and what did I need?"
+      ],
+      "live": "My worth is not defined by a mistake or someone else's judgment."
+    },
+    {
+      "dimension": "Emotions",
+      "topic": "vulnerable",
+      "title": "Embarrassment",
+      "sanskrit": "Bhāva",
+      "id": "awareness-emotions-embarrassment",
+      "question": "What am I afraid others think of me?",
+      "source": "Bhagavad Gītā 2.14",
+      "verse": [
+        "मात्रास्पर्शास्तु कौन्तेय शीतोष्णसुखदुःखदाः ।",
+        "आगमापायिनोऽनित्यास्तांस्तितिक्षस्व भारत ॥"
+      ],
+      "iast": [
+        "mātrāsparśās tu kaunteya śītoṣṇasukhaduḥkhadāḥ |",
+        "āgamāpāyino 'nityās tāṃs titikṣasva bhārata ||"
+      ],
+      "meaning": "Sensory contact brings heat and cold, pleasure and pain; these experiences arise and pass. The teaching invites steadiness through change.",
+      "wisdom": "Embarrassment may arise when we feel exposed or awkward in front of others. Possible bodily experiences: Warmth in the face, nervous laughter or a wish to disappear. What it may invite me to notice: A desire for acceptance or privacy.",
+      "deep": [
+        "Can I allow myself to be human?",
+        "Recall a recent experience of embarrassment. What happened, what did I notice, and what did I need?"
+      ],
+      "live": "I can meet awkward moments with gentleness."
+    },
+    {
+      "dimension": "Emotions",
+      "topic": "vulnerable",
+      "title": "Loneliness",
+      "sanskrit": "Bhāva",
+      "id": "awareness-emotions-loneliness",
+      "question": "What kind of connection am I missing?",
+      "source": "Patañjali Yoga Sūtra 1.33",
+      "verse": [
+        "मैत्रीकरुणामुदितोपेक्षाणां सुखदुःखपुण्यापुण्यविषयाणां भावनातश्चित्तप्रसादनम् ॥"
+      ],
+      "iast": [
+        "maitrīkaruṇāmuditopekṣāṇāṃ sukhaduḥkhapuṇyāpuṇyaviṣayāṇāṃ bhāvanātaś cittaprasādanam"
+      ],
+      "meaning": "Friendliness toward happiness, compassion toward suffering, joy toward virtue and equanimity toward non-virtue cultivate clarity of mind.",
+      "wisdom": "Loneliness is a sense of disconnection, even when other people are present. Possible bodily experiences: Emptiness, longing or heaviness. What it may invite me to notice: A need for companionship or understanding.",
+      "deep": [
+        "Who could I reach out to?",
+        "Recall a recent experience of loneliness. What happened, what did I notice, and what did I need?"
+      ],
+      "live": "I can honor my longing for connection."
+    },
+    {
+      "dimension": "Emotions",
+      "topic": "vulnerable",
+      "title": "Grief",
+      "sanskrit": "Bhāva",
+      "id": "awareness-emotions-grief",
+      "question": "What have I lost or what has changed?",
+      "source": "Patañjali Yoga Sūtra 1.33",
+      "verse": [
+        "मैत्रीकरुणामुदितोपेक्षाणां सुखदुःखपुण्यापुण्यविषयाणां भावनातश्चित्तप्रसादनम् ॥"
+      ],
+      "iast": [
+        "maitrīkaruṇāmuditopekṣāṇāṃ sukhaduḥkhapuṇyāpuṇyaviṣayāṇāṃ bhāvanātaś cittaprasādanam"
+      ],
+      "meaning": "Friendliness toward happiness, compassion toward suffering, joy toward virtue and equanimity toward non-virtue cultivate clarity of mind.",
+      "wisdom": "Grief is a response to loss or significant change and can take many forms. Possible bodily experiences: Tears, numbness, fatigue or waves of feeling. What it may invite me to notice: Something or someone deeply valued.",
+      "deep": [
+        "What support would feel meaningful?",
+        "Recall a recent experience of grief. What happened, what did I notice, and what did I need?"
+      ],
+      "live": "I can give grief its own time and space."
+    },
+    {
+      "dimension": "Emotions",
+      "topic": "vulnerable",
+      "title": "Disappointment",
+      "sanskrit": "Bhāva",
+      "id": "awareness-emotions-disappointment",
+      "question": "What had I hoped would happen?",
+      "source": "Bhagavad Gītā 2.48",
+      "verse": [
+        "योगस्थः कुरु कर्माणि सङ्गं त्यक्त्वा धनञ्जय ।",
+        "सिद्ध्यसिद्ध्योः समो भूत्वा समत्वं योग उच्यते ॥"
+      ],
+      "iast": [
+        "yogasthaḥ kuru karmāṇi saṅgaṃ tyaktvā dhanañjaya |",
+        "siddhyasiddhyoḥ samo bhūtvā samatvaṃ yoga ucyate ||"
+      ],
+      "meaning": "Act established in yoga, relinquishing attachment and remaining even-minded in success and failure. Equanimity is called yoga.",
+      "wisdom": "Disappointment arises when reality differs from what we hoped for. Possible bodily experiences: Heaviness, deflation or frustration. What it may invite me to notice: An expectation, hope or valued goal.",
+      "deep": [
+        "What remains possible now?",
+        "Recall a recent experience of disappointment. What happened, what did I notice, and what did I need?"
+      ],
+      "live": "I can acknowledge disappointment and choose my next step."
+    },
+    {
+      "dimension": "Emotions",
+      "topic": "vulnerable",
+      "title": "Hurt",
+      "sanskrit": "Bhāva",
+      "id": "awareness-emotions-hurt",
+      "question": "What felt painful to me?",
+      "source": "Patañjali Yoga Sūtra 1.33",
+      "verse": [
+        "मैत्रीकरुणामुदितोपेक्षाणां सुखदुःखपुण्यापुण्यविषयाणां भावनातश्चित्तप्रसादनम् ॥"
+      ],
+      "iast": [
+        "maitrīkaruṇāmuditopekṣāṇāṃ sukhaduḥkhapuṇyāpuṇyaviṣayāṇāṃ bhāvanātaś cittaprasādanam"
+      ],
+      "meaning": "Friendliness toward happiness, compassion toward suffering, joy toward virtue and equanimity toward non-virtue cultivate clarity of mind.",
+      "wisdom": "Hurt may arise when words, actions or experiences feel painful. Possible bodily experiences: Tightness, tears or a wish to withdraw. What it may invite me to notice: A need for respect, care or safety.",
+      "deep": [
+        "What care or boundary might help?",
+        "Recall a recent experience of hurt. What happened, what did I notice, and what did I need?"
+      ],
+      "live": "I can honor my hurt without minimizing it."
+    },
+    {
+      "dimension": "Emotions",
+      "topic": "vulnerable",
+      "title": "Resentment",
+      "sanskrit": "Bhāva",
+      "id": "awareness-emotions-resentment",
+      "question": "What feels unresolved?",
+      "source": "Bhagavad Gītā 2.14",
+      "verse": [
+        "मात्रास्पर्शास्तु कौन्तेय शीतोष्णसुखदुःखदाः ।",
+        "आगमापायिनोऽनित्यास्तांस्तितिक्षस्व भारत ॥"
+      ],
+      "iast": [
+        "mātrāsparśās tu kaunteya śītoṣṇasukhaduḥkhadāḥ |",
+        "āgamāpāyino 'nityās tāṃs titikṣasva bhārata ||"
+      ],
+      "meaning": "Sensory contact brings heat and cold, pleasure and pain; these experiences arise and pass. The teaching invites steadiness through change.",
+      "wisdom": "Resentment can linger when we experience unfairness or unmet needs. Possible bodily experiences: Repeated thoughts, tension or irritation. What it may invite me to notice: A need for fairness, acknowledgment or repair.",
+      "deep": [
+        "What boundary or conversation might help?",
+        "Recall a recent experience of resentment. What happened, what did I notice, and what did I need?"
+      ],
+      "live": "I can listen to resentment and choose a constructive response."
+    },
+    {
+      "dimension": "Emotions",
+      "topic": "vulnerable",
+      "title": "Envy",
+      "sanskrit": "Bhāva",
+      "id": "awareness-emotions-envy",
+      "question": "What does this longing reveal about my values?",
+      "source": "Bhagavad Gītā 2.14",
+      "verse": [
+        "मात्रास्पर्शास्तु कौन्तेय शीतोष्णसुखदुःखदाः ।",
+        "आगमापायिनोऽनित्यास्तांस्तितिक्षस्व भारत ॥"
+      ],
+      "iast": [
+        "mātrāsparśās tu kaunteya śītoṣṇasukhaduḥkhadāḥ |",
+        "āgamāpāyino 'nityās tāṃs titikṣasva bhārata ||"
+      ],
+      "meaning": "Sensory contact brings heat and cold, pleasure and pain; these experiences arise and pass. The teaching invites steadiness through change.",
+      "wisdom": "Envy may arise when someone has something we wish we had. Possible bodily experiences: Comparison, tension or longing. What it may invite me to notice: A desire or aspiration worth examining.",
+      "deep": [
+        "What is one step toward something meaningful to me?",
+        "Recall a recent experience of envy. What happened, what did I notice, and what did I need?"
+      ],
+      "live": "I can recognize another person's good fortune without diminishing my own worth."
+    },
+    {
+      "dimension": "Emotions",
+      "topic": "vulnerable",
+      "title": "Regret",
+      "sanskrit": "Bhāva",
+      "id": "awareness-emotions-regret",
+      "question": "What would I do differently with what I know now?",
+      "source": "Bhagavad Gītā 2.48",
+      "verse": [
+        "योगस्थः कुरु कर्माणि सङ्गं त्यक्त्वा धनञ्जय ।",
+        "सिद्ध्यसिद्ध्योः समो भूत्वा समत्वं योग उच्यते ॥"
+      ],
+      "iast": [
+        "yogasthaḥ kuru karmāṇi saṅgaṃ tyaktvā dhanañjaya |",
+        "siddhyasiddhyoḥ samo bhūtvā samatvaṃ yoga ucyate ||"
+      ],
+      "meaning": "Act established in yoga, relinquishing attachment and remaining even-minded in success and failure. Equanimity is called yoga.",
+      "wisdom": "Regret can arise when we wish a past choice had been different. Possible bodily experiences: Repeated thoughts or heaviness. What it may invite me to notice: A value or lesson from experience.",
+      "deep": [
+        "What can I learn or repair?",
+        "Recall a recent experience of regret. What happened, what did I notice, and what did I need?"
+      ],
+      "live": "I can learn from the past without living in it."
+    },
+    {
+      "dimension": "Emotions",
+      "topic": "vulnerable",
+      "title": "Insecurity",
+      "sanskrit": "Bhāva",
+      "id": "awareness-emotions-insecurity",
+      "question": "Where am I seeking reassurance?",
+      "source": "Bhagavad Gītā 2.14",
+      "verse": [
+        "मात्रास्पर्शास्तु कौन्तेय शीतोष्णसुखदुःखदाः ।",
+        "आगमापायिनोऽनित्यास्तांस्तितिक्षस्व भारत ॥"
+      ],
+      "iast": [
+        "mātrāsparśās tu kaunteya śītoṣṇasukhaduḥkhadāḥ |",
+        "āgamāpāyino 'nityās tāṃs titikṣasva bhārata ||"
+      ],
+      "meaning": "Sensory contact brings heat and cold, pleasure and pain; these experiences arise and pass. The teaching invites steadiness through change.",
+      "wisdom": "Insecurity may involve uncertainty about our abilities, worth or relationships. Possible bodily experiences: Self-doubt, tension or comparison. What it may invite me to notice: A need for reassurance, trust or stability.",
+      "deep": [
+        "What helps me recognize my own strengths?",
+        "Recall a recent experience of insecurity. What happened, what did I notice, and what did I need?"
+      ],
+      "live": "I can acknowledge uncertainty without judging my worth."
+    },
+    {
+      "dimension": "Emotions",
+      "topic": "vulnerable",
+      "title": "Helplessness",
+      "sanskrit": "Bhāva",
+      "id": "awareness-emotions-helplessness",
+      "question": "What is outside my control?",
+      "source": "Bhagavad Gītā 2.14",
+      "verse": [
+        "मात्रास्पर्शास्तु कौन्तेय शीतोष्णसुखदुःखदाः ।",
+        "आगमापायिनोऽनित्यास्तांस्तितिक्षस्व भारत ॥"
+      ],
+      "iast": [
+        "mātrāsparśās tu kaunteya śītoṣṇasukhaduḥkhadāḥ |",
+        "āgamāpāyino 'nityās tāṃs titikṣasva bhārata ||"
+      ],
+      "meaning": "Sensory contact brings heat and cold, pleasure and pain; these experiences arise and pass. The teaching invites steadiness through change.",
+      "wisdom": "Helplessness can arise when we feel unable to influence a situation. Possible bodily experiences: Heaviness, fatigue or feeling stuck. What it may invite me to notice: A need for support, rest or agency.",
+      "deep": [
+        "What support or small choice remains available?",
+        "Recall a recent experience of helplessness. What happened, what did I notice, and what did I need?"
+      ],
+      "live": "I can ask for help and notice the choices still available."
+    },
+    {
+      "dimension": "Emotions",
+      "topic": "uncertain",
+      "title": "Numbness",
+      "sanskrit": "Bhāva",
+      "id": "awareness-emotions-numbness",
+      "question": "What do I notice without forcing myself to feel differently?",
+      "source": "Bhagavad Gītā 2.14",
+      "verse": [
+        "मात्रास्पर्शास्तु कौन्तेय शीतोष्णसुखदुःखदाः ।",
+        "आगमापायिनोऽनित्यास्तांस्तितिक्षस्व भारत ॥"
+      ],
+      "iast": [
+        "mātrāsparśās tu kaunteya śītoṣṇasukhaduḥkhadāḥ |",
+        "āgamāpāyino 'nityās tāṃs titikṣasva bhārata ||"
+      ],
+      "meaning": "Sensory contact brings heat and cold, pleasure and pain; these experiences arise and pass. The teaching invites steadiness through change.",
+      "wisdom": "Emotional numbness can feel like distance from feelings or experiences. Possible bodily experiences: A sense of distance, flatness or disconnection. What it may invite me to notice: A possible need for rest, safety or support.",
+      "deep": [
+        "What gentle support might help?",
+        "Recall a recent experience of numbness. What happened, what did I notice, and what did I need?"
+      ],
+      "live": "I can meet myself where I am without forcing an emotion."
+    },
+    {
+      "dimension": "Emotions",
+      "topic": "connection",
+      "title": "Hope",
+      "sanskrit": "Bhāva",
+      "id": "awareness-emotions-hope",
+      "question": "What possibility matters to me?",
+      "source": "Patañjali Yoga Sūtra 1.33",
+      "verse": [
+        "मैत्रीकरुणामुदितोपेक्षाणां सुखदुःखपुण्यापुण्यविषयाणां भावनातश्चित्तप्रसादनम् ॥"
+      ],
+      "iast": [
+        "maitrīkaruṇāmuditopekṣāṇāṃ sukhaduḥkhapuṇyāpuṇyaviṣayāṇāṃ bhāvanātaś cittaprasādanam"
+      ],
+      "meaning": "Friendliness toward happiness, compassion toward suffering, joy toward virtue and equanimity toward non-virtue cultivate clarity of mind.",
+      "wisdom": "Hope is a sense that meaningful possibilities remain. Possible bodily experiences: Lightness, anticipation or renewed energy. What it may invite me to notice: A valued possibility or source of meaning.",
+      "deep": [
+        "What small action could nurture it?",
+        "Recall a recent experience of hope. What happened, what did I notice, and what did I need?"
+      ],
+      "live": "I can nurture hope without demanding certainty."
+    },
+    {
+      "dimension": "Emotions",
+      "topic": "connection",
+      "title": "Gratitude",
+      "sanskrit": "Bhāva",
+      "id": "awareness-emotions-gratitude",
+      "question": "What am I appreciating today?",
+      "source": "Patañjali Yoga Sūtra 1.33",
+      "verse": [
+        "मैत्रीकरुणामुदितोपेक्षाणां सुखदुःखपुण्यापुण्यविषयाणां भावनातश्चित्तप्रसादनम् ॥"
+      ],
+      "iast": [
+        "maitrīkaruṇāmuditopekṣāṇāṃ sukhaduḥkhapuṇyāpuṇyaviṣayāṇāṃ bhāvanātaś cittaprasādanam"
+      ],
+      "meaning": "Friendliness toward happiness, compassion toward suffering, joy toward virtue and equanimity toward non-virtue cultivate clarity of mind.",
+      "wisdom": "Gratitude is appreciation for what we receive or recognize as meaningful. Possible bodily experiences: Warmth, tenderness or quiet delight. What it may invite me to notice: Connection, generosity or something valued.",
+      "deep": [
+        "How might I express that appreciation?",
+        "Recall a recent experience of gratitude. What happened, what did I notice, and what did I need?"
+      ],
+      "live": "I can appreciate what is present without denying what is difficult."
+    },
+    {
+      "dimension": "Emotions",
+      "topic": "connection",
+      "title": "Pride",
+      "sanskrit": "Bhāva",
+      "id": "awareness-emotions-pride",
+      "question": "What effort am I proud of?",
+      "source": "Patañjali Yoga Sūtra 1.33",
+      "verse": [
+        "मैत्रीकरुणामुदितोपेक्षाणां सुखदुःखपुण्यापुण्यविषयाणां भावनातश्चित्तप्रसादनम् ॥"
+      ],
+      "iast": [
+        "maitrīkaruṇāmuditopekṣāṇāṃ sukhaduḥkhapuṇyāpuṇyaviṣayāṇāṃ bhāvanātaś cittaprasādanam"
+      ],
+      "meaning": "Friendliness toward happiness, compassion toward suffering, joy toward virtue and equanimity toward non-virtue cultivate clarity of mind.",
+      "wisdom": "Pride can arise when we recognize effort, growth or achievement. Possible bodily experiences: Warmth, energy or confidence. What it may invite me to notice: A value, accomplishment or meaningful effort.",
+      "deep": [
+        "How can I celebrate growth with humility?",
+        "Recall a recent experience of pride. What happened, what did I notice, and what did I need?"
+      ],
+      "live": "I can honor my growth without comparing myself to others."
+    },
+    {
+      "dimension": "Emotions",
+      "topic": "connection",
+      "title": "Relief",
+      "sanskrit": "Bhāva",
+      "id": "awareness-emotions-relief",
+      "question": "What has become lighter?",
+      "source": "Patañjali Yoga Sūtra 1.33",
+      "verse": [
+        "मैत्रीकरुणामुदितोपेक्षाणां सुखदुःखपुण्यापुण्यविषयाणां भावनातश्चित्तप्रसादनम् ॥"
+      ],
+      "iast": [
+        "maitrīkaruṇāmuditopekṣāṇāṃ sukhaduḥkhapuṇyāpuṇyaviṣayāṇāṃ bhāvanātaś cittaprasādanam"
+      ],
+      "meaning": "Friendliness toward happiness, compassion toward suffering, joy toward virtue and equanimity toward non-virtue cultivate clarity of mind.",
+      "wisdom": "Relief may arise when pressure, uncertainty or difficulty eases. Possible bodily experiences: An easier breath or release of tension. What it may invite me to notice: A need for rest or renewed safety.",
+      "deep": [
+        "What do I need after this experience?",
+        "Recall a recent experience of relief. What happened, what did I notice, and what did I need?"
+      ],
+      "live": "I can welcome ease when it arrives."
+    },
+    {
+      "dimension": "Emotions",
+      "topic": "connection",
+      "title": "Contentment",
+      "sanskrit": "Bhāva",
+      "id": "awareness-emotions-contentment",
+      "question": "What feels sufficient right now?",
+      "source": "Patañjali Yoga Sūtra 2.42",
+      "verse": [
+        "सन्तोषादनुत्तमः सुखलाभः ॥"
+      ],
+      "iast": [
+        "santoṣād anuttamaḥ sukhalābhaḥ"
+      ],
+      "meaning": "From contentment comes unsurpassed happiness.",
+      "wisdom": "Contentment is a sense of enoughness in the present. Possible bodily experiences: Ease, steadiness or quiet satisfaction. What it may invite me to notice: A sense of alignment or enoughness.",
+      "deep": [
+        "How can I appreciate this moment?",
+        "Recall a recent experience of contentment. What happened, what did I notice, and what did I need?"
+      ],
+      "live": "I can appreciate what I have while continuing to grow."
+    },
+    {
+      "dimension": "Emotions",
+      "topic": "connection",
+      "title": "Awe",
+      "sanskrit": "Bhāva",
+      "id": "awareness-emotions-awe",
+      "question": "What invites wonder in my life?",
+      "source": "Patañjali Yoga Sūtra 1.33",
+      "verse": [
+        "मैत्रीकरुणामुदितोपेक्षाणां सुखदुःखपुण्यापुण्यविषयाणां भावनातश्चित्तप्रसादनम् ॥"
+      ],
+      "iast": [
+        "maitrīkaruṇāmuditopekṣāṇāṃ sukhaduḥkhapuṇyāpuṇyaviṣayāṇāṃ bhāvanātaś cittaprasādanam"
+      ],
+      "meaning": "Friendliness toward happiness, compassion toward suffering, joy toward virtue and equanimity toward non-virtue cultivate clarity of mind.",
+      "wisdom": "Awe can arise in the presence of something vast, beautiful or meaningful. Possible bodily experiences: Stillness, wonder or a sense of expansiveness. What it may invite me to notice: Connection to something beyond everyday concerns.",
+      "deep": [
+        "What does this experience reveal to me?",
+        "Recall a recent experience of awe. What happened, what did I notice, and what did I need?"
+      ],
+      "live": "I can make room for wonder and curiosity."
+    }
+  ]
+}</script><script src="awareness-reader.js?v=4" defer></script><script>if(location.hash==="#release")location.replace("emotions-release.html#release");</script></body></html>
