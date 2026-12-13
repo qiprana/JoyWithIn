@@ -36,3 +36,5 @@ html body .aw-shell [hidden]{display:none!important}
 @media(max-width:760px){.aw-workspace{grid-template-columns:1fr;gap:12px}html body .aw-rail{display:flex;overflow-x:auto;padding:8px}html body .aw-rail h3{display:none}html body .aw-rail button{flex:0 0 210px;font-size:.92rem}html body .aw-panel{padding:18px 14px}}
 
 /* Keep verses and prose comfortably within the reader. */ .aw-workspace>*{min-width:0}html body .aw-panel{box-sizing:border-box;min-width:0;overflow-wrap:break-word}html body .aw-panel .aw-section,html body .aw-panel .aw-verse{max-width:100%;min-width:0;box-sizing:border-box}html body .aw-panel p{white-space:normal;overflow-wrap:break-word}html body .aw-panel .aw-iast{line-height:1.7;overflow-wrap:anywhere}html body .aw-panel .aw-sanskrit{font-size:clamp(1.05rem,2.1vw,1.35rem);line-height:1.85}html body .aw-navigation{gap:8px}html body .aw-navigation #aw-done{margin-left:auto}@media(max-width:650px){html body .aw-panel .aw-verse{padding:12px 8px}}
+
+html body .aw-affirm{font:italic 400 clamp(1.2rem,2vw,1.5rem)/1.7 Georgia,serif!important;text-align:center;background:#fffdf7;padding:16px;border-radius:10px;color:#294e38}
