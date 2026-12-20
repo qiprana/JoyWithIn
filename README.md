@@ -1,13 +1,21 @@
 # JoyWithIn
 
-A space for self-exploration, reflection, and personal growth.
+A journey of self-discovery through Ayurveda, Yoga and Bhagavad Gītā wisdom.
 
-Hosting: GitHub Pages. No Cloudflare deployment required.
+Hosting: GitHub Pages. The primary experience is `index.html`,
+`reflections.html#wisdom`, and `affirmations.html#explore`.
 
-## Working baseline
+The shared catalog in `scripture-wisdom.js` uses the existing cited passages in
+`nourish-data.js` and `gita-collection.js`. Texts and references are distinguished
+from contemporary meanings, applications, reflections and affirmations.
+The original InnerDivine affirmation collection is no longer part of the active
+site; the 21-day journey now uses scripture-inspired affirmations and a separate
+browser storage key. Personal affirmations, saved reflections and favorites use
+their previous storage keys.
 
-The site code from InnerDivine's `preview` commit [93e142f](https://github.com/qiprana/InnerDivine/commit/93e142f8149cdeab0dd0a57643f187268f7e13bf) was merged into this repository. The existing JoyWithIn-only wisdom, journal, and emotion pages are retained, with their older dependencies preserved under `legacy-*`. The previous complete version is preserved in branch `backup-before-preview-merge`.
+The prior versions remain in `backup-before-scripture-restructure` and
+`backup-before-preview-merge`. Do not run the old manually triggered
+`import-source.yml` workflow; it would overwrite this baseline with old content.
 
-The source deployment's CNAME and automation workflows are intentionally not imported. Do not run the old manually triggered `import-source.yml` workflow: it imports a December 12 snapshot and can overwrite this baseline.
-
-The main experience is `index.html`, `reflections.html#start`, and `affirmations.html#explore`. Continue future work here, not the InnerDivine deployment.
+Check the catalog with `node tests/test_scripture_catalog.js`. See tests/README.md
+for browser regressions.

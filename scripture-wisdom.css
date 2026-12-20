@@ -1,0 +1,37 @@
+/* JoyWithIn scripture-led home and reader. Keep the established card palette and controls. */
+body nav.site-nav.jw-primary-nav a.brand img.jw-brand-symbol{width:39px!important;min-width:39px;height:auto}
+body nav.site-nav.jw-primary-nav a.brand .aj-affirmation-brand-title{font-size:1.17rem}
+@media(min-width:1050px) and (max-width:1360px){body nav.site-nav.jw-primary-nav{flex-wrap:wrap!important;justify-content:center!important;gap:5px 9px!important}body nav.site-nav.jw-primary-nav>a.brand{margin:0!important}body nav.site-nav.jw-primary-nav>.site-library-access{margin:0!important}}
+@media(max-width:760px){body nav.site-nav.jw-primary-nav>a:not(.brand){font-size:.84rem!important;padding-inline:3px!important}body nav.site-nav.jw-primary-nav{gap:3px 8px!important}}
+.jw-foundations{margin:4px auto 18px;text-align:center}
+.jw-foundations h2,.jw-wisdom-heading h2{font:400 clamp(1.6rem,2.6vw,2.2rem)/1.3 Georgia,serif;color:#294e38;margin:0 0 17px}
+.jw-foundation-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.jw-foundation-card{display:flex;flex-direction:column;align-items:center;gap:7px;min-width:0;padding:23px 17px 19px;background:#f5f9f1;border:1px solid #c6d9c5;border-top:4px solid #91b18e;border-radius:17px;text-decoration:none!important;color:#294e38!important}
+.jw-foundation-card[data-foundation=yoga]{background:#faf7ed;border-color:#e7dabc;border-top-color:#c6a364;color:#6f592f!important}
+.jw-foundation-card[data-foundation=gita]{background:#f8f3f8;border-color:#e4d3db;border-top-color:#a985a0;color:#74546d!important}
+.jw-foundation-card:hover,.jw-foundation-card:focus-visible{filter:brightness(.97)}
+.jw-foundation-mark{font:400 1.55rem/1.4 Georgia,serif;min-height:36px}
+.jw-foundation-card h3{font:500 clamp(1.3rem,2.1vw,1.72rem)/1.3 Georgia,serif;margin:0;color:inherit}
+.jw-foundation-card p{font:italic 1.1rem/1.4 Georgia,serif;margin:0;color:inherit}
+.jw-foundation-card small{font:.92rem/1.5 Georgia,serif;margin:0 0 9px}
+.jw-foundation-action{font:600 .91rem/1.4 Georgia,serif;margin-top:auto;text-decoration:underline;text-underline-offset:3px}
+.jw-practice-entry{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 24px;padding:14px 0 20px;border-bottom:1px solid #d5e4d0;margin-bottom:27px}
+.jw-practice-entry a{font:600 .98rem/1.6 Georgia,serif;color:#31583a;text-decoration:underline;text-underline-offset:3px}
+.jw-wisdom-heading{text-align:center;margin:10px auto 18px}.jw-wisdom-heading h2{margin-bottom:7px}.jw-wisdom-heading p{color:#41654b;margin:0;font:1rem/1.55 Georgia,serif}
+#drWisdom{max-width:1280px;margin:0 auto}
+.jw-wisdom-filter{display:flex;justify-content:center;align-items:center;gap:8px 12px;flex-wrap:wrap;margin:12px auto;color:#41654b}
+.jw-wisdom-filter label{font:600 .92rem/1.4 Georgia,serif}
+.jw-wisdom-filter input,.jw-wisdom-filter select{min-height:43px;box-sizing:border-box;border:1px solid #b9ceba;background:#fffefa;color:#294e38;padding:8px 12px;border-radius:9px;font:1rem/1.4 Georgia,serif;max-width:100%}
+.jw-wisdom-filter input{width:min(340px,100%)}
+#wisdomRail{display:grid;gap:5px;max-height:70vh;overflow:auto;box-sizing:border-box;padding:12px;border:1px solid #d5e4d0;border-radius:14px;color:#294e38;background:#fffefa;min-width:0}
+#wisdomRail .dr-title{line-height:1.4;padding:9px 11px}
+#wisdomRail small{display:block;font:.8rem/1.35 Georgia,serif;color:#56745c;margin-top:3px}
+#wisdomCards{display:grid;gap:14px}
+#wisdomCards[data-view=card]{grid-template-columns:repeat(2,minmax(0,1fr))}
+#wisdomCards[hidden],#wisdomPagination[hidden],#wisdomWorkspace[hidden],#drWisdom[hidden],.jw-need-tabs[hidden]{display:none!important}
+.jw-reflection-source-note{display:flex;gap:8px 20px;justify-content:space-between;align-items:center;flex-wrap:wrap;color:#41654b;font:.94rem/1.6 Georgia,serif;margin:0 auto 15px}
+.jw-reflection-source-note a,.jw-source-companion a{color:#31583a;text-decoration:underline;text-underline-offset:3px}
+.jw-source-companion{padding:11px 14px;background:#f5f9f1;border:1px solid #d5e4d0;border-radius:10px;text-align:center;font:.94rem/1.55 Georgia,serif;color:#41654b}
+.jw-source-companion p{margin:0 0 4px}.jw-scripture-label{font:.85rem/1.5 Georgia,serif;color:#56745c;text-align:center}
+#wisdomReader,#wisdomCards .dr-card{scroll-margin-top:calc(var(--id-global-nav-height,80px) + 18px)}
+@media(max-width:760px){.jw-foundation-grid,#wisdomCards[data-view=card]{grid-template-columns:1fr}.jw-foundation-card{padding:15px;gap:4px}.jw-practice-entry{gap:8px 15px}.jw-wisdom-filter{display:grid;grid-template-columns:1fr;gap:5px}.jw-wisdom-filter input,.jw-wisdom-filter select{width:100%}.jw-wisdom-filter label:not(:first-child){margin-top:5px}#wisdomRail{max-height:230px}.jw-wisdom-heading p{font-size:.93rem}}

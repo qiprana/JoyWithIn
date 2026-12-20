@@ -32,3 +32,12 @@ for desktop/mobile Chromium and WebKit. A passing workflow is a prerequisite for
 future promotion decisions; it does not itself change Cloudflare's automatic
 deployment settings or repository branch protection. Review failures and screenshots
 before approving changes. Never merge a failing build.
+
+## Scripture-led JoyWithIn
+
+Run `node tests/test_scripture_catalog.js` for catalog integrity: 147 cited wisdom
+records, 64 unique scripture-inspired affirmations, stable IDs, and enough
+affirmations in each tradition for the 21-day practice. The browser suite also
+covers the three foundation links, wisdom filters, panel/list/card reader,
+journal saving, and retirement of legacy InnerDivine affirmation search results.
+The former imported player is a redirect, not a playable original recording.

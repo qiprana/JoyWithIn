@@ -16,7 +16,7 @@ BROWSER = os.environ.get("INNERDIVINE_BROWSER", "chromium")
 SIZE = os.environ.get("INNERDIVINE_VIEWPORT", "desktop")
 VIEWPORT = {"width": 390, "height": 844} if SIZE == "mobile" else {"width": 1440, "height": 900}
 ARTIFACTS = ROOT / "test-results" / (BROWSER + "-" + SIZE)
-JOURNEY = "innerDivine21DayJourneyV3"
+JOURNEY = "joywithinScriptureJourneyV1"
 FAVORITES = "innerDivineFavoritesV1"
 NOTES = "innerDivineNotesV1"
 PERSONAL = "innerdivine.personalizedAffirmations.v1"
@@ -127,28 +127,23 @@ class DailyPractice(unittest.TestCase):
 
     def test_02_collections_and_search(self):
         self.open("#explore")
-        expect(self.page.locator("#universalFeature")).to_be_hidden()
         topics = self.page.locator("#exploreTopics .explore-primary-collections button")
         expect(topics).to_have_count(4)
-        self.assertEqual(["universal", "custom", "self", "personal"], topics.evaluate_all("(buttons) => buttons.map(b => b.dataset.topic)"))
-        expect(self.page.locator("#universalFeature iframe")).to_have_count(0)
-        self.page.locator('[data-topic="custom"]').click()
-        expect(self.page.locator("#exploreMatchCount")).to_have_text("10 affirmations")
-        self.page.locator('[data-topic="self"]').click()
-        expect(self.page.locator("#universalFeature")).to_be_hidden()
-        self.page.locator('[data-topic="universal"]').click()
-        expect(self.page.locator("#universalFeature")).to_be_hidden()
-        expect(self.page.locator("#exploreMatchCount")).not_to_have_text("0 affirmations")
-        self.page.locator("#exploreSearch").fill("core")
-        expect(self.page.locator("#exploreMatchCount")).not_to_have_text("0 affirmations")
+        self.assertEqual(["ayurveda", "yoga", "gita", "personal"], topics.evaluate_all("(buttons) => buttons.map(b => b.dataset.topic)"))
+        for tradition in ("ayurveda", "yoga", "gita"):
+            self.page.locator('[data-topic="' + tradition + '"]').click()
+            expect(self.page.locator("#exploreMatchCount")).not_to_have_text("0 affirmations")
+            expect(self.page.locator("#exploreMeaning .gita-verse")).to_be_visible()
         self.page.locator("#exploreSearch").fill("Divine Alignment")
-        expect(self.page.locator("#exploreTitle")).to_contain_text("Divine Alignment")
+        expect(self.page.locator("#exploreMatchCount")).to_have_text("0 affirmations")
+        self.page.locator("#exploreSearch").fill("Purposeful action")
+        expect(self.page.locator("#exploreTitle")).to_contain_text("Purposeful action")
         self.select_tab("21-Day Journey", "#journeySection")
         self.assert_journey()
 
     def test_07_shared_practice_history_and_repeats(self):
         self.open("#explore")
-        self.page.locator("#exploreSearch").fill("Divine Alignment")
+        self.page.locator("#exploreSearch").fill("Purposeful action")
         button = self.page.locator("#exploreComplete")
         button.click()
         expect(button).to_contain_text("Practiced today (1)")
@@ -253,7 +248,7 @@ class DailyPractice(unittest.TestCase):
 
     def test_06_home_entry_points(self):
         self.page.goto(self.base + "/index.html", wait_until="domcontentloaded")
-        expect(self.page.locator("header.hero h1")).to_have_text("JoyWithin")
+        expect(self.page.locator("header.hero h1")).to_have_text("JoyWithIn")
         for fragment in ("start", "journal", "understand", "nourishing", "express"):
             self.assertGreater(self.page.locator('a[href="reflections.html#' + fragment + '"]').count(), 0)
         self.open("#journey")
@@ -264,8 +259,8 @@ class DailyPractice(unittest.TestCase):
         for path in ("index.html", "affirmations.html", "reflections.html", "about.html", "why-affirmations.html", "acknowledgements.html"):
             self.page.goto(self.base + "/" + path, wait_until="domcontentloaded")
             links = self.page.locator(".jw-primary-nav > a:not(.brand)")
-            expect(links).to_have_count(3)
-            self.assertEqual(["Reconnect", "Explore Within", "My Journal"], links.all_text_contents())
+            expect(links).to_have_count(5)
+            self.assertEqual(["Home", "Reconnect", "Explore Within", "Wisdom", "My Journal"], links.all_text_contents())
             expect(self.page.locator(".jw-footer-nav a")).to_have_count(4)
             self.assertTrue(self.page.evaluate("document.documentElement.scrollWidth <= innerWidth + 2"), path + " must fit viewport")
             if path == "affirmations.html":
@@ -298,6 +293,25 @@ class DailyPractice(unittest.TestCase):
         expect(self.page.locator("#drFreeWriting")).to_have_value("")
         self.page.locator("[data-jw-journal]").click()
         expect(self.page.locator("#drSavedEntries")).not_to_contain_text("Release only.")
+
+    def test_13_scripture_library(self):
+        self.page.goto(self.base + "/index.html", wait_until="domcontentloaded")
+        expect(self.page.locator(".jw-foundation-card")).to_have_count(3)
+        self.page.locator('.jw-foundation-card[data-foundation="ayurveda"]').click()
+        expect(self.page.locator("#wisdomCount")).to_have_text("32 wisdom reflections")
+        expect(self.page.locator("#wisdomReader .nourish-verse")).to_be_visible()
+        expect(self.page.locator("#wisdomReader .nourish-iast")).to_be_visible()
+        expect(self.page.locator("#wisdomReader")).to_contain_text("Inspired by the teaching")
+        self.page.locator("#wisdomReader textarea").fill("Synthetic scripture reflection.")
+        self.page.locator("#wisdomReader").get_by_role("button", name="Save reflection", exact=True).click()
+        self.page.locator("#wisdomFoundations [data-foundation=yoga]").click()
+        expect(self.page.locator("#wisdomCount")).to_have_text("60 wisdom reflections")
+        self.page.locator('[data-wisdom-view="card"]').click()
+        expect(self.page.locator("#wisdomCards .dr-card")).to_have_count(12)
+        self.page.locator("#wisdomFoundations [data-foundation=gita]").click()
+        expect(self.page.locator("#wisdomCount")).to_have_text("55 wisdom reflections")
+        self.page.locator("[data-jw-journal]").click()
+        expect(self.page.locator("#drSavedEntries")).to_contain_text("Synthetic scripture reflection.")
 
     def test_12_four_needs_and_inner_parts(self):
         self.page.goto(self.base + "/index.html", wait_until="domcontentloaded")

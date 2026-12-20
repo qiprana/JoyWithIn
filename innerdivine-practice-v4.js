@@ -2,19 +2,15 @@
 (function(){
 'use strict';
 const $=id=>document.getElementById(id);
-const STORE={journey:'innerDivine21DayJourneyV3',legacy:'innerDivine30DayJourneyV2',history:'innerDivineJourneyHistoryV1',log:'innerDivinePracticeLogV1',notes:'innerDivineNotesV1',favorites:'innerDivineFavoritesV1',personal:'innerdivine.personalizedAffirmations.v1'};
+const STORE={journey:'joywithinScriptureJourneyV1',legacy:'innerDivine30DayJourneyV2',history:'innerDivineJourneyHistoryV1',log:'innerDivinePracticeLogV1',notes:'innerDivineNotesV1',favorites:'innerDivineFavoritesV1',personal:'innerdivine.personalizedAffirmations.v1'};
 const DAY_COUNT=21;
 const gitaRows=Array.isArray(window.INNERDIVINE_GITA)?window.INNERDIVINE_GITA:[];
 const TOPICS=[
- {id:'universal',name:'Gratitude & Connection',primary:true},
- {id:'custom',name:'Everyday Wellbeing',primary:true},
- {id:'self',name:'Knowing Yourself',primary:true},
+ {id:'ayurveda',name:'Ayurveda',primary:true},
+ {id:'yoga',name:'Yoga',primary:true},
+ {id:'gita',name:'Bhagavad Gītā',primary:true},
  {id:'personal',name:'My Affirmations',primary:true},
- ...(gitaRows.length?[{id:'gita',name:'Bhagavad Gītā'}]:[]),
  {id:'all',name:'All Affirmations'},
- {id:'examples',name:'Life Situations'},
- {id:'around',name:'Connection with Life'},
- {id:'sankalpa',name:'My Daily Sankalpa'},
  {id:'purpose',name:'Purpose & Clarity',test:/purpose|align|wisdom|focus|awareness|clarity|guidance|thought|choice/i},
  {id:'love',name:'Love & Relationships',test:/love|kind|relationship|friend|family|dignity|respect|compassion|care|heart/i},
  {id:'wellbeing',name:'Health & Well-being',test:/heal|health|sleep|rest|body|well.being|vibrant|resilien/i},
@@ -22,33 +18,15 @@ const TOPICS=[
  {id:'gratitude',name:'Gratitude & Service',test:/grateful|gratitude|service|blessing|giving|selfless|divine grace/i},
  {id:'strength',name:'Strength & Trust',test:/strength|confidence|courage|trust|protect|discipline|resilien|growth/i}
 ];
-const pool=Array.isArray(AFFIRMATION_POOL)?AFFIRMATION_POOL:[];
-const withinCards=[...document.querySelectorAll('#selfSection .self-theme-card')];
-const selfAffirmationTexts=new Set(withinCards.map(card=>card.querySelector('.self-affirmation-text')?.textContent?.trim()).filter(Boolean));
-withinCards.forEach(card=>{
- const title=card.querySelector('h3')?.textContent?.trim();
- const affirmation=card.querySelector('.self-affirmation-text')?.textContent?.trim();
- const identity=card.dataset.legacyAffirmation||affirmation;
- if(title&&affirmation&&!pool.some(x=>(x.identity||x.affirmation)===identity))pool.push({title,affirmation,identity,sourceUnverified:card.dataset.sourceUnverified==='true',sourceTitle:'Within Me · '+title,within:true});
-});
-pool.forEach(item=>{
- if(['Healthy Body, Creative Mind','Restful Sleep'].includes(item.title)){item.within=true;item.sourceTitle='Within Me · '+item.title;}
-});
 function hash(text){let h=2166136261;for(let i=0;i<text.length;i++){h^=text.charCodeAt(i);h=Math.imul(h,16777619);}return (h>>>0).toString(36);}
-pool.forEach((item,i)=>{item.id='aff-'+hash(item.identity||item.affirmation);item.poolIndex=i;item.tags=TOPICS.filter(t=>t.test&&t.test.test(item.title+' '+item.affirmation)).map(t=>t.id);if(i<7){item.tags.unshift('universal','around');item.sourceTitle='Gratitude & Connection · '+item.title;}else if(i<17){item.tags.unshift('custom');if(![7,15,16].includes(i))item.tags.push('around');item.sourceTitle='Everyday Wellbeing · '+item.title;}else{item.tags.unshift('self');item.sourceTitle='Knowing Yourself · '+item.title;if(item.title==='The Divine in All Beings')item.tags.push('around');}});
-// Append library examples after existing journey items to preserve saved indexes.
-for(const example of (typeof PERSONALIZED_EXAMPLES==='undefined'?[]:PERSONALIZED_EXAMPLES)){
- const existing=pool.find(item=>item.affirmation===example.affirmation);
- if(existing){existing.tags=[...new Set([...existing.tags,'examples','universal'])];existing.keywords=[existing.keywords,example.keywords].filter(Boolean).join(' ');if(example.safetyNote)existing.safetyNote=example.safetyNote;continue;}
- const item={...example,id:'aff-'+hash(example.affirmation),poolIndex:pool.length,sourceTitle:'Life Situations · '+example.title,tags:['examples','universal',...TOPICS.filter(t=>t.test&&t.test.test(example.title+' '+example.affirmation)).map(t=>t.id)]};
- pool.push(item);
-}
-// Append Gītā after the legacy pool: saved journey indexes and rotations remain unchanged.
-const legacyPoolLength=pool.length;
-for(const row of gitaRows){
- const item={title:row.title,affirmation:row.affirmation,id:'journal-theme-'+hash('Bhagavad Gītā|'+row.question),poolIndex:pool.length,sourceTitle:row.source,keywords:'Bhagavad Gita Geetha '+row.source+' '+row.theme,gita:row,tags:['gita',...TOPICS.filter(t=>t.test&&t.test.test(row.title+' '+row.affirmation)).map(t=>t.id)]};
- pool.push(item);
-}
+const scripture=window.JOY_SCRIPTURE;
+const pool=scripture.affirmations.map((record,i)=>({
+ id:record.id,title:record.gitaId?record.title:record.question,affirmation:record.affirmation,poolIndex:i,
+ sourceTitle:record.source,keywords:[record.source,record.dimension,record.topic,record.question].join(' '),
+ foundation:record.foundation,wisdomRecord:record,
+ gita:record.gitaId?gitaRows.find(r=>r.id===record.gitaId):undefined,
+ tags:[record.foundation,...TOPICS.filter(t=>t.test&&t.test.test(record.title+' '+record.question+' '+record.affirmation)).map(t=>t.id)]
+}));
 const byId=new Map(pool.map(item=>[item.id,item]));
 function safeGet(key,fallback){try{const value=JSON.parse(localStorage.getItem(key)||'null');return value===null?fallback:value;}catch(error){return fallback;}}
 function safeSet(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true;}catch(error){alert('This browser could not save your changes. Check available storage or private browsing settings.');return false;}}
@@ -57,51 +35,29 @@ function dateKey(date){return [date.getFullYear(),String(date.getMonth()+1).padS
 function formatDate(iso){const date=new Date(/^\d{4}-\d{2}-\d{2}$/.test(String(iso))?iso+'T12:00:00':iso);return Number.isNaN(date.getTime())?String(iso||''):date.toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'});}
 function shuffle(items){const arr=items.slice();for(let i=arr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]];}return arr;}
 function balancedSequence(locked){
- const fixed=locked||{};
- const used=new Set(Object.values(fixed));
- const within=shuffle(pool.map((_,i)=>i).filter(i=>pool[i].within&&!used.has(i)&&!pool[i].sourceUnverified&&!pool[i].example&&!pool[i].gita));
- const around=shuffle(pool.map((_,i)=>i).filter(i=>!pool[i].within&&!used.has(i)&&!pool[i].sourceUnverified&&!pool[i].example&&!pool[i].gita));
- const seq=Array(DAY_COUNT);
+ const fixed=locked||{},used=new Set(Object.values(fixed));
+ const kinds=['ayurveda','yoga','gita'],groups=kinds.map(k=>shuffle(pool.map((_,i)=>i).filter(i=>pool[i].foundation===k&&!used.has(i))));
+ const seq=[];
  for(let i=0;i<DAY_COUNT;i++){
-  if(Object.prototype.hasOwnProperty.call(fixed,i)){seq[i]=fixed[i];continue;}
-  const prefer=i%2===0?within:around,other=i%2===0?around:within;
-  const source=prefer.length?prefer:other;
-  if(!source.length)throw Error('Not enough unique affirmations to complete a 21-day journey.');
-  seq[i]=source.shift();
+  if(Object.prototype.hasOwnProperty.call(fixed,i)){seq.push(fixed[i]);continue;}
+  const group=groups[i%3].length?groups[i%3]:groups.find(g=>g.length);
+  if(!group)throw Error('Not enough unique scripture affirmations.');
+  seq.push(group.shift());
  }
  return seq;
 }
-function validSequence(seq){return Array.isArray(seq)&&seq.length===DAY_COUNT&&new Set(seq).size===DAY_COUNT&&seq.every(i=>Number.isInteger(i)&&i>=0&&i<legacyPoolLength);}
+function validSequence(seq){return Array.isArray(seq)&&seq.length===DAY_COUNT&&new Set(seq).size===DAY_COUNT&&seq.every(i=>Number.isInteger(i)&&i>=0&&i<pool.length);}
 function loadJourney(){
  const existing=safeGet(STORE.journey,null);
- if(existing&&validSequence(existing.sequence))return {sequence:existing.sequence,completed:existing.completed&&typeof existing.completed==='object'?existing.completed:{},selectedDay:Math.min(DAY_COUNT,Math.max(1,Number(existing.selectedDay)||1)),startedAt:existing.startedAt||dateKey(new Date())};
- const old=safeGet(STORE.legacy,null);
- if(old&&validSequence(old.sequence)){
-  const migration={sequence:old.sequence.slice(),completed:old.completed||{},selectedDay:Math.min(DAY_COUNT,Math.max(1,Number(old.selectedDay)||1)),startedAt:dateKey(new Date())};
-  safeSet(STORE.journey,migration);return migration;
+ if(existing&&existing.collection==='scripture-v1'&&validSequence(existing.sequence)){
+  return {collection:'scripture-v1',sequence:existing.sequence,completed:existing.completed&&typeof existing.completed==='object'?existing.completed:{},selectedDay:Math.min(DAY_COUNT,Math.max(1,Number(existing.selectedDay)||1)),startedAt:existing.startedAt||dateKey(new Date())};
  }
- if(old&&Array.isArray(old.sequence)&&old.sequence.length===30&&Object.keys(old.completed||{}).length){
-  const archive=safeGet(STORE.history,[]);
-  if(!archive.some(x=>x.legacyDays===30&&JSON.stringify(x.completed)===JSON.stringify(old.completed)))safeSet(STORE.history,[...archive,{...old,legacyDays:30,archivedAt:new Date().toISOString()}].slice(-25));
- }
- const fresh={sequence:balancedSequence(),completed:{},selectedDay:1,startedAt:dateKey(new Date())};
+ // Old InnerDivine journeys stay in their original browser-storage keys; never reinterpret their numeric indexes.
+ const fresh={collection:'scripture-v1',sequence:balancedSequence(),completed:{},selectedDay:1,startedAt:dateKey(new Date())};
  safeSet(STORE.journey,fresh);return fresh;
 }
 let journey=loadJourney();
-/* Preserve day numbers and completion records; replace only unverified text slots. */
-if(journey.sequence.some(i=>pool[i]?.sourceUnverified)){
- const used=new Set(journey.sequence.filter(i=>!pool[i]?.sourceUnverified));
- journey.sequence=journey.sequence.map(i=>{
-  if(!pool[i]?.sourceUnverified)return i;
-  const replacement=pool.findIndex((item,index)=>!item.sourceUnverified&&!item.gita&&!used.has(index)&&item.within);
-  const next=replacement>=0?replacement:pool.findIndex((item,index)=>!item.sourceUnverified&&!item.gita&&!used.has(index));
-  if(next<0)return i;
-  used.add(next);return next;
- });
- safeSet(STORE.journey,journey);
-}
-
-let selectedDay=journey.selectedDay,selectedExploreId=pool[0]?.id||'',selectedTopic='universal',search='',favoriteFilter='all',mode='journey',notesOpen={};
+let selectedDay=journey.selectedDay,selectedExploreId=pool[0]?.id||'',selectedTopic='all',search='',favoriteFilter='all',mode='journey',notesOpen={};
 let exploreView='panel';
 if(journey.completed[selectedDay]&&journey.completed[selectedDay]!==dateKey(new Date())){
  const next=Array.from({length:DAY_COUNT},(_,i)=>i+1).find(n=>n>=selectedDay&&!journey.completed[n]);
@@ -209,217 +165,25 @@ function renderNotesPanel(host,item){
  cancel.addEventListener('click',()=>{editingId=null;textarea.value='';save.textContent='Save reflection';cancel.hidden=true;feedback.textContent='';});
  redraw();
 }
-const REFLECTION_PROMPTS={
-  "Divine Alignment": [
-    "What do I understand from this affirmation?",
-    "What does divine mean to me?",
-    "What does divine alignment mean to me?",
-    "What is my deeper purpose?"
-  ],
-  "An Instrument of Love": [
-    "What do I understand from this affirmation?",
-    "What does love mean to me?",
-    "What does it mean to me to be an instrument of love?",
-    "When do I feel loved?"
-  ],
-  "A Channel of Grace": [
-    "What do I understand from this affirmation?",
-    "What does grace mean to me?",
-    "When have I experienced grace in my life?",
-    "How might I share it with those around me?"
-  ],
-  "Healthy Body, Loving Mind": [
-    "What do I understand from this affirmation?",
-    "What does a healthy body and a loving mind mean to me?",
-    "What is my body asking me to notice today?",
-    "What would help me care for my body, mind and inner life today?"
-  ],
-  "Pure Thoughts, Sweet Words, Selfless Deeds": [
-    "What do I understand from this affirmation?",
-    "What do pure thoughts, sweet words and selfless deeds mean to me in everyday life?",
-    "What am I telling myself today, and how does it affect the way I live?",
-    "Which quality would I like to bring into my choices tomorrow?"
-  ],
-  "Love, Dignity & Respect": [
-    "What do I understand from this affirmation?",
-    "What does love mean to me?",
-    "What do dignity and respect mean to me?",
-    "When did I feel truly heard or connected with someone today?"
-  ],
-  "Radiating Love & Blessings": [
-    "What do I understand from this affirmation?",
-    "What does a blessing mean to me?",
-    "What does it mean to radiate love and blessings through my thoughts and interactions?",
-    "How can I share a little of the joy I experienced with someone else?"
-  ],
-  "Connected to the Divine": [
-    "What do I understand from this affirmation?",
-    "What does divine mean to me?",
-    "What does being connected to the divine mean to me?",
-    "When did I recognize something sacred or meaningful within myself today?"
-  ],
-  "Surrounded by Loving Souls": [
-    "What do I understand from this affirmation?",
-    "What does a loving soul mean to me?",
-    "Who makes me feel loved?",
-    "What have I received today that I may have overlooked?"
-  ],
-  "Inner Connection & Serenity": [
-    "What do I understand from this affirmation?",
-    "What does serenity mean to me?",
-    "What does being connected to myself mean to me?",
-    "What helps me feel connected with my inner self and recognize serenity in others?"
-  ],
-  "Healthy Relationships": [
-    "What do I understand from this affirmation?",
-    "What does a healthy relationship mean to me?",
-    "When did I feel truly heard or connected with someone today?",
-    "What boundary would help me care for myself and others with respect?"
-  ],
-  "Radiating Love": [
-    "What do I understand from this affirmation?",
-    "What does love mean to me?",
-    "What does it mean to radiate love?",
-    "How can I share a little of the joy I experienced with someone else?"
-  ],
-  "Recognising Virtues & Joy": [
-    "What do I understand from this affirmation?",
-    "What does joy mean to me?",
-    "What virtues do I appreciate in others?",
-    "What small moment brought me joy or appreciation today?"
-  ],
-  "Joy Through Connection": [
-    "What do I understand from this affirmation?",
-    "What does joy mean to me?",
-    "What does connection mean to me?",
-    "What do I discover about joy when I connect with and learn from other people?"
-  ],
-  "Healthy Body, Creative Mind": [
-    "What do I understand from this affirmation?",
-    "What does creativity mean to me?",
-    "What is my body asking me to notice today?",
-    "What gives me a sense of renewal, and how can I make space for it?"
-  ],
-  "Restful Sleep": [
-    "What do I understand from this affirmation?",
-    "What does rest mean to me?",
-    "What helps me feel rested?",
-    "What am I carrying that I can gently set aside for now?"
-  ],
-  "The Divine Within": [
-    "What do I understand from this affirmation?",
-    "What does divine mean to me?",
-    "What do I understand by Inner Divine?",
-    "Who am I when I set aside all my titles, roles, and responsibilities?"
-  ],
-  "Love and Self-Acceptance": [
-    "What do I understand from this affirmation?",
-    "What does self-acceptance mean to me?",
-    "Am I extending to myself the same compassion that I offer others?",
-    "What can I acknowledge as it is, even if I wish it were different?"
-  ],
-  "Honoring My Journey": [
-    "What do I understand from this affirmation?",
-    "What does honoring my journey mean to me?",
-    "What did today teach me about myself?",
-    "Can I experience fulfillment without constantly accomplishing something?"
-  ],
-  "Honoring Inner Silence": [
-    "What do I understand from this affirmation?",
-    "What does inner silence mean to me?",
-    "What do I notice about myself when I have a moment of quiet?",
-    "What helps me return to the present when my mind feels busy?"
-  ],
-  "Honoring My Dharma": [
-    "What do I understand from this affirmation?",
-    "What does dharma mean to me?",
-    "Where do my choices reflect what truly matters to me?",
-    "Am I living from my inner truth or from the expectations of others?"
-  ],
-  "Honoring My Boundaries": [
-    "What do I understand from this affirmation?",
-    "What does a boundary mean to me?",
-    "What boundary would help me care for myself and others with respect?",
-    "What feeling or thought needs my attention today?"
-  ],
-  "Inner Wisdom": [
-    "What do I understand from this affirmation?",
-    "What does inner wisdom mean to me?",
-    "What does my soul need that my busy mind has been overlooking?",
-    "What do I notice about myself when I have a moment of quiet?"
-  ],
-  "Honoring My Evolution": [
-    "What do I understand from this affirmation?",
-    "What does personal growth mean to me?",
-    "What did a challenge teach me about myself?",
-    "What awareness would I like to carry into tomorrow?"
-  ],
-  "Honoring My Existence": [
-    "What do I understand from this affirmation?",
-    "What does honoring my existence mean to me?",
-    "Who am I when I set aside all my titles, roles, and responsibilities?",
-    "Can I experience fulfillment without constantly accomplishing something?"
-  ],
-  "The Divine in All Beings": [
-    "What do I understand from this affirmation?",
-    "What does divine mean to me?",
-    "Where did I notice beauty, kindness or interconnectedness in the world around me?",
-    "How can my thoughts, words and actions express the connection I feel with life?"
-  ],
-  "Purpose and Selfless Service": [
-    "What do I understand from this affirmation?",
-    "What does selfless service mean to me?",
-    "What is meaningful to you?",
-    "What small action would bring me closer to the way I wish to live?"
-  ],
-  "Honoring My Life Journey": [
-    "What do I understand from this affirmation?",
-    "What does my life journey mean to me?",
-    "What did a challenge teach me about myself?",
-    "Am I living from my inner truth or from the expectations of others?"
-  ],
-  "Honoring the Divine Within": [
-    "What do I understand from this affirmation?",
-    "What do I understand by Inner Divine?",
-    "What does divine mean to me?",
-    "When did I recognize something sacred or meaningful within myself today?"
-  ],
-  "Honoring the Healer Within": [
-    "What do I understand from this affirmation?",
-    "What does healing mean to me?",
-    "What is my body asking me to notice today?",
-    "What would help me care for my body, mind and inner life today?"
-  ],
-  "Honoring My Imperfections": [
-    "What do I understand from this affirmation?",
-    "What does accepting my imperfections mean to me?",
-    "Am I extending to myself the same compassion that I offer others?",
-    "What can I acknowledge as it is, even if I wish it were different?"
-  ],
-  "Wisdom of My Soul": [
-    "What do I understand from this affirmation?",
-    "What does soul mean to me?",
-    "What does my soul need that my busy mind has been overlooking?",
-    "Am I living from my inner truth or from the expectations of others?"
-  ]
-};
 function renderReflectionPrompts(host,item){
  if(!host||!item)return;
  host.replaceChildren();
  host.append($node('strong','','Pause and reflect'));
  const themePrompts={purpose:'What does purpose mean to me?',love:'What does love mean to me?',wellbeing:'What is my body asking me to notice today?',peace:'What does peace mean to me?',gratitude:'What does gratitude mean to me?',strength:'What does inner strength mean to me?'};
- const prompts=item.gita?[item.gita.question]:REFLECTION_PROMPTS[item.title]||["What do I understand from this affirmation?",...topicFor(item).filter(id=>themePrompts[id]).slice(0,1).map(id=>themePrompts[id]),'What feeling or thought needs my attention today?','What small action would bring me closer to the way I wish to live?'];
+ const prompts=item.wisdomRecord?[item.wisdomRecord.question,...(item.wisdomRecord.deep||[])]:["What do I understand from this affirmation?",...topicFor(item).filter(id=>themePrompts[id]).slice(0,1).map(id=>themePrompts[id]),'What feeling or thought needs my attention today?','What small action would bring me closer to the way I wish to live?'];
  const list=$node('ul','affirmation-reflection-prompts');prompts.forEach(q=>list.append($node('li','',q)));host.append(list);
  host.append($node('p','reflection-subtitle','Take a moment to consider these questions. Write your thoughts if you wish.'));
  const editor=$node('div','affirmation-reflection-editor');host.append(editor);renderNotesPanel(editor,item);
 }
 function matchingMeaning(item){return null;}
-function gitaContext(item){
- const section=$node('section','gita-companion');
- section.append($node('p','reader-eyebrow',item.gita.source));
- const verse=$node('p','gita-verse',item.gita.verse);verse.lang='sa';section.append(verse);
- section.append($node('h4','','Meaning'),$node('p','',item.gita.meaning),$node('h4','','Reflect within'),$node('p','gita-question',item.gita.question));
- const link=$node('a','gita-reflection-link','Explore this reflection');link.href='reflections.html#gita-'+item.gita.id;section.append(link);
+function scriptureContext(item){
+ const record=item.wisdomRecord,section=$node('section','gita-companion');
+ section.append($node('p','reader-eyebrow',record.source));
+ const verse=$node('p','gita-verse',record.verse.join('\n'));verse.lang='sa';section.append(verse);
+ if(record.iast?.length)section.append($node('p','nourish-iast',record.iast.join('\n')));
+ section.append($node('h4','','Meaning'),$node('p','',record.meaning),$node('h4','','Reflect within'),$node('p','gita-question',record.question));
+ const link=$node('a','gita-reflection-link','Explore this teaching');link.href=scripture.href(record);section.append(link);
+ section.append($node('p','jw-scripture-label','Affirmation inspired by the teaching · not a quotation'));
  return section;
 }
 function refreshAffirmationButtons(){
@@ -448,164 +212,7 @@ function bindAffirmationActions(prefix,getCurrent){
  $(prefix+'Reflect').addEventListener('click',()=>openNotes(prefix,getCurrent()));
 }
 let journeyView='panel';
-const AFFIRMATION_EMPHASIS={
- "Divine Alignment": [
-  "divine grace",
-  "conscious awareness",
-  "highest spiritual purpose"
- ],
- "An Instrument of Love": [
-  "instrument of your love and grace",
-  "kind, caring, and loving souls"
- ],
- "A Channel of Grace": [
-  "your channel",
-  "your love and blessings"
- ],
- "Healthy Body, Loving Mind": [
-  "healthy resilient body",
-  "pure loving mind",
-  "we are all connected",
-  "divinity and serenity"
- ],
- "Pure Thoughts, Sweet Words, Selfless Deeds": [
-  "pure and loving",
-  "sweet, polite and respectful",
-  "selfless and noble"
- ],
- "Love, Dignity & Respect": [
-  "love, dignity, and respect"
- ],
- "Radiating Love & Blessings": [
-  "radiate love and blessings"
- ],
- "Connected to the Divine": [
-  "pure, loving, calm, peaceful, powerful soul",
-  "always connected to the divine"
- ],
- "Surrounded by Loving Souls": [
-  "kind, caring, and loving souls"
- ],
- "Inner Connection & Serenity": [
-  "connected with my inner self",
-  "serenity and divinity"
- ],
- "Healthy Relationships": [
-  "physically and mentally healthy",
-  "mutually loving and respectful"
- ],
- "Radiating Love": [
-  "radiate love and blessings"
- ],
- "Recognising Virtues & Joy": [
-  "recognise the virtues",
-  "share with them",
-  "very joyful"
- ],
- "Joy Through Connection": [
-  "Connecting with people",
-  "learning something from each other",
-  "enhances my happiness"
- ],
- "Healthy Body, Creative Mind": [
-  "healthy resilient human body",
-  "constructive creative loving mind"
- ],
- "Restful Sleep": [
-  "restful, rejuvenating sleep",
-  "well rested, calm, and vibrant",
-  "magnificent creation"
- ],
- "The Divine Within": ["true reflection of the divine","divine within me"],
- "The Healer Within": ["healing and well-being of others","my own body, mind, and soul","compassion, nourishment, and care"],
- "Body, Mind, and Soul": [
-  "body, mind, and soul",
-  "sacred expressions of universal consciousness"
- ],
- "Love and Self-Acceptance": ["permission to be human","continue learning","at peace with myself"],
- "Honoring My Journey": ["every experience, every struggle, every sacrifice, and every blessing","embrace my journey with gratitude","without judgment or regret"],
- "Honoring Inner Silence": [
-  "sacred space within me",
-  "rest in that silence"
- ],
- "Honoring My Dharma": [
-  "opportunity to serve",
-  "sincerity and dedication",
-  "without becoming attached"
- ],
- "Honoring My Boundaries": [
-  "compassionate without carrying everyone's burdens",
-  "without abandoning myself",
-  "rest, rejuvenate, and simply be"
- ],
- "Inner Wisdom": ["deeper intelligence that guides my journey","not everything needs to be controlled"],
- "Honoring My Evolution": [
-  "release the need",
-  "new dimensions of myself",
-  "openness, courage, and curiosity"
- ],
- "Honoring My Existence": [
-  "My worth is not determined",
-  "worthy simply because I exist"
- ],
- "The Divine in All Beings": [
-  "divine within me",
-  "divine in all beings"
- ],
- "Inner Silence": [
-  "sacred space within me",
-  "rest in that silence"
- ],
- "Purpose and Selfless Service": [
-  "opportunity to serve",
-  "sincerity and dedication",
-  "without becoming attached"
- ],
- "Compassionate Boundaries": [
-  "compassionate without carrying everyone's burdens",
-  "without abandoning myself",
-  "rest, rejuvenate, and simply be"
- ],
- "Worth Beyond Accomplishments": [
-  "My worth is not determined",
-  "worthy simply because I exist"
- ],
- "Releasing and Letting Go": [
-  "release what no longer serves",
-  "higher purpose"
- ],
- "Living with Awareness": [
-  "serve without losing myself",
-  "love without fear",
-  "live with awareness"
- ],
- "Life Expressing Through Me": [
-  "not merely what I do",
-  "consciousness through which life expresses itself"
- ],
- "Honoring My Life Journey": [
-  "every experience, every struggle, every sacrifice, and every blessing",
-  "embrace my journey with gratitude",
-  "without judgment or regret"
- ],
- "Honoring the Divine Within": [
-  "expression of universal consciousness",
-  "sacred presence within myself"
- ],
- "Honoring the Healer Within": [
-  "my own body, mind, and soul",
-  "compassion, nourishment, and care"
- ],
- "Honoring My Imperfections": [
-  "permission to be human",
-  "continue learning",
-  "at peace with myself"
- ],
- "Wisdom of My Soul": [
-  "deeper intelligence that guides my journey",
-  "not everything needs to be controlled"
- ]
-};
+const AFFIRMATION_EMPHASIS={};
 function renderAffirmationWords(host,item){
  if(!host||!item)return host;
  const words=item.affirmation;
@@ -637,6 +244,7 @@ function renderJourneyCollection(){
   const item=pool[index],day=i+1;if(!item)return;
   const card=$node('article','trial-affirmation-card document-boundary'),om=$node('div','document-om','ॐ');om.setAttribute('aria-hidden','true');
   card.append(om,renderCardTags($node('div','practice-card-tags'),item),$node('p','reader-eyebrow','Day '+day+' of 21'),$node('h3','',item.title),$node('p','practice-reminder','Center · Breathe · Read · Internalize · Reflect'),renderAffirmationWords($node('p','trial-words'),item),$node('p','practice-intention','Feel it. Embody it. Live it.'));
+  if(item.wisdomRecord)card.append(scriptureContext(item));
   const actions=$node('div','reader-action-row'),fav=$node('button','','♡ Favorite'),list=$node('button','','+ List'),note=$node('button','','Reflect'),done=$node('button','primary-practice-action');
   const lists=$node('div','favorite-editor'),notesBox=$node('div','reflection-panel');lists.hidden=true;notesBox.hidden=true;
   [fav,list,note,done].forEach(b=>b.type='button');
@@ -679,7 +287,7 @@ function renderJourney(){
   list.append(button);
  }
  const meaning=$('journeyMeaning');meaning.replaceChildren();
- const matched=matchingMeaning(item);if(matched){matched.open=false;meaning.append(matched);}meaning.hidden=!matched;
+ if(item.wisdomRecord)meaning.append(scriptureContext(item));meaning.hidden=!item.wisdomRecord;
  $('journeyFavoritePanel').hidden=true;$('journeyNotesPanel').hidden=true;
  refreshAffirmationButtons();renderHistory();renderJourneyCollection();
 }
@@ -750,7 +358,7 @@ $('journeyReset').addEventListener('click',()=>{
  if(!confirm('Begin a new 21-day journey? Your past progress will be archived. Favorite lists, reflections, and practice history will remain.'))return;
  const archive=safeGet(STORE.history,[]);
  safeSet(STORE.history,[...archive,{...journey,archivedAt:new Date().toISOString(),legacyDays:21}].slice(-25));
- journey={sequence:balancedSequence(),completed:{},selectedDay:1,startedAt:dateKey(new Date())};
+ journey={collection:'scripture-v1',sequence:balancedSequence(),completed:{},selectedDay:1,startedAt:dateKey(new Date())};
  selectedDay=1;saveJourney();renderJourney();
 });
 bindAffirmationActions('journey',()=>pool[journey.sequence[selectedDay-1]]);
@@ -762,6 +370,8 @@ function renderCardTags(host,item){
   const tag=$node('span','practice-topic-tag',topic.name);
   host.append(tag);
  });
+ if(item.wisdomRecord)host.append($node('span','practice-topic-tag','Inspired by '+item.wisdomRecord.source));
+ if(item.personal)host.append($node('span','practice-topic-tag','Personal affirmation'));
  host.hidden=!tags.length;
  return host;
 }
@@ -772,7 +382,7 @@ function renderTopics(){
  primary.setAttribute('role','group');primary.setAttribute('aria-label','Affirmation collections');secondary.setAttribute('role','group');secondary.setAttribute('aria-label','Affirmation tags');host.append(primary,secondary);
  TOPICS.forEach(topic=>{
   const button=$node('button','explore-topic',topic.name);button.type='button';button.dataset.topic=topic.id;
-  if(topic.primary){const mark=$node('span','collection-mark',({universal:'✧',custom:'✿',self:'♡',personal:'◇'})[topic.id]);mark.setAttribute('aria-hidden','true');button.prepend(mark);}
+  if(topic.primary){const mark=$node('span','collection-mark',({ayurveda:'आ',yoga:'य',gita:'गी',personal:'◇'})[topic.id]);mark.setAttribute('aria-hidden','true');button.prepend(mark);}
   button.setAttribute('aria-pressed',String(topic.id===selectedTopic&&favoriteFilter==='all'));
   button.addEventListener('click',()=>{selectedTopic=topic.id;favoriteFilter='all';search='';$('exploreSearch').value='';if(topic.id==='gita'||location.hash.startsWith('#gita'))history.replaceState(null,'',location.pathname+(topic.id==='gita'?'#gita':'#explore'));renderFavoriteFilters();renderTopics();renderExploreList();requestAnimationFrame(()=>requestAnimationFrame(()=>{const target=topic.id==='sankalpa'?$('sankalpaFeature'):topic.id==='universal'&&!$('universalFeature').hidden&&$('universalFeature').childElementCount?$('universalFeature'): $('exploreViewSelector').closest('.collection-view-toolbar');scrollToVisibleSection(target,!matchMedia('(prefers-reduced-motion: reduce)').matches);}));});
   (topic.primary?primary:secondary).append(button);
@@ -894,7 +504,7 @@ function renderExploreList(){
   const b=$node('button','explore-result'),top=$node('div','explore-result-top');
   b.type='button';b.dataset.affirmationId=item.id;b.setAttribute('aria-current',String(item.id===selectedExploreId));
   const indicators=$node('span','explore-result-indicators');const check=$node('span','explore-result-practiced');indicators.append($node('span','explore-result-heart',favoriteCount(item.id)?'♥':''),check);top.append($node('span','explore-result-name',item.title),indicators);
-  b.append(top);if(search)b.append($node('small','explore-result-source',item.personal?'My Affirmations':item.sourceTitle?.split(' · ')[0]||'Explore Affirmations'));updatePracticeIndicator(b,item.id);
+  b.append(top);if(!item.personal)b.append($node('small','explore-result-source',item.sourceTitle));updatePracticeIndicator(b,item.id);
   b.addEventListener('click',()=>{selectedExploreId=item.id;renderExploreList();renderExploreReader();if(innerWidth<770)$('exploreReader').scrollIntoView({behavior:'smooth',block:'start'});});
   list.append(b);
  });
@@ -909,7 +519,7 @@ function renderTrialCards(items){
   const om=$node('div','document-om','ॐ');om.setAttribute('aria-hidden','true');
   card.append(om,renderCardTags($node('div','practice-card-tags'),item),$node('h3','',item.title),$node('p','practice-reminder','Center · Breathe · Read · Internalize · Reflect'),renderAffirmationWords($node('p','trial-words'),item),$node('p','practice-intention','Feel it. Embody it. Live it.'));
   if(!item.personal){const meaning=matchingMeaning(item);if(meaning){meaning.open=false;card.append(meaning);}}
-  if(item.gita)card.append(gitaContext(item));
+  if(item.wisdomRecord)card.append(scriptureContext(item));
   if(item.safetyNote)card.append($node('p','practice-note',item.safetyNote));
   const actions=$node('div','reader-action-row'),fav=$node('button','','♡ Favorite'),list=$node('button','','+ List'),note=$node('button','','Reflect'),done=$node('button','','✓ Mark Practiced');
   const lists=$node('div','favorite-editor'),notesBox=$node('div','reflection-panel');lists.hidden=true;notesBox.hidden=true;
@@ -938,7 +548,7 @@ function renderExploreReader(){
  $('exploreComplete').setAttribute('aria-pressed',String(completed));
  const explanation=$('exploreMeaning');explanation.replaceChildren();
  if(!item.personal){const meaning=matchingMeaning(item);if(meaning){meaning.open=false;explanation.append(meaning);}}
- if(item.gita)explanation.append(gitaContext(item));
+ if(item.wisdomRecord)explanation.append(scriptureContext(item));
  if(item.safetyNote)explanation.append($node('p','practice-note',item.safetyNote));
  explanation.hidden=!explanation.children.length;
  $('exploreFavoritePanel').hidden=true;$('exploreNotesPanel').hidden=true;
@@ -1019,7 +629,7 @@ function switchView(name,updateHash=true,scroll=false){
   const target=pool.find(item=>item.gita&&item.gita.id===requested.slice(5));
   if(target)selectedExploreId=target.id;
   renderTopics();
- }else if(requested==='explore'&&selectedTopic==='gita'){selectedTopic='universal';renderTopics();}
+ }else if(requested==='explore'&&selectedTopic==='gita'){selectedTopic='all';renderTopics();}
 
  for(const key of ['journey','explore','create']){
   const tab=$(key+'Mode');
@@ -1032,7 +642,7 @@ function switchView(name,updateHash=true,scroll=false){
  $('createSection').hidden=mode!=='create';
  
  if(requested==='favorites'||requested==='lists'||requested==='search'){selectedTopic='all';favoriteFilter=requested==='favorites'?'any':'all';search=new URLSearchParams(location.search).get('q')||'';$('exploreSearch').value=search;renderTopics();}
- if(requested==='examples'){selectedTopic='examples';favoriteFilter='all';search='';$('exploreSearch').value='';renderTopics();}
+ if(requested==='examples'){selectedTopic='all';favoriteFilter='all';search='';$('exploreSearch').value='';renderTopics();}
  if(mode==='explore'){renderFavoriteFilters();renderExploreList();if(requested==='lists'){$('exploreListsPanel').hidden=false;$('exploreListsButton').setAttribute('aria-expanded','true');}if(requested==='search')$('exploreSearch').focus({preventScroll:true});}
  if(mode==='create')decoratePersonalItems();
  const historyPanel=$('practiceHistory');const historyHost=mode==='create'?$('personalWorkspace'):$(mode+'Section');if(historyPanel&&historyHost)historyHost.append(historyPanel);renderHistory();
@@ -1102,14 +712,14 @@ function exportEverything(){
   favorites,notes,practiceLog,journey,personalizedAffirmations:safeGet(STORE.personal,[])};
  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
  const url=URL.createObjectURL(blob),a=$node('a');
- a.href=url;a.download='innerdivine-my-practice-'+dateKey(new Date())+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+ a.href=url;a.download='joywithin-my-practice-'+dateKey(new Date())+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
 $('practiceExport').addEventListener('click',exportEverything);
 $('reflectionPdfExport')?.addEventListener('click',async()=>{
  const status=$('reflectionPdfStatus');
  const entries=notes.filter(n=>n&&typeof n.text==='string'&&n.text.trim()).slice().sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt))).map(n=>({title:(getItem(n.affirmationId)?.title||n.title||'Reflection')+' · '+formatDate(n.createdAt||n.updatedAt),text:n.text}));
  if(!entries.length){status.textContent='No saved reflections to download yet.';return;}
- try{await window.InnerDivinePdfBackup.download(entries,{title:'My Saved Reflections',filename:'innerdivine-my-reflections-'+dateKey(new Date())+'.pdf'});status.textContent='Reflections PDF downloaded.';}catch(error){status.textContent='Could not prepare the PDF. Please try again.';}
+ try{await window.InnerDivinePdfBackup.download(entries,{title:'My Saved Reflections',filename:'joywithin-my-reflections-'+dateKey(new Date())+'.pdf'});status.textContent='Reflections PDF downloaded.';}catch(error){status.textContent='Could not prepare the PDF. Please try again.';}
 });
 
 $('practiceRestore').addEventListener('change',async e=>{
@@ -1123,7 +733,7 @@ $('practiceRestore').addEventListener('change',async e=>{
   if(!await window.InnerDivineRestoreUI.confirm({fileName:file.name}))return;
   let storageFailed=false;
   const write=(key,value)=>{if(!safeSet(key,value))storageFailed=true;};
-  if(data.journey&&validSequence(data.journey.sequence)){journey={...data.journey};selectedDay=Math.max(1,Math.min(DAY_COUNT,Number(journey.selectedDay)||1));journey.selectedDay=selectedDay;write(STORE.journey,journey);}
+  if(data.journey&&data.journey.collection==='scripture-v1'&&validSequence(data.journey.sequence)){journey={...data.journey};selectedDay=Math.max(1,Math.min(DAY_COUNT,Number(journey.selectedDay)||1));journey.selectedDay=selectedDay;write(STORE.journey,journey);}
   if(Array.isArray(data.notes)){const map=new Map([...notes,...data.notes].filter(n=>n&&typeof n.id==='string'&&typeof n.text==='string').map(n=>[n.id,n]));notes=[...map.values()];write(STORE.notes,notes);}
   if(Array.isArray(data.practiceLog)){const map=new Map([...practiceLog,...data.practiceLog].filter(n=>n&&typeof n.id==='string').map(n=>[n.id,n]));practiceLog=[...map.values()];write(STORE.log,practiceLog);}
   if(data.favorites&&Array.isArray(data.favorites.lists)&&data.favorites.items){
