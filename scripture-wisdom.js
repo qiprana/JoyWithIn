@@ -4,7 +4,7 @@
 'use strict';
 const traditions=[
  {id:'ayurveda',name:'Ayurveda',subtitle:'Living in balance',texts:'Caraka Saṃhitā · Suśruta Saṃhitā · Aṣṭāṅga Hṛdaya'},
- {id:'yoga',name:'Yoga',subtitle:'Integration of self',texts:'Patañjali Yoga Sūtras'},
+ {id:'yoga',name:'Patañjali Yoga Sūtra',subtitle:'Integration of self',texts:'Patañjali Yoga Sūtras'},
  {id:'gita',name:'Bhagavad Gītā',subtitle:'Wisdom for living',texts:'Bhagavad Gītā'}
 ];
 function foundation(source){
