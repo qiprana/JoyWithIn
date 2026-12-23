@@ -102,3 +102,17 @@ html body #exploreTopics .explore-primary-collections button.explore-topic[aria-
 html body #exploreTopics .explore-secondary-tags button.explore-topic[aria-pressed=true]{background:var(--sy-navy)!important;color:#fff!important}
 html body #exploreSection :is(.explore-sidebar,#exploreResults,.explore-list),html body #journeySection .day-rail{background:var(--sy-paper)!important;border-color:var(--sy-line)!important}
 html body :is(.jw-card,.joy-tile,.joy-practice,.self-node,.awareness-reader,.awareness-item){border-color:var(--sy-line)!important;box-shadow:none!important}
+
+/* Reader finishing: remove remaining inherited green, plum and serif treatments. */
+html body nav.site-nav.jw-primary-nav>a:not(.brand)[aria-current=page]{border-bottom-color:var(--sy-accent)!important;color:var(--sy-ink)!important}
+html body #dailyReflections :is(.dr-category button,.dr-views button,.dr-action,.dr-title,.nourish-path){font-family:var(--sy-font)!important}
+html body #dailyReflections :is(.jw-wisdom-filter,.jw-wisdom-filter label,.nourish-intro p,.nourish-detail-heading p,.nourish-name,.nourish-sanskrit,.nourish-path-title,.nourish-path-description,.nourish-count,.nourish-top label,.nourish-rail-topic,.nourish-list,.nourish-reader-nav,.nourish-note,.em-intro,.em-step p,.em-step label){color:var(--sy-text)!important}
+html body #dailyReflections :is(.nourish-source,.nourish-insight){background:var(--sy-soft)!important;border:1px solid var(--sy-line)!important;border-radius:6px!important}
+html body #dailyReflections .nourish-source .nourish-verse{color:var(--sy-ink)!important;font-family:"Noto Sans Devanagari",Mangal,serif!important}
+html body #dailyReflections :is(.nourish-source-ref a,.nourish-source h4){color:var(--sy-navy)!important}
+html body #dailyReflections :is(.dr-editor,.nourish-reader-nav,.em-step,.em-lesson){border-color:var(--sy-line)!important}
+html body #exploreTopics :is(.explore-topic,.explore-primary-collections button,.explore-secondary-tags button),html body #exploreResults .explore-result,html body #dailyPracticeNav :is(button,a){font-family:var(--sy-font)!important}
+html body #exploreResults .explore-result-source{color:var(--sy-muted)!important}
+html body #journeyMode{display:none!important}
+html body.samyama-home header.hero{padding-top:clamp(24px,4vw,46px)!important;padding-bottom:clamp(24px,3vw,40px)!important}
+html body.samyama-home header.hero h1{font-size:clamp(2.45rem,5vw,4.1rem)!important}
