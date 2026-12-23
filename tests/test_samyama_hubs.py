@@ -53,6 +53,13 @@ class HubTests(unittest.TestCase):
         self.assertIn('reflections.html#wisdom-archetypes',Document(ROOT/'explore.html').hrefs)
         self.assertIn('aatmikjoy',Document(ROOT/'about.html').ids)
         self.assertTrue({'jwJournalText','jwJournalSave','jwJournalRelease','wisdomFoundationSelect','wisdomRecordSelect','wisdomReader'}<=Document(ROOT/'reflections.html').ids)
+    def test_daily_home_entry_points(self):
+        d=Document(ROOT/'index.html')
+        self.assertEqual(d.path.read_text().count('class="sy-arrival-card"'),3)
+        self.assertEqual(d.path.read_text().count('class="sy-resource"'),3)
+        for href in ('reflections.html#nourish-awareness/return','explore.html','reflections.html#journal','wisdom.html','affirmations.html#explore','reflections.html#wisdom-gratitude'):
+            self.assertIn(href,d.hrefs)
+        self.assertNotIn('class="jw-foundation-card"',d.path.read_text())
     def test_teaching_and_practice_targets(self):
         d=Document(ROOT/'wisdom-topics.html')
         self.assertTrue({'sankhya','nature','parts','compassion','rain'}<=d.ids)
