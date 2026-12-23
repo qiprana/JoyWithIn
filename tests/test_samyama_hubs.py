@@ -1,0 +1,53 @@
+"""Static navigation and link checks for Samyama, including legacy content pages."""
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import urlsplit
+import unittest
+ROOT=Path(__file__).resolve().parents[1]
+class Document(HTMLParser):
+    def __init__(self, path):
+        super().__init__();self.path=path; self.ids=set(); self.hrefs=[]; self.n=0; self.marks=0; self.nav=[]; self.footer=[];self.kind=None
+        self.feed(path.read_text())
+    def handle_starttag(self, tag, attrs):
+        a=dict(attrs)
+        if 'id'in a:self.ids.add(a['id'])
+        if tag=='nav':
+            if 'jw-primary-nav' in a.get('class','').split(): self.n+=1;self.kind='nav'
+            elif 'jw-footer-nav' in a.get('class','').split(): self.kind='footer'
+        if 'samyama-mark' in a.get('class','').split():self.marks+=1
+        if tag=='a' and 'href'in a:
+            self.hrefs.append(a['href'])
+            if self.kind=='nav':self.nav.append(a['href'])
+            if self.kind=='footer':self.footer.append(a['href'])
+    def handle_endtag(self,tag):
+        if tag=='nav':self.kind=None
+class HubTests(unittest.TestCase):
+    def test_hubs_and_shared_shell(self):
+        pages=[Document(p) for p in ROOT.glob('*.html')]
+        expected=['index.html','wisdom.html','explore.html','practice.html','reflections.html#journal']
+        for d in pages:
+            if not d.n:continue # redirect pages
+            with self.subTest(page=d.path.name):
+                self.assertEqual(d.n,1);self.assertEqual(d.marks,1)
+                self.assertEqual(d.nav[1:6],expected)
+                for p in ['about.html','inspiration.html','how-to-use.html','acknowledgements.html']:self.assertIn(p,d.footer)
+                self.assertIn('samyama.css?v=20261222e',d.path.read_text())
+    def test_new_local_links(self):
+        pages=['index.html','wisdom.html','explore.html','practice.html','wisdom-topics.html','guided-practice.html','about.html','inspiration.html','how-to-use.html']
+        dynamic={'reflections.html','affirmations.html'}
+        for name in pages:
+            d=Document(ROOT/name)
+            for href in d.hrefs:
+                u=urlsplit(href)
+                if u.scheme or u.netloc:continue
+                target=ROOT/(u.path or name)
+                self.assertTrue(target.is_file(),(name,href))
+                if u.fragment and target.name not in dynamic:
+                    self.assertIn(u.fragment,Document(target).ids,(name,href))
+    def test_teaching_and_practice_targets(self):
+        d=Document(ROOT/'wisdom-topics.html')
+        self.assertTrue({'sankhya','nature','parts','compassion','rain'}<=d.ids)
+        d=Document(ROOT/'guided-practice.html')
+        self.assertTrue({'sankhya','nature','rain','compassion','relationships'}<=d.ids)
+        self.assertEqual(5,d.path.read_text().count('data-save'))
+if __name__=='__main__':unittest.main()

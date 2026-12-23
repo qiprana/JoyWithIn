@@ -9,6 +9,7 @@ const TOPICS=[
  {id:'ayurveda',name:'Ayurveda',primary:true},
  {id:'yoga',name:'Yoga',primary:true},
  {id:'gita',name:'Bhagavad Gītā',primary:true},
+ {id:'self',name:'Self-Affirmations',primary:true},
  {id:'personal',name:'My Affirmations',primary:true},
  {id:'all',name:'All Affirmations'},
  {id:'purpose',name:'Purpose & Clarity',test:/purpose|align|wisdom|focus|awareness|clarity|guidance|thought|choice/i},
@@ -27,6 +28,14 @@ const pool=scripture.affirmations.map((record,i)=>({
  gita:record.gitaId?gitaRows.find(r=>r.id===record.gitaId):undefined,
  tags:[record.foundation,...TOPICS.filter(t=>t.test&&t.test.test(record.title+' '+record.question+' '+record.affirmation)).map(t=>t.id)]
 }));
+// Append the restored self collection so existing scripture IDs and indexes are unchanged.
+const retainedSelf=Array.isArray(window.SAMYAMA_SELF_AFFIRMATIONS)?window.SAMYAMA_SELF_AFFIRMATIONS:[];
+pool.push(...retainedSelf.map((record,i)=>({
+ ...record,poolIndex:pool.length+i,foundation:'self',
+ sourceTitle:record.attributionUnverified?'Self-affirmations · attribution unverified':'Honoring myself and my soul · self-affirmations',
+ safetyNote:record.attributionUnverified?'Retained from the earlier collection; original attribution has not been verified.':undefined,
+ tags:['self',...TOPICS.filter(t=>t.test&&t.test.test(record.title+' '+record.affirmation)).map(t=>t.id)]
+})));
 const byId=new Map(pool.map(item=>[item.id,item]));
 function safeGet(key,fallback){try{const value=JSON.parse(localStorage.getItem(key)||'null');return value===null?fallback:value;}catch(error){return fallback;}}
 function safeSet(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true;}catch(error){alert('This browser could not save your changes. Check available storage or private browsing settings.');return false;}}
@@ -372,6 +381,7 @@ function renderCardTags(host,item){
  });
  if(item.wisdomRecord)host.append($node('span','practice-topic-tag','Inspired by '+item.wisdomRecord.source));
  if(item.personal)host.append($node('span','practice-topic-tag','Personal affirmation'));
+ if(item.foundation==='self')host.append($node('span','practice-topic-tag',item.attributionUnverified?'Attribution unverified':'Retained self-affirmation'));
  host.hidden=!tags.length;
  return host;
 }
@@ -382,9 +392,9 @@ function renderTopics(){
  primary.setAttribute('role','group');primary.setAttribute('aria-label','Affirmation collections');secondary.setAttribute('role','group');secondary.setAttribute('aria-label','Affirmation tags');host.append(primary,secondary);
  TOPICS.forEach(topic=>{
   const button=$node('button','explore-topic',topic.name);button.type='button';button.dataset.topic=topic.id;
-  if(topic.primary){const mark=$node('span','collection-mark',({ayurveda:'आ',yoga:'य',gita:'गी',personal:'◇'})[topic.id]);mark.setAttribute('aria-hidden','true');button.prepend(mark);}
+  if(topic.primary){const mark=$node('span','collection-mark',({ayurveda:'आ',yoga:'य',gita:'गी',self:'✦',personal:'◇'})[topic.id]);mark.setAttribute('aria-hidden','true');button.prepend(mark);}
   button.setAttribute('aria-pressed',String(topic.id===selectedTopic&&favoriteFilter==='all'));
-  button.addEventListener('click',()=>{selectedTopic=topic.id;favoriteFilter='all';search='';$('exploreSearch').value='';if(topic.id==='gita'||location.hash.startsWith('#gita'))history.replaceState(null,'',location.pathname+(topic.id==='gita'?'#gita':'#explore'));renderFavoriteFilters();renderTopics();renderExploreList();requestAnimationFrame(()=>requestAnimationFrame(()=>{const target=topic.id==='sankalpa'?$('sankalpaFeature'):topic.id==='universal'&&!$('universalFeature').hidden&&$('universalFeature').childElementCount?$('universalFeature'): $('exploreViewSelector').closest('.collection-view-toolbar');scrollToVisibleSection(target,!matchMedia('(prefers-reduced-motion: reduce)').matches);}));});
+  button.addEventListener('click',()=>{selectedTopic=topic.id;favoriteFilter='all';search='';$('exploreSearch').value='';if(['gita','self'].includes(topic.id)||location.hash.startsWith('#gita')||location.hash==='#self')history.replaceState(null,'',location.pathname+(topic.id==='gita'?'#gita':topic.id==='self'?'#self':'#explore'));renderFavoriteFilters();renderTopics();renderExploreList();requestAnimationFrame(()=>requestAnimationFrame(()=>{const target=topic.id==='sankalpa'?$('sankalpaFeature'):topic.id==='universal'&&!$('universalFeature').hidden&&$('universalFeature').childElementCount?$('universalFeature'): $('exploreViewSelector').closest('.collection-view-toolbar');scrollToVisibleSection(target,!matchMedia('(prefers-reduced-motion: reduce)').matches);}));});
   (topic.primary?primary:secondary).append(button);
  });
 }
@@ -624,7 +634,8 @@ function switchView(name,updateHash=true,scroll=false){
   'personalizedKeyIdea':'create','custom-examples':'create'
  };
  mode=gitaRequest?'explore':['journey','explore','create'].includes(requested)?requested:(aliases[requested]||'journey');
- if(gitaRequest){
+ if(requested==='self'){selectedTopic='self';favoriteFilter='all';search='';$('exploreSearch').value='';renderTopics();}
+ else if(gitaRequest){
   selectedTopic='gita';favoriteFilter='all';search='';$('exploreSearch').value='';
   const target=pool.find(item=>item.gita&&item.gita.id===requested.slice(5));
   if(target)selectedExploreId=target.id;
@@ -649,7 +660,7 @@ function switchView(name,updateHash=true,scroll=false){
  const toSaved=['my','saved','savedAffirmations','saved-affirmations'].includes(requested);
  const content=toSaved?$('savedAffirmations'):(mode==='create'?$('createSection'):$(mode+'Section'));
  if(updateHash){
-  const canonical=gitaRequest?requested:mode==='create'?(toSaved?'my':'write'):mode;
+  const canonical=(gitaRequest||requested==='self')?requested:mode==='create'?(toSaved?'my':'write'):mode;
   history.replaceState(null,'',location.pathname+'#'+canonical);
  }
  if(scroll)requestAnimationFrame(()=>requestAnimationFrame(()=>scrollToVisibleSection(content,true)));
@@ -691,7 +702,7 @@ function decorateLibraryCards(){
   practiced.textContent=practiceLabel(item.id);
  });
 }
-const collectionStyle=document.createElement('style');collectionStyle.textContent='#exploreTopics{display:flex;flex-direction:column;align-items:stretch;gap:10px}#exploreTopics .explore-primary-collections{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:min(100%,880px);margin:0 auto}#exploreTopics .explore-secondary-tags{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;border-top:1px solid #e6d8d4;padding-top:8px}#exploreTopics .explore-primary-collections .explore-topic{display:flex;align-items:center;justify-content:center;gap:7px;background:#f5eaf1;color:#62415c;border:1px solid #d5bdcf;border-radius:8px;font-weight:600;padding:9px 8px;min-height:42px;margin:0;white-space:normal;line-height:1.25}#exploreTopics .collection-mark{color:#a17c39;font-size:1.15em;line-height:1}#exploreTopics .explore-primary-collections .explore-topic[aria-pressed=true] .collection-mark{color:#f6dfaa}@media(max-width:650px){#exploreTopics .explore-primary-collections{grid-template-columns:repeat(2,minmax(0,1fr))}}#exploreTopics .explore-primary-collections .explore-topic[aria-pressed=true]{background:#76536d;color:white;border-color:#76536d}#exploreTopics .explore-secondary-tags .explore-topic{font-size:.85rem;padding:6px 12px}';document.head.append(collectionStyle);
+const collectionStyle=document.createElement('style');collectionStyle.textContent='#exploreTopics{display:flex;flex-direction:column;align-items:stretch;gap:10px}#exploreTopics .explore-primary-collections{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;width:min(100%,1000px);margin:0 auto}#exploreTopics .explore-secondary-tags{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;border-top:1px solid #e6d8d4;padding-top:8px}#exploreTopics .explore-primary-collections .explore-topic{display:flex;align-items:center;justify-content:center;gap:7px;background:#f5eaf1;color:#62415c;border:1px solid #d5bdcf;border-radius:8px;font-weight:600;padding:9px 8px;min-height:42px;margin:0;white-space:normal;line-height:1.25}#exploreTopics .collection-mark{color:#a17c39;font-size:1.15em;line-height:1}#exploreTopics .explore-primary-collections .explore-topic[aria-pressed=true] .collection-mark{color:#f6dfaa}@media(max-width:850px){#exploreTopics .explore-primary-collections{grid-template-columns:repeat(2,minmax(0,1fr))}}#exploreTopics .explore-primary-collections .explore-topic[aria-pressed=true]{background:#76536d;color:white;border-color:#76536d}#exploreTopics .explore-secondary-tags .explore-topic{font-size:.85rem;padding:6px 12px}';document.head.append(collectionStyle);
 const feature=$('universalFeature'),selfFeature=$('selfFeature'),reference=$('exploreReferenceLibrary');
 const gratitude=$('coreSection'),selfCollection=$('selfSection');
 if(gratitude){gratitude.hidden=false;feature.append(gratitude);}

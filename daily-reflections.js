@@ -381,7 +381,7 @@ function syncAreaNavigation(){
 function render(){
  const sections={start:'drStart',understand:'drUnderstand',nourishing:'drNourishing',express:'drExpress',parts:'drParts',journal:'drJournal',explore:'drExplore',journey:'drJourney',write:'drWrite',emotions:'drEmotions',nourish:'drNourish',wisdom:'drWisdom'};
  for(const [name,id] of Object.entries(sections))$(id).hidden=mode!==name;
- document.querySelectorAll('[data-jw-explore],[data-jw-journal],[data-jw-reconnect],[data-jw-wisdom]').forEach(link=>{const active=link.hasAttribute('data-jw-journal')?mode==='journal':link.hasAttribute('data-jw-wisdom')?mode==='wisdom':link.hasAttribute('data-jw-reconnect')?mode==='start':!['journal','wisdom','start'].includes(mode);link.classList.toggle('active',active);if(active)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');});
+ document.querySelectorAll('[data-jw-explore],[data-jw-journal],[data-jw-reconnect],[data-jw-wisdom]').forEach(link=>{const active=link.hasAttribute('data-jw-journal')?mode==='journal':link.hasAttribute('data-jw-wisdom')?mode==='wisdom':link.hasAttribute('data-jw-reconnect')?['start','write'].includes(mode)||(mode==='nourish'&&nourishPath==='awareness'):!['journal','wisdom','start','write'].includes(mode)&&!(mode==='nourish'&&nourishPath==='awareness');link.classList.toggle('active',active);if(active)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');});
  document.querySelector('.jw-need-tabs').hidden=mode==='wisdom';
  syncAreaNavigation();
  if(mode==='wisdom'){renderWisdom();return;}
