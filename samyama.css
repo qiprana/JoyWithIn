@@ -116,3 +116,61 @@ html body #exploreResults .explore-result-source{color:var(--sy-muted)!important
 html body #journeyMode{display:none!important}
 html body.samyama-home header.hero{padding-top:clamp(24px,4vw,46px)!important;padding-bottom:clamp(24px,3vw,40px)!important}
 html body.samyama-home header.hero h1{font-size:clamp(2.45rem,5vw,4.1rem)!important}
+
+/* Samyama editorial refinement: restore the approved wisdom-card treatment without
+   restoring the retired home pathways or earlier branding. */
+:root{
+ --sy-bg:#fcfaf5;--sy-paper:#fffefa;--sy-line:#e2ddd3;
+ --sy-ink:#283b41;--sy-text:#46565a;--sy-muted:#5d6868;
+ --sy-navy:#324d55;--sy-accent:#906341;--sy-soft:#edf2f0;--sy-sand:#f5ecdf;
+ --sy-serif:Georgia,"Times New Roman",serif;
+}
+/* Serif reading typography, modern controls and independent Samyama branding. */
+html body :is(h1,h2,h3,h4){font-family:var(--sy-serif)!important;letter-spacing:-.015em!important;font-weight:600!important}
+html body :is(.dr-card,.story-panel,.nourish-body,.gita-companion,.jw-card,.reflection-entry) :is(p,li,blockquote){font-family:var(--sy-serif)!important}
+html body :is(.dr-card,.story-panel,.nourish-body,.gita-companion) :is(p,li){font-size:clamp(1rem,1.2vw,1.13rem);line-height:1.72}
+html body header.hero{background:#f5f0e6!important;border-bottom:1px solid #e5d9c8!important;color:var(--sy-ink)!important}
+html body header.hero :is(h1,.subtitle,.theme-line){color:var(--sy-ink)!important}
+html body header.hero .theme-line{font-family:var(--sy-serif)!important;color:#795f43!important;font-style:italic!important;font-weight:500!important}
+html body header.hero .subtitle{color:var(--sy-text)!important;font-family:var(--sy-serif)!important}
+html body header.hero h1{font-weight:600!important}
+html body.samyama-home header.hero{padding:30px max(24px,calc((100vw - 1120px)/2)) 32px!important;text-align:center!important}
+html body.samyama-home header.hero :is(h1,.theme-line,.subtitle){text-align:center!important;margin-left:auto!important;margin-right:auto!important}
+html body.samyama-home header.hero h1{font-size:clamp(2.5rem,4.8vw,3.7rem)!important;letter-spacing:-.02em!important}
+html body.samyama-home header.hero .subtitle{font-size:1.08rem!important;max-width:690px!important}
+html body.samyama-home .sy-hero-action{background:var(--sy-navy);border-color:var(--sy-navy);color:#fff!important;border-radius:7px;margin-top:17px;font-weight:550}
+html body.samyama-home .sy-hero-action span{color:inherit!important}
+/* The three cards use the exact soft sage, gold and mauve families from the
+   approved design, with centered Sanskrit labels, serif type and a top rule. */
+html body.samyama-home .jw-foundations{text-align:center;margin:0 0 32px}
+html body.samyama-home .sy-section-head{display:flex;flex-direction:column;align-items:center;gap:6px;margin-bottom:20px}
+html body.samyama-home .sy-section-head h2{font-family:var(--sy-serif)!important;font-size:clamp(1.85rem,3.1vw,2.55rem)!important;font-weight:700!important;color:#294e38!important;letter-spacing:-.012em!important;margin:0!important}
+html body.samyama-home .sy-section-head a{font-family:var(--sy-font)!important;font-size:.9rem;color:var(--sy-muted)!important;line-height:1.4;text-underline-offset:3px}
+html body.samyama-home .jw-foundation-grid{gap:clamp(12px,1.7vw,22px);grid-auto-rows:1fr}
+html body.samyama-home .jw-foundation-card{
+ --foundation-surface:#f5f9f1;--foundation-border:#c6d9c5;--foundation-rule:#91b18e;--foundation-ink:#294e38;
+ display:flex!important;flex-direction:column;align-items:center!important;text-align:center!important;
+ min-height:238px;box-sizing:border-box;padding:clamp(21px,2.6vw,31px) clamp(12px,1.5vw,21px) 24px;gap:10px;
+ background:var(--foundation-surface)!important;color:var(--foundation-ink)!important;
+ border:1px solid var(--foundation-border)!important;border-top:4px solid var(--foundation-rule)!important;
+ border-radius:18px!important;box-shadow:none!important;filter:none!important
+}
+html body.samyama-home .jw-foundation-card[data-foundation=yoga]{--foundation-surface:#faf7ed;--foundation-border:#e7dabc;--foundation-rule:#c6a364;--foundation-ink:#6f592f}
+html body.samyama-home .jw-foundation-card[data-foundation=gita]{--foundation-surface:#f8f3f8;--foundation-border:#e4d3db;--foundation-rule:#a985a0;--foundation-ink:#74546d}
+html body.samyama-home .jw-foundation-card .jw-foundation-mark{font-family:var(--sy-serif)!important;background:transparent!important;color:var(--foundation-ink)!important;font-size:clamp(1.4rem,2.3vw,1.85rem)!important;line-height:1.4;padding:0;margin:0 0 2px;min-height:36px}
+html body.samyama-home .jw-foundation-card h3{font-family:var(--sy-serif)!important;font-size:clamp(1.32rem,2.2vw,1.78rem)!important;line-height:1.28!important;color:#294e38!important;font-weight:700!important;letter-spacing:-.012em!important;margin:0!important}
+html body.samyama-home .jw-foundation-card p{font-family:var(--sy-serif)!important;font-style:italic!important;font-size:clamp(1.04rem,1.6vw,1.22rem)!important;line-height:1.4!important;color:var(--foundation-ink)!important;margin:0!important}
+html body.samyama-home .jw-foundation-card small{font-family:var(--sy-serif)!important;color:var(--foundation-ink)!important;font-size:.99rem!important;line-height:1.5!important;margin:0 0 7px}
+html body.samyama-home .jw-foundation-action{font-family:var(--sy-serif)!important;color:var(--foundation-ink)!important;font-size:1rem!important;font-weight:700!important;text-decoration:underline!important;text-underline-offset:4px;margin-top:auto}
+html body.samyama-home .jw-foundation-card:hover{background:var(--foundation-surface)!important;border-color:var(--foundation-rule)!important;box-shadow:0 4px 14px #292d2210!important}
+html body.samyama-home .sy-group{border-radius:13px}
+html body.samyama-home .sy-group-header{background:#f7f3eb}
+html body.samyama-home .sy-group:nth-child(2) .sy-group-header{background:#f0f3f0}
+html body.samyama-home .sy-group-header h2{font-family:var(--sy-serif)!important;font-size:1.5rem!important}
+html body.samyama-home .sy-tool-links a strong{font-family:var(--sy-serif)!important;font-size:1.12rem!important;font-weight:600!important}
+@media(max-width:760px){
+ html body.samyama-home header.hero{padding:24px 16px 26px!important}
+ html body.samyama-home .jw-foundation-grid{grid-template-columns:1fr;grid-auto-rows:auto}
+ html body.samyama-home .jw-foundation-card{min-height:0;padding:20px 16px;gap:7px}
+ html body.samyama-home .jw-foundation-card h3{font-size:1.5rem!important}
+}
