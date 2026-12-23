@@ -31,7 +31,7 @@ class HubTests(unittest.TestCase):
                 self.assertEqual(d.n,1);self.assertEqual(d.marks,1)
                 self.assertEqual(d.nav[1:6],expected)
                 for p in ['about.html','inspiration.html','how-to-use.html','acknowledgements.html']:self.assertIn(p,d.footer)
-                self.assertIn('samyama.css?v=20261222e',d.path.read_text())
+                self.assertIn('samyama.css?v=20261222f',d.path.read_text())
     def test_new_local_links(self):
         pages=['index.html','wisdom.html','explore.html','practice.html','wisdom-topics.html','guided-practice.html','about.html','inspiration.html','how-to-use.html']
         dynamic={'reflections.html','affirmations.html'}
@@ -44,6 +44,15 @@ class HubTests(unittest.TestCase):
                 self.assertTrue(target.is_file(),(name,href))
                 if u.fragment and target.name not in dynamic:
                     self.assertIn(u.fragment,Document(target).ids,(name,href))
+    def test_reflect_and_new_sections(self):
+        for name in ('index.html','practice.html','wisdom.html','explore.html','about.html'):
+            d=Document(ROOT/name)
+            self.assertIn('reflections.html#journal', d.nav)
+            self.assertIn('about.html#aatmikjoy',d.hrefs)
+        self.assertIn('reflections.html#wisdom-gratitude',Document(ROOT/'practice.html').hrefs)
+        self.assertIn('reflections.html#wisdom-archetypes',Document(ROOT/'explore.html').hrefs)
+        self.assertIn('aatmikjoy',Document(ROOT/'about.html').ids)
+        self.assertTrue({'jwJournalText','jwJournalSave','jwJournalRelease','wisdomFoundationSelect','wisdomRecordSelect','wisdomReader'}<=Document(ROOT/'reflections.html').ids)
     def test_teaching_and_practice_targets(self):
         d=Document(ROOT/'wisdom-topics.html')
         self.assertTrue({'sankhya','nature','parts','compassion','rain'}<=d.ids)

@@ -330,3 +330,64 @@ html body.samyama-home .sy-group-header h2 a:hover{text-decoration:underline}
 #other-traditions,#clients{scroll-margin-top:170px}
 @media(max-width:940px){.sy-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.sy-hub-main{width:calc(100% - 28px);padding:22px 0}.sy-card-grid{grid-template-columns:1fr;gap:13px}.sy-card{min-height:0;padding:18px}.sy-hub-section{margin-bottom:27px}.sy-article-panel,.sy-teaching{padding:18px;scroll-margin-top:190px}.sy-home-journal{align-items:flex-start;flex-direction:column;padding:18px}.sy-guide-actions button{flex:1 1 100%}.sy-topic-nav{gap:5px}.sy-topic-nav a{padding:6px 10px;min-height:40px}.sy-hero-guide{margin-left:0;display:flex;justify-content:center}.sy-hub-action{max-width:100%;white-space:normal}}
+
+/* Simplified chrome and one reader/editor system. The existing sage, parchment,
+   gold and mauve palette is retained throughout. */
+html body:not(:has(#exploreSection)):not(:has(#personalWorkspace)) nav.site-nav.jw-primary-nav>.site-library-access{display:none!important}
+html body nav.site-nav.jw-primary-nav>a[data-jw-journal]{
+ background:var(--sy-navy)!important;color:#fff!important;border:1px solid var(--sy-navy)!important;border-radius:8px!important;min-height:41px!important;padding:8px 17px!important;text-decoration:none!important;font-weight:650!important
+}
+html body nav.site-nav.jw-primary-nav>a[data-jw-journal][aria-current=page]{background:#e5eee6!important;color:var(--sy-ink)!important;border-color:#9db79e!important}
+html body nav.site-nav.jw-primary-nav>a[data-jw-journal]:hover{filter:brightness(.94)}
+html body .jw-need-tabs[hidden],html body #wisdomViews[hidden]{display:none!important}
+html body[data-reflection-mode=wisdom] header.hero,html body[data-reflection-mode=journal] header.hero{display:none!important}
+html body[data-reflection-mode=journal] #dailyReflections,html body[data-reflection-mode=wisdom] #dailyReflections{padding-top:clamp(16px,3vw,28px)!important}
+.jw-journal-heading h1,.jw-wisdom-heading h1{font-size:clamp(1.8rem,3vw,2.45rem)!important;margin:0 0 8px!important;text-align:center}
+html body #dailyReflections #drJournal .jw-journal-layout{grid-template-columns:minmax(0,1fr) minmax(250px,.7fr)}
+html body #dailyReflections #drJournal .jw-journal-compose{padding:clamp(18px,3vw,28px)!important}
+html body #dailyReflections #drJournal .jw-journal-compose h3{font-size:1.35rem;text-align:left}
+#jwJournalText{min-height:210px}
+#jwJournalRelease{background:var(--sy-paper)!important;border:1px solid var(--sy-line)!important;color:var(--sy-navy)!important}
+.sy-home-directions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:19px;margin:22px 0 13px}
+.sy-direction{display:flex;flex-direction:column;gap:8px;min-height:145px;padding:22px 24px;background:var(--sy-sage);border:1px solid var(--sy-sage-line);border-top:4px solid var(--sy-sage-accent);border-radius:18px;text-decoration:none}
+.sy-direction:nth-child(2){background:var(--sy-mauve);border-color:var(--sy-mauve-line);border-top-color:var(--sy-mauve-accent)}
+.sy-direction h2{font-size:clamp(1.3rem,2.2vw,1.7rem);margin:0!important}
+.sy-direction p{color:var(--sy-text);line-height:1.5!important;margin:0!important}
+.sy-direction span{color:var(--sy-navy);text-decoration:underline;text-underline-offset:4px;font-weight:650;margin-top:auto}
+.sy-home-guide{text-align:center;margin:22px 0 0}
+.sy-home-guide a,.sy-initiative-link{color:var(--sy-navy)!important;text-decoration:underline;text-underline-offset:3px}
+.sy-card-click{text-decoration:none!important;min-height:158px}
+.sy-card-click .sy-card-link{text-decoration:underline;text-underline-offset:4px;color:var(--sy-navy);font-weight:600}
+.sy-card-click:hover,.sy-direction:hover{border-color:var(--sy-sage-accent);filter:brightness(.99)}
+.sy-start-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.sy-start-list a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;background:var(--sy-bg);border:1px solid var(--sy-line);border-radius:8px;text-decoration:none!important}
+.sy-start-list a:hover{background:var(--sy-soft)}
+html body #dailyReflections .jw-wisdom-filter{display:grid;grid-template-columns:auto minmax(140px,1fr) auto minmax(120px,1fr) auto minmax(130px,1.2fr);gap:8px 10px;width:100%;max-width:1050px;margin:12px auto 16px;align-items:center}
+html body #dailyReflections .jw-wisdom-filter :is(input,select){width:100%;min-width:0;font-family:var(--sy-font)!important;background:var(--sy-paper)!important;border:1px solid var(--sy-line)!important;color:var(--sy-ink)!important}
+.sy-wisdom-mobile{display:none}
+html body #dailyReflections .nourish-wisdom-card{padding:clamp(18px,3vw,30px)!important;gap:10px}
+html body #dailyReflections .nourish-wisdom-card::before,html body #dailyReflections .nourish-wisdom-card::after{display:none!important}
+html body #dailyReflections .nourish-wisdom-card :is(.dr-om,.dr-cue){display:none!important}
+html body #dailyReflections .nourish-wisdom-card :is(h2,.dr-card-tag){text-align:left!important}
+html body #dailyReflections .nourish-wisdom-card h2{font-size:clamp(1.55rem,2.8vw,2.1rem)!important}
+html body #dailyReflections .nourish-wisdom-card .dr-card-tag{color:var(--sy-muted)!important;font-family:var(--sy-font)!important;letter-spacing:.03em;text-transform:none}
+html body #dailyReflections .sy-lesson-reflect{align-self:flex-start;min-height:42px}
+html body #dailyReflections .nourish-wisdom-card .nourish-body{gap:18px;margin:8px 0 0}
+html body #dailyReflections .nourish-wisdom-card .nourish-source{padding:18px!important;background:var(--sy-gold)!important;border-color:var(--sy-gold-line)!important}
+html body #dailyReflections .nourish-wisdom-card .nourish-insight{padding:16px 18px!important;background:var(--sy-sage)!important;border-color:var(--sy-sage-line)!important}
+html body #dailyReflections .nourish-wisdom-card .nourish-block{padding:0!important;background:transparent!important;border:0!important}
+html body #dailyReflections .nourish-wisdom-card .dr-question{text-align:left!important;background:var(--sy-mauve)!important;border:1px solid var(--sy-mauve-line)!important;padding:16px!important;font-size:1.14rem!important}
+html body #dailyReflections .nourish-wisdom-card .dr-editor{border-top:0;padding:9px 0 0;scroll-margin-top:calc(var(--id-global-nav-height,80px) + 24px)}
+html body #dailyReflections .nourish-wisdom-card .dr-editor textarea{min-height:130px}
+html body #dailyReflections .nourish-wisdom-card :is(.nourish-source,.nourish-insight,.nourish-block) h3{font-size:1.25rem;font-weight:650!important}
+html body #dailyReflections .nourish-wisdom-card .nourish-source-ref{font-size:.9rem}
+html body #dailyReflections .nourish-wisdom-card .sy-devotional-words{font-size:1.21rem;line-height:1.65}
+#aatmikjoy{scroll-margin-top:145px}
+@media(max-width:900px){html body #dailyReflections .jw-wisdom-filter{grid-template-columns:auto minmax(0,1fr);max-width:650px}}
+@media(max-width:760px){
+ html body #dailyReflections #drJournal .jw-journal-layout{grid-template-columns:1fr}
+ .sy-wisdom-mobile{display:grid;gap:5px;margin:0 0 9px}.sy-wisdom-mobile select{min-height:44px;width:100%;box-sizing:border-box;background:var(--sy-paper);border:1px solid var(--sy-line);border-radius:7px;padding:9px 10px;color:var(--sy-ink)}
+ html body #dailyReflections #wisdomRail{display:none!important}
+ .sy-home-directions,.sy-start-list{grid-template-columns:1fr}
+ html body nav.site-nav.jw-primary-nav>a[data-jw-journal]{padding:7px 10px!important;min-height:36px!important}
+}
