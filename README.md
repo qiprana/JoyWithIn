@@ -1,4 +1,4 @@
-# JoyWithIn
+# Samyama
 
 A journey of self-discovery through Ayurveda, Yoga and Bhagavad Gītā wisdom.
 

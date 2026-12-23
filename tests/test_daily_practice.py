@@ -248,11 +248,11 @@ class DailyPractice(unittest.TestCase):
 
     def test_06_home_entry_points(self):
         self.page.goto(self.base + "/index.html", wait_until="domcontentloaded")
-        expect(self.page.locator("header.hero h1")).to_have_text("JoyWithIn")
-        for fragment in ("start", "journal", "understand", "nourishing", "express"):
+        expect(self.page.locator("header.hero h1")).to_have_text("Samyama")
+        for fragment in ("start", "journal", "understand", "nourish", "release", "parts", "emotions", "wisdom"):
             self.assertGreater(self.page.locator('a[href="reflections.html#' + fragment + '"]').count(), 0)
-        self.open("#journey")
-        self.assert_journey()
+        expect(self.page.locator(".samyama-mark")).to_be_visible()
+        expect(self.page.locator(".jw-foundation-card")).to_have_count(3)
 
 
     def test_10_reorganized_navigation(self):
@@ -260,7 +260,7 @@ class DailyPractice(unittest.TestCase):
             self.page.goto(self.base + "/" + path, wait_until="domcontentloaded")
             links = self.page.locator(".jw-primary-nav > a:not(.brand)")
             expect(links).to_have_count(5)
-            self.assertEqual(["Home", "Reconnect", "Explore Within", "Wisdom", "My Journal"], links.all_text_contents())
+            self.assertEqual(["Home", "Practice", "Explore", "Wisdom", "My Journal"], links.all_text_contents())
             expect(self.page.locator(".jw-footer-nav a")).to_have_count(4)
             self.assertTrue(self.page.evaluate("document.documentElement.scrollWidth <= innerWidth + 2"), path + " must fit viewport")
             if path == "affirmations.html":
@@ -272,7 +272,7 @@ class DailyPractice(unittest.TestCase):
 
     def test_11_reconnect_and_journal(self):
         self.page.goto(self.base + "/index.html", wait_until="domcontentloaded")
-        self.page.locator(".jw-four-needs [data-need=reconnect]").click()
+        self.page.locator(".sy-tool-links [data-need=reconnect]").click()
         expect(self.page.locator("#drStart")).to_be_visible()
         self.page.locator("[data-jw-journal]").click()
         expect(self.page.locator("#drJournal")).to_be_visible()
@@ -315,8 +315,8 @@ class DailyPractice(unittest.TestCase):
 
     def test_12_four_needs_and_inner_parts(self):
         self.page.goto(self.base + "/index.html", wait_until="domcontentloaded")
-        expect(self.page.locator(".jw-four-needs .jw-path-link")).to_have_count(4)
-        self.page.locator(".jw-four-needs [data-need=understand]").click()
+        expect(self.page.locator(".sy-tool-links a")).to_have_count(8)
+        self.page.locator(".sy-tool-links [data-need=understand]").click()
         expect(self.page.locator("#drUnderstand")).to_be_visible()
         expect(self.page.locator('.jw-need-tabs [data-area=understand]')).to_have_attribute("aria-current", "page")
         self.page.locator("#drUnderstand a[href='#parts']").click()
@@ -377,10 +377,10 @@ class DailyPractice(unittest.TestCase):
         expect(self.page.locator("#nourishPractices .nourish-path")).to_have_count(14)
         self.page.goto(self.base + "/reflections.html#journey", wait_until="domcontentloaded")
         expect(self.page.locator("#drJourney")).to_be_visible()
-        self.assertEqual("4px", self.page.locator("#drJourneyReader .dr-card").evaluate("(el) => getComputedStyle(el).borderTopWidth"))
+        self.assertEqual("1px", self.page.locator("#drJourneyReader .dr-card").evaluate("(el) => getComputedStyle(el).borderTopWidth"))
         self.open("#journey")
         expect(self.page.locator("#journeyReader")).to_be_visible()
-        self.assertEqual("4px", self.page.locator("#journeyReader").evaluate("(el) => getComputedStyle(el).borderTopWidth"))
+        self.assertEqual("1px", self.page.locator("#journeyReader").evaluate("(el) => getComputedStyle(el).borderTopWidth"))
 
 
 if __name__ == "__main__":
