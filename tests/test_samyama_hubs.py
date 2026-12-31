@@ -31,7 +31,7 @@ class HubTests(unittest.TestCase):
                 self.assertEqual(d.n,1);self.assertEqual(d.marks,1)
                 self.assertEqual(d.nav[1:6],expected)
                 for p in ['about.html','inspiration.html','how-to-use.html','acknowledgements.html']:self.assertIn(p,d.footer)
-                self.assertIn('samyama.css?v=20261222f',d.path.read_text())
+                self.assertIn('samyama.css?v=20261230editorial',d.path.read_text())
     def test_new_local_links(self):
         pages=['index.html','wisdom.html','explore.html','practice.html','wisdom-topics.html','guided-practice.html','about.html','inspiration.html','how-to-use.html']
         dynamic={'reflections.html','affirmations.html'}
@@ -60,6 +60,16 @@ class HubTests(unittest.TestCase):
         for href in ('reflections.html#nourish-awareness/return','explore.html','reflections.html#journal','wisdom.html','affirmations.html#explore','reflections.html#wisdom-gratitude'):
             self.assertIn(href,d.hrefs)
         self.assertNotIn('class="jw-foundation-card"',d.path.read_text())
+    def test_editorial_home_hero(self):
+        d=Document(ROOT/'index.html')
+        source=d.path.read_text()
+        self.assertIn('main-content',d.ids)
+        self.assertIn('daily-start',d.ids)
+        self.assertIn('#daily-start',d.hrefs)
+        self.assertIn('how-to-use.html',d.hrefs)
+        self.assertIn('src="assets/samyama-morning.webp"',source)
+        self.assertTrue((ROOT/'assets/samyama-morning.webp').is_file())
+        self.assertIn('alt="A journal, pen and lamp in a quiet sunlit space"',source)
     def test_teaching_and_practice_targets(self):
         d=Document(ROOT/'wisdom-topics.html')
         self.assertTrue({'sankhya','nature','parts','compassion','rain'}<=d.ids)

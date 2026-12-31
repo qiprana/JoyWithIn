@@ -10,56 +10,12 @@
 <link rel="stylesheet" href="innerdivine-nav.css?v=20261208originalsize">
 
 <link rel="stylesheet" href="aatmikjoy-affirmations-theme.css?v=20261211joywithin">
-<link rel="stylesheet" href="joywithin-navigation.css?v=20261220wisdom"><link rel="stylesheet" href="scripture-wisdom.css?v=20261220"><link rel="stylesheet" href="samyama.css?v=20261222f"><style>
-/* Home only — the shared Samyama palette, typography and navigation remain unchanged. */
-html body.samyama-home header.hero.sy-arrival-hero {
-  padding:clamp(24px,2.5vw,34px) 20px clamp(24px,2.1vw,30px)!important;
-  background:linear-gradient(115deg,#f6f1e4 0%,#f9f7ef 52%,#edf3e9 100%)!important;
-}
-html body.samyama-home header.sy-arrival-hero h1{font-family:var(--sy-serif)!important;font-weight:600!important;font-size:clamp(2.5rem,4.5vw,3.4rem)!important;line-height:1.13!important;margin:0 0 11px!important}
-html body.samyama-home header.sy-arrival-hero .theme-line{font-family:var(--sy-serif)!important;font-style:normal!important;font-size:clamp(1.15rem,2.15vw,1.65rem)!important;color:var(--sy-ink)!important;max-width:none!important;width:auto!important;text-align:center!important;margin:0 auto 9px!important}
-html body.samyama-home header.sy-arrival-hero .subtitle{font-size:clamp(1rem,1.32vw,1.15rem)!important;line-height:1.6!important}
-html body.samyama-home .sy-arrival{max-width:1120px;width:calc(100% - 48px);margin:0 auto;padding:clamp(24px,3vw,34px) 0 26px;box-sizing:border-box}
-.sy-arrival-section{margin:0}
-html body.samyama-home .sy-arrival-section h2{font-family:var(--sy-serif)!important;font-size:clamp(1.65rem,2.6vw,2.25rem)!important;line-height:1.22!important;text-align:center;color:var(--sy-ink)!important;margin:0 0 10px!important}
-html body.samyama-home .sy-arrival-intro{font-family:var(--sy-serif)!important;font-size:1.08rem;color:var(--sy-muted)!important;text-align:center;margin:0 auto 23px;max-width:620px;line-height:1.55}
-.sy-arrival-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch}
-html body.samyama-home a.sy-arrival-card{
-  --home-surface:#f2f7ef;--home-border:#c6d9c5;--home-accent:#91b18e;--home-text:#294e38;
-  display:flex;flex-direction:column;gap:12px;min-width:0;min-height:190px;box-sizing:border-box;
-  padding:22px 23px 18px;border:1px solid var(--home-border);border-top:4px solid var(--home-accent);
-  border-radius:15px;background:var(--home-surface);text-align:left;text-decoration:none!important;
-  color:var(--home-text)!important;transition:transform .16s ease,border-color .16s ease
-}
-html body.samyama-home a.sy-arrival-card[data-tone=gold]{--home-surface:#faf7ed;--home-border:#e7dabc;--home-accent:#c6a364;--home-text:#6f592f}
-html body.samyama-home a.sy-arrival-card[data-tone=mauve]{--home-surface:#f8f3f8;--home-border:#e4d3db;--home-accent:#a985a0;--home-text:#74546d}
-html body.samyama-home a.sy-arrival-card:hover{border-color:var(--home-accent);transform:translateY(-2px)}
-html body.samyama-home .sy-arrival-card h3{font-family:var(--sy-serif)!important;font-size:clamp(1.4rem,2.15vw,1.75rem)!important;line-height:1.2!important;color:var(--home-text)!important;font-weight:600!important;margin:0!important}
-html body.samyama-home .sy-arrival-card p{font-family:var(--sy-serif)!important;font-size:1.1rem!important;line-height:1.55!important;color:var(--home-text)!important;margin:0!important;max-width:30ch}
-html body.samyama-home .sy-arrival-action{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:11px;min-height:36px;font-size:.96rem;font-weight:650;color:var(--home-text)!important}
-.sy-arrival-action>span{font-size:1.25rem}
-.sy-arrival-resources{margin-top:clamp(24px,3vw,32px);border-top:1px solid var(--sy-line);padding-top:25px}
-html body.samyama-home .sy-arrival-resources h2{font-size:clamp(1.32rem,2vw,1.75rem)!important;margin-bottom:17px!important}
-.sy-resource-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-html body.samyama-home .sy-resource{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 12px;align-items:center;min-width:0;padding:14px 16px;box-sizing:border-box;border:1px solid var(--sy-line);border-radius:10px;background:var(--sy-paper);text-align:left;text-decoration:none!important}
-html body.samyama-home .sy-resource:hover{border-color:var(--sy-sage-accent);background:#f8fbf5}
-html body.samyama-home .sy-resource strong{font-family:var(--sy-serif)!important;font-weight:600!important;color:var(--sy-ink)!important;font-size:1.13rem;line-height:1.4}
-html body.samyama-home .sy-resource>span:not(.sy-resource-arrow){font-size:.9rem;line-height:1.5;color:var(--sy-muted)!important;grid-column:1}
-html body.samyama-home .sy-resource .sy-resource-arrow{grid-column:2;grid-row:1 / 3;font-size:1.22rem;color:var(--sy-navy)!important}
-html body.samyama-home footer.jw-site-footer{margin-top:12px!important}
-@media(max-width:760px){
- html body.samyama-home .sy-arrival{width:calc(100% - 30px);padding:26px 0 26px}
- .sy-arrival-grid,.sy-resource-grid{grid-template-columns:1fr;gap:12px}
- html body.samyama-home a.sy-arrival-card{min-height:0;padding:20px 19px 14px;gap:8px}
- html body.samyama-home .sy-arrival-card p{max-width:none}
- html body.samyama-home .sy-arrival-action{padding-top:5px;min-height:36px}
- .sy-arrival-resources{margin-top:24px;padding-top:21px}
- html body.samyama-home header.hero.sy-arrival-hero{padding:28px 14px!important}
-}
-@media(prefers-reduced-motion:reduce){html body.samyama-home a.sy-arrival-card{transition:none}html body.samyama-home a.sy-arrival-card:hover{transform:none}}
-</style>
+<link rel="stylesheet" href="joywithin-navigation.css?v=20261220wisdom"><link rel="stylesheet" href="scripture-wisdom.css?v=20261220"><link rel="stylesheet" href="samyama.css?v=20261230editorial">
+<meta name="theme-color" content="#f8f5ee">
+<link rel="preload" href="assets/samyama-morning.webp" as="image">
 </head>
 <body class="samyama-home">
+<a class="sy-skip-link" href="#main-content">Skip to content</a>
 <nav class="site-nav jw-primary-nav" aria-label="Main navigation">
 <a class="brand" href="index.html" aria-label="Samyama home"><span class="samyama-mark" aria-hidden="true"></span><span class="aj-affirmation-brand-title">Samyama</span></a>
 <a href="index.html" class="active" aria-current="page">Home</a>
@@ -68,16 +24,28 @@ html body.samyama-home footer.jw-site-footer{margin-top:12px!important}
 <a href="practice.html" data-jw-reconnect>Practice</a>
 <a href="reflections.html#journal" data-jw-journal>Reflect</a>
 </nav>
-<header class="hero sy-arrival-hero">
-  <h1>Samyama</h1>
-  <p class="theme-line">A space to come back to myself.</p>
-  <p class="subtitle">Pause, listen within, and explore what matters to you.</p>
-</header>
-<main class="home-main jw-home-main sy-arrival">
-  <section class="sy-arrival-section" aria-labelledby="arrival-heading">
-    <h2 id="arrival-heading">What do I need today?</h2>
-    <p class="sy-arrival-intro">Choose one place to begin. There is no order to follow and nothing to complete.</p>
-    <div class="sy-arrival-grid" id="daily-start">
+<main class="home-main jw-home-main sy-arrival" id="main-content">
+  <header class="hero sy-arrival-hero">
+    <div class="sy-hero-copy">
+      <h1>Samyama</h1>
+      <p class="theme-line">A space to come back to myself.</p>
+      <p class="subtitle">Explore the wisdom of Ayurveda, Yoga and the Bhagavad Gītā. Understand your inner world and bring what you discover into everyday life.</p>
+      <div class="sy-hero-actions">
+        <a class="sy-welcome-button" href="#daily-start">Begin your journey <span aria-hidden="true">→</span></a>
+        <a class="sy-welcome-link" href="how-to-use.html">How to use Samyama</a>
+      </div>
+    </div>
+    <div class="sy-hero-art">
+      <img src="assets/samyama-morning.webp" alt="A journal, pen and lamp in a quiet sunlit space" width="1200" height="800" fetchpriority="high">
+      <div class="sy-art-caption">Pause <span aria-hidden="true">·</span> Explore <span aria-hidden="true">·</span> Reflect</div>
+    </div>
+  </header>
+  <section class="sy-arrival-section" id="daily-start" aria-labelledby="arrival-heading">
+    <div class="sy-arrival-heading">
+      <h2 id="arrival-heading">What do I need today?</h2>
+      <p class="sy-arrival-intro">Choose one place to begin. Come as you are.</p>
+    </div>
+    <div class="sy-arrival-grid">
       <a class="sy-arrival-card" data-tone="sage" href="reflections.html#nourish-awareness/return">
         <h3>Center myself</h3>
         <p>Pause, breathe naturally and return to the present moment.</p>
@@ -90,17 +58,31 @@ html body.samyama-home footer.jw-site-footer{margin-top:12px!important}
       </a>
       <a class="sy-arrival-card" data-tone="mauve" href="reflections.html#journal">
         <h3>Reflect &amp; write</h3>
-        <p>Write what arises. Keep my reflections or release them.</p>
+        <p>Express what arises. Keep my reflections or release them.</p>
         <span class="sy-arrival-action">Open my writing space <span aria-hidden="true">→</span></span>
       </a>
     </div>
   </section>
   <section class="sy-arrival-section sy-arrival-resources" aria-labelledby="resources-heading">
-    <h2 id="resources-heading">Nourish my inner world</h2>
+    <div class="sy-arrival-heading">
+      <h2 id="resources-heading">Nourish my inner world</h2>
+    </div>
     <div class="sy-resource-grid">
       <a class="sy-resource" href="wisdom.html"><strong>Wisdom &amp; teachings</strong><span>Learn and contemplate at my own pace.</span><span class="sy-resource-arrow" aria-hidden="true">→</span></a>
       <a class="sy-resource" href="affirmations.html#explore"><strong>Affirmations</strong><span>Return to words that support me.</span><span class="sy-resource-arrow" aria-hidden="true">→</span></a>
       <a class="sy-resource" href="reflections.html#wisdom-gratitude"><strong>Gratitude &amp; prayers</strong><span>Make space for appreciation and connection.</span><span class="sy-resource-arrow" aria-hidden="true">→</span></a>
+    </div>
+  </section>
+  <section class="sy-home-sutra" aria-label="Inspiration from Patañjali Yoga Sūtra">
+    <div class="sy-sutra-text">
+      <p lang="sa" class="sy-sutra-sanskrit">त्रयमेकत्र संयमः ॥</p>
+      <p class="sy-sutra-iast" lang="sa-Latn">trayam ekatra saṃyamaḥ</p>
+      <p class="sy-sutra-source">Patañjali Yoga Sūtra 3.4</p>
+    </div>
+    <div class="sy-sutra-meaning">
+      <h2>What inspires Samyama</h2>
+      <p>Saṃyama brings concentration, meditation and absorption together. This space takes its inspiration from that integration.</p>
+      <a href="about.html">The meaning behind Samyama <span aria-hidden="true">→</span></a>
     </div>
   </section>
 </main>

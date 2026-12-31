@@ -391,3 +391,312 @@ html body #dailyReflections .nourish-wisdom-card .sy-devotional-words{font-size:
  .sy-home-directions,.sy-start-list{grid-template-columns:1fr}
  html body nav.site-nav.jw-primary-nav>a[data-jw-journal]{padding:7px 10px!important;min-height:36px!important}
 }
+
+/* Editorial refresh — a quiet, distinct Samyama identity shared by the
+   existing site. The content, dynamic route IDs and storage are unchanged. */
+:root {
+  --sy-bg:#f8f5ee;
+  --sy-paper:#fffdfa;
+  --sy-ink:#283e36;
+  --sy-text:#40534b;
+  --sy-muted:#59685f;
+  --sy-navy:#31574b;
+  --sy-accent:#94613b;
+  --sy-line:#dedbd0;
+  --sy-soft:#eaf0e7;
+  --sy-sand:#f4e9d9;
+  --sy-sage:#f2f6ee;
+  --sy-sage-line:#c6d6c3;
+  --sy-sage-accent:#73916f;
+  --sy-gold:#fbf7ee;
+  --sy-gold-line:#e7d9bd;
+  --sy-gold-accent:#b18b50;
+  --sy-mauve:#f8f2f5;
+  --sy-mauve-line:#e4d3dc;
+  --sy-mauve-accent:#a78398;
+  --sy-container:1180px;
+}
+.sy-skip-link {
+  position:fixed;top:8px;left:12px;z-index:4000;
+  transform:translateY(-150%);padding:10px 16px;
+  background:var(--sy-paper);color:var(--sy-ink);
+}
+.sy-skip-link:focus {transform:none}
+
+/* Same compact navigation and footer treatment across all sections. */
+html body nav.site-nav.jw-primary-nav {
+  min-height:68px;
+  padding:11px max(24px,calc((100vw - var(--sy-container))/2))!important;
+  gap:5px clamp(7px,1.3vw,18px)!important;
+  border-bottom-color:#dedbd0!important;
+  background:#fffdfa!important;
+}
+html body nav.site-nav.jw-primary-nav .brand {
+  gap:8px!important;min-height:44px!important;
+}
+html body nav.site-nav.jw-primary-nav .aj-affirmation-brand-title {
+  font-family:var(--sy-serif)!important;letter-spacing:-.025em!important;
+  font-size:1.65rem!important;font-weight:600!important;
+}
+html body nav.site-nav.jw-primary-nav>a:not(.brand) {
+  padding:9px 13px!important;
+  min-height:43px!important;
+  justify-content:center;
+  color:var(--sy-ink)!important;
+  font-size:1rem!important;
+  font-weight:550!important;
+  border:1px solid transparent!important;
+  border-radius:6px!important;
+  line-height:1.25!important;
+}
+html body nav.site-nav.jw-primary-nav>a:not(.brand):hover {
+  background:#f2f4ee!important;
+}
+html body nav.site-nav.jw-primary-nav>a:not(.brand)[aria-current=page] {
+  background:#e7eee4!important;border:1px solid #cbd9c7!important;
+  font-weight:650!important;color:var(--sy-ink)!important;
+}
+html body nav.site-nav.jw-primary-nav>a[data-jw-journal] {
+  background:var(--sy-navy)!important;color:#fff!important;
+  border-color:var(--sy-navy)!important;
+}
+html body nav.site-nav.jw-primary-nav>a[data-jw-journal]:hover {
+  background:#25463c!important;filter:none;
+}
+html body nav.site-nav.jw-primary-nav>a[data-jw-journal][aria-current=page] {
+  background:#e7eee4!important;color:var(--sy-ink)!important;border-color:#cbd9c7!important;
+}
+html body footer.site-footer.jw-site-footer {
+  background:#263e36!important;border:0!important;color:#f5efe1!important;
+  padding:27px max(20px,calc((100vw - var(--sy-container))/2)) 23px!important;
+  margin-top:32px!important;
+}
+html body footer.jw-site-footer .jw-footer-brand,
+html body footer.jw-site-footer .jw-footer-brand span,
+html body footer.jw-site-footer .sy-initiative-link {
+  color:#f5efe1!important;
+}
+html body footer.jw-site-footer .jw-footer-brand {
+  font-size:1.13rem;line-height:1.5;margin-bottom:11px;
+}
+html body footer.jw-site-footer .jw-footer-nav a {
+  color:#f0ecdf!important;font-size:.9rem!important;
+  text-decoration-color:#aab9ab!important;
+}
+html body footer.jw-site-footer a:hover {text-decoration:underline!important;color:white!important}
+
+/* The welcome page uses a split image and editorial introduction, compact
+   enough to keep the actual practice choices immediately visible. */
+html body.samyama-home .jw-home-main.sy-arrival {
+  display:block!important;max-width:var(--sy-container);
+  width:calc(100% - 48px);margin:0 auto!important;
+  padding:26px 0 14px!important;box-sizing:border-box;
+}
+html body.samyama-home header.hero.sy-arrival-hero {
+  display:grid!important;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);
+  min-height:350px!important;overflow:hidden;isolation:isolate;
+  align-items:stretch; padding:0!important;
+  border:1px solid #d7dfd1!important;border-radius:16px!important;
+  background:#eaf0e7!important;color:var(--sy-ink)!important;
+  text-align:left!important;
+}
+.sy-hero-copy {
+  display:flex;flex-direction:column;align-items:flex-start;justify-content:center;
+  min-width:0;box-sizing:border-box;padding:clamp(27px,4.2vw,56px);
+}
+html body.samyama-home header.hero.sy-arrival-hero h1 {
+  font:400 clamp(3rem,5.2vw,4.3rem)/1.06 var(--sy-serif)!important;
+  letter-spacing:-.04em!important;color:var(--sy-ink)!important;
+  margin:0 0 15px!important;text-align:left!important;
+}
+html body.samyama-home header.hero.sy-arrival-hero .theme-line {
+  width:auto!important;max-width:100%!important;
+  font:italic 400 clamp(1.44rem,2.4vw,2rem)/1.28 var(--sy-serif)!important;
+  color:#805a39!important;text-align:left!important;letter-spacing:0!important;
+  margin:0 0 16px!important;
+}
+html body.samyama-home header.hero.sy-arrival-hero .subtitle {
+  max-width:500px!important;
+  font:400 clamp(1.04rem,1.35vw,1.18rem)/1.65 var(--sy-serif)!important;
+  color:var(--sy-text)!important;text-align:left!important;margin:0 0 24px!important;
+}
+.sy-hero-actions {display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
+html body .sy-welcome-button {
+  display:inline-flex;align-items:center;justify-content:space-between;
+  gap:17px;min-height:46px;padding:11px 18px;box-sizing:border-box;
+  background:var(--sy-navy);color:white!important;border:1px solid var(--sy-navy);
+  border-radius:6px;font-size:.95rem!important;font-weight:650;text-decoration:none!important;
+}
+html body .sy-welcome-button:hover {background:#25463c}
+html body .sy-welcome-link {font-size:.94rem!important;color:var(--sy-ink)!important;text-underline-offset:4px}
+.sy-hero-art {
+  min-width:0;min-height:100%;position:relative;overflow:hidden;
+  background:#c8c9ad;
+}
+.sy-hero-art img {display:block;width:100%;height:100%;position:absolute;inset:0;object-fit:cover;object-position:50% 52%}
+html body .sy-art-caption {
+  position:absolute;inset:auto 20px 19px;display:flex;gap:clamp(7px,1.3vw,18px);
+  flex-wrap:wrap;align-items:center;justify-content:center;
+  padding:11px 12px;box-sizing:border-box;background:#fffdf5ef;
+  color:#30463a!important;font:500 clamp(.9rem,1.5vw,1.1rem)/1.4 var(--sy-serif)!important;
+  border-radius:5px;box-shadow:0 2px 13px #1e32251c;
+}
+html body .sy-art-caption span {color:#8a653d!important}
+
+.sy-arrival-section {margin:34px 0 0;scroll-margin-top:112px}
+.sy-arrival-heading {display:flex;justify-content:space-between;align-items:baseline;gap:8px 20px;flex-wrap:wrap;margin:0 0 17px}
+html body.samyama-home .sy-arrival-heading h2 {
+  font:600 clamp(1.7rem,2.7vw,2.25rem)/1.2 var(--sy-serif)!important;
+  text-align:left!important;color:var(--sy-ink)!important;margin:0!important;
+}
+html body.samyama-home .sy-arrival-intro {
+  font-size:1rem!important;line-height:1.5;color:var(--sy-muted)!important;margin:0;
+}
+.sy-arrival-grid,.sy-resource-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+html body.samyama-home a.sy-arrival-card {
+  --entry-line:var(--sy-sage-line);--entry-accent:var(--sy-sage-accent);
+  --entry-ink:#334b39;--entry-bg:var(--sy-sage);
+  display:flex;flex-direction:column;gap:12px;min-width:0;min-height:198px;
+  padding:22px 23px 18px;box-sizing:border-box;
+  background:var(--entry-bg);border:1px solid var(--entry-line);
+  border-top:3px solid var(--entry-accent);border-radius:10px;
+  color:var(--entry-ink)!important;text-align:left;text-decoration:none!important;
+  transition:transform .16s,border-color .16s,box-shadow .16s;
+}
+html body.samyama-home a.sy-arrival-card[data-tone=gold] {
+  --entry-line:var(--sy-gold-line);--entry-accent:var(--sy-gold-accent);--entry-ink:#6b532f;--entry-bg:var(--sy-gold);
+}
+html body.samyama-home a.sy-arrival-card[data-tone=mauve] {
+  --entry-line:var(--sy-mauve-line);--entry-accent:var(--sy-mauve-accent);--entry-ink:#6a4b61;--entry-bg:var(--sy-mauve);
+}
+html body.samyama-home a.sy-arrival-card:hover {
+  border-color:var(--entry-accent);transform:translateY(-2px);box-shadow:0 6px 18px #293f3410;
+}
+html body.samyama-home .sy-arrival-card h3 {
+  font:600 clamp(1.35rem,2.05vw,1.65rem)/1.25 var(--sy-serif)!important;
+  color:var(--entry-ink)!important;margin:0!important;letter-spacing:-.012em!important;
+}
+html body.samyama-home .sy-arrival-card p {
+  font:400 1.12rem/1.55 var(--sy-serif)!important;
+  color:var(--entry-ink)!important;margin:0!important;
+}
+html body.samyama-home .sy-arrival-action {
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
+  margin-top:auto;padding:12px 0 0;border-top:1px solid var(--entry-line);
+  font-size:.94rem!important;font-weight:650;color:var(--entry-ink)!important;
+}
+.sy-arrival-action>span {font-size:1.2rem}
+.sy-arrival-resources {margin-top:32px}
+.sy-resource-grid {gap:13px}
+html body.samyama-home .sy-resource {
+  display:grid;grid-template-columns:minmax(0,1fr) 22px;gap:4px 10px;align-items:center;
+  min-width:0;padding:17px 18px;box-sizing:border-box;border:1px solid var(--sy-line);
+  background:var(--sy-paper);border-radius:8px;text-decoration:none!important;text-align:left;
+}
+html body.samyama-home .sy-resource:hover {border-color:var(--sy-sage-accent);background:#f5f8f2}
+html body.samyama-home .sy-resource strong {
+  font:600 1.2rem/1.35 var(--sy-serif)!important;
+  color:var(--sy-ink)!important;
+}
+html body.samyama-home .sy-resource>span:not(.sy-resource-arrow) {
+  font-size:.94rem;line-height:1.48;color:var(--sy-muted)!important;grid-column:1;
+}
+.sy-resource-arrow {grid-column:2;grid-row:1/3;justify-self:end;font-size:1.3rem;color:var(--sy-navy)}
+.sy-home-sutra {
+  display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);
+  margin-top:32px;border:1px solid #e1d7c8;border-radius:12px;
+  background:#f2ecdf;overflow:hidden;align-items:center;
+}
+.sy-sutra-text {padding:26px 20px;text-align:center;border-right:1px solid #ddd1bd}
+html body .sy-sutra-text p {margin:0!important}
+html body .sy-sutra-sanskrit {font:400 clamp(1.5rem,2.8vw,2.05rem)/1.5 Georgia,serif!important;color:var(--sy-ink)!important}
+html body .sy-sutra-iast {font:italic 400 1.13rem/1.55 var(--sy-serif)!important;color:#735638!important}
+html body .sy-sutra-source {font-size:.84rem;color:var(--sy-muted)!important;padding-top:5px}
+.sy-sutra-meaning {padding:23px 28px}
+html body .sy-sutra-meaning h2 {font-size:1.45rem!important;margin:0 0 7px!important}
+html body .sy-sutra-meaning p {font:400 1.06rem/1.55 var(--sy-serif)!important;color:var(--sy-text)!important;margin:0 0 10px!important}
+html body .sy-sutra-meaning a {color:var(--sy-navy)!important;font-size:.92rem;font-weight:650;text-underline-offset:4px}
+
+/* Compact section banners and left-aligned section headings, with the home
+   page's card accents, reading typography and spacing on the discovery hubs. */
+html body.samyama-hub header.hero.sy-hub-hero {
+  background:linear-gradient(105deg,#35574c 0%,#29473f 100%)!important;
+  border:0!important;border-bottom:2px solid #c4a16a!important;
+  padding:26px max(24px,calc((100vw - var(--sy-container))/2)) 28px!important;
+  text-align:left!important;
+}
+html body.samyama-hub header.hero.sy-hub-hero h1 {
+  color:#fffaf0!important;text-align:left!important;
+  font:400 clamp(2rem,3.1vw,2.85rem)/1.16 var(--sy-serif)!important;
+  margin:0 0 7px!important;
+}
+html body.samyama-hub header.hero.sy-hub-hero .subtitle {
+  color:#f0e4cf!important;text-align:left!important;
+  max-width:760px!important;margin:0!important;font-size:1.12rem!important;
+}
+.sy-hub-main {width:min(calc(100% - 48px),var(--sy-container));padding:30px 0 34px}
+.sy-hub-section {margin:0 0 36px}
+.sy-hub-section>h2 {text-align:left;margin:0 0 9px;font-size:clamp(1.6rem,2.65vw,2.15rem)}
+.sy-hub-intro {text-align:left;margin:0 0 14px;max-width:760px}
+.sy-card-grid {gap:16px;margin-top:15px}
+.sy-card {
+  border-radius:10px;border-top-width:3px;min-height:176px;padding:21px 22px 17px;
+  box-shadow:none;transition:border-color .16s,transform .16s,box-shadow .16s;
+}
+.sy-card-click:hover {
+  border-color:var(--card-accent);transform:translateY(-2px);box-shadow:0 6px 18px #293f3410;filter:none;
+}
+html body .sy-card h3 {font-size:clamp(1.3rem,2vw,1.59rem)!important}
+html body .sy-card p {font-size:1.12rem!important}
+html body .sy-card .sy-card-link {text-decoration:none;align-self:stretch;justify-content:space-between;border-top:1px solid var(--card-line);min-height:30px;padding-top:9px}
+.sy-article-panel,.sy-teaching {border-radius:12px;border-top-width:2px}
+.sy-center {margin-bottom:26px}
+html body .sy-article-panel .sy-start-list a:hover {background:var(--sy-soft)}
+@media(max-width:900px) {
+  html body.samyama-home header.hero.sy-arrival-hero {min-height:320px!important}
+  .sy-hero-copy {padding:29px}
+  html body nav.site-nav.jw-primary-nav {padding-inline:16px!important}
+  .sy-arrival-grid {gap:12px}
+  html body.samyama-home a.sy-arrival-card {padding:18px 16px 15px}
+}
+@media(max-width:760px) {
+  html body nav.site-nav.jw-primary-nav {
+    min-height:0;padding:7px 12px 9px!important;gap:4px 3px!important;
+  }
+  html body nav.site-nav.jw-primary-nav .brand {min-height:35px!important}
+  html body nav.site-nav.jw-primary-nav .aj-affirmation-brand-title {font-size:1.45rem!important}
+  html body nav.site-nav.jw-primary-nav>a:not(.brand) {
+    flex:1 1 auto;font-size:.88rem!important;min-height:38px!important;
+    padding:7px 8px!important;line-height:1.3!important;
+  }
+  html body.samyama-home .jw-home-main.sy-arrival {width:calc(100% - 30px);padding-top:16px!important}
+  html body.samyama-home header.hero.sy-arrival-hero {
+    grid-template-columns:1fr;min-height:0!important;border-radius:12px!important;
+  }
+  .sy-hero-copy {padding:26px 23px}
+  html body.samyama-home header.hero.sy-arrival-hero h1 {font-size:3rem!important;margin-bottom:11px!important}
+  html body.samyama-home header.hero.sy-arrival-hero .theme-line {font-size:1.48rem!important;margin-bottom:12px!important}
+  html body.samyama-home header.hero.sy-arrival-hero .subtitle {font-size:1.05rem!important;margin-bottom:18px!important}
+  .sy-hero-actions {gap:12px 15px}
+  .sy-hero-art {min-height:210px;aspect-ratio:2.05}
+  .sy-art-caption {inset:auto 12px 12px!important}
+  .sy-arrival-section {margin-top:27px;scroll-margin-top:125px}
+  .sy-arrival-heading {gap:5px;margin-bottom:13px}
+  .sy-arrival-grid,.sy-resource-grid {grid-template-columns:1fr;gap:11px}
+  html body.samyama-home a.sy-arrival-card {min-height:0;gap:9px;padding:19px 18px 14px}
+  html body.samyama-home .sy-arrival-card h3 {font-size:1.45rem!important}
+  html body.samyama-home .sy-resource {padding:14px 16px}
+  .sy-home-sutra {grid-template-columns:1fr;margin-top:28px}
+  .sy-sutra-text {border-right:0;border-bottom:1px solid #ddd1bd;padding:19px}
+  .sy-sutra-meaning {padding:21px}
+  html body.samyama-hub header.hero.sy-hub-hero {padding:22px 18px!important}
+  html body.samyama-hub header.hero.sy-hub-hero .subtitle {font-size:1.05rem!important}
+  .sy-hub-main {width:calc(100% - 30px);padding:23px 0 26px}
+}
+@media(max-width:375px) {
+  html body nav.site-nav.jw-primary-nav>a:not(.brand) {font-size:.81rem!important;padding-inline:6px!important}
+}
+@media(prefers-reduced-motion:reduce) {
+  html body.samyama-home a.sy-arrival-card,.sy-card {transition:none}
+  html body.samyama-home a.sy-arrival-card:hover,.sy-card-click:hover {transform:none}
+}
