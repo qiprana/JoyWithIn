@@ -356,7 +356,7 @@ function journalContext(){
 }
 function renderJournalPromptChoice(){
  const selected=$('syJournalSelected'),chooser=$('syJournalPrompts');
- selected.hidden=!journalPrompt||!!journalEditing;chooser.hidden=!!journalEditing;
+ selected.hidden=!journalPrompt||!!journalEditing;chooser.hidden=!!journalEditing;$('syJournalShowPrompts').hidden=!!journalEditing;
  if(journalPrompt){$('syJournalPromptText').textContent=journalPrompt.question;$('syJournalPromptSource').textContent=journalPrompt.source||journalPrompt.category||'Journal prompt';}
  for(const button of $('syJournalPromptList').querySelectorAll('button'))button.setAttribute('aria-pressed',String(button.dataset.promptId===journalPrompt?.id));
 }
@@ -372,6 +372,7 @@ function renderJournalPromptList(){
   b.className='sy-journal-prompt';b.dataset.promptId=prompt.id;list.append(b);
  }
 }
+$('syJournalShowPrompts').addEventListener('click',()=>{const chooser=$('syJournalPrompts');chooser.open=true;chooser.scrollIntoView({block:'start',behavior:'auto'});chooser.querySelector('summary').focus({preventScroll:true});});
 $('syJournalClearPrompt').addEventListener('click',()=>{selectJournalPrompt(null);$('syJournalPrompts').open=true;if(location.hash.startsWith('#journal/'))history.replaceState(null,'',location.pathname+location.search+'#journal');});
 function resetJournalEditor(){
  journalEditing=null;journalTitle.value='';journalText.value='';journalSave.textContent='Save to My Journal';journalCancel.hidden=true;$('jwJournalEditorTitle').textContent='Write what is on your mind';selectJournalPrompt(null);$('syJournalPrompts').open=true;

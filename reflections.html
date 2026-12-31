@@ -114,7 +114,7 @@ body footer.site-footer span{color:#a17c39;padding:0 5px}
 <style id="footer-data-link-style">body footer.site-footer .footer-data-link{margin-top:4px;font:400 .82rem/1.5 Georgia,serif}body footer.site-footer .footer-data-link a{color:#76536d;text-decoration:underline;text-decoration-color:#b99c71;text-underline-offset:3px}body footer.site-footer .footer-data-link a:focus-visible{outline:2px solid #bf9648;outline-offset:3px}</style>
 <link rel="stylesheet" href="daily-reflections.css?v=8">
 <link rel="stylesheet" href="daily-emotions.css?v=20261216release"><link rel="stylesheet" href="aatmikjoy-affirmations-theme.css?v=20261211joywithin">
-<link rel="stylesheet" href="gita-collection.css?v=20261216"><link rel="stylesheet" href="nourish-reflections.css?v=20261218"><link rel="stylesheet" href="joywithin-card-frame.css?v=20261218"><link rel="stylesheet" href="joywithin-navigation.css?v=20261220wisdom"><link rel="stylesheet" href="scripture-wisdom.css?v=20261220"><link rel="stylesheet" href="samyama.css?v=20261230editorial-clay"><link rel="stylesheet" href="samyama-player.css?v=20261230clay"></head>
+<link rel="stylesheet" href="gita-collection.css?v=20261216"><link rel="stylesheet" href="nourish-reflections.css?v=20261218"><link rel="stylesheet" href="joywithin-card-frame.css?v=20261218"><link rel="stylesheet" href="joywithin-navigation.css?v=20261220wisdom"><link rel="stylesheet" href="scripture-wisdom.css?v=20261220"><link rel="stylesheet" href="samyama.css?v=20261230editorial-clay-guide"><link rel="stylesheet" href="samyama-player.css?v=20261230clay"></head>
 <body><nav class="site-nav jw-primary-nav" aria-label="Main navigation">
 <a class="brand" href="index.html" aria-label="Samyama home"><span class="samyama-mark" aria-hidden="true"></span><span class="aj-affirmation-brand-title">Samyama</span></a>
 <a href="index.html">Home</a>
@@ -168,16 +168,16 @@ body footer.site-footer span{color:#a17c39;padding:0 5px}
 <div class="jw-journal-layout">
 <article class="dr-card jw-journal-compose"><h3 id="jwJournalEditorTitle">Write what is on your mind</h3>
 <div class="sy-journal-selected" id="syJournalSelected" hidden><div><small id="syJournalPromptSource"></small><p id="syJournalPromptText"></p></div><button type="button" id="syJournalClearPrompt" class="dr-action">Clear prompt</button></div>
-<details class="sy-journal-prompts" id="syJournalPrompts" open><summary>Choose a journal prompt <span>(optional)</span></summary>
- <div class="sy-journal-prompt-list" id="syJournalPromptList"></div>
- <div class="sy-journal-prompt-more"><a href="#explore">Explore all guided reflection prompts <span aria-hidden="true">→</span></a></div>
-</details>
+<button type="button" class="dr-action sy-journal-mobile-prompt" id="syJournalShowPrompts">Choose a journal prompt</button>
 <label for="jwJournalTitle">Title (optional)</label><input id="jwJournalTitle" maxlength="160" placeholder="Give this reflection a title">
 <label for="jwJournalText">My reflection</label><textarea id="jwJournalText" rows="8" maxlength="10000" placeholder="Let your thoughts unfold…" autocomplete="off"></textarea>
 <div class="dr-actions"><button type="button" id="jwJournalSave" class="dr-action dr-primary">Save to My Journal</button><button type="button" id="jwJournalRelease" class="dr-action">Release without saving</button><button type="button" id="jwJournalCancel" class="dr-action" hidden>Cancel edit</button></div><p id="jwJournalStatus" class="dr-status" role="status"></p>
 <p class="jw-journal-privacy">Nothing is saved until you choose Save. Saved entries stay in this browser; anyone with access to it may see them. <a href="affirmations.html#backup">Back up my writing</a>.</p>
 </article>
-<section class="jw-journal-entries"><h3>My saved reflections</h3><p id="jwJournalCount" role="status"></p><div id="drSavedEntries"></div></section>
+<section class="jw-journal-entries"><details class="sy-journal-prompts" id="syJournalPrompts" open><summary>Choose a journal prompt <span>(optional)</span></summary>
+ <div class="sy-journal-prompt-list" id="syJournalPromptList"></div>
+ <div class="sy-journal-prompt-more"><a href="#explore">Explore all guided reflection prompts <span aria-hidden="true">→</span></a></div>
+</details><h3>My saved reflections</h3><p id="jwJournalCount" role="status"></p><div id="drSavedEntries"></div></section>
 </div>
 <p class="jw-optional"><a href="#explore">Choose a reflection question</a> · <a href="#emotions">Explore your emotions</a></p>
 </section>
@@ -206,7 +206,7 @@ body footer.site-footer span{color:#a17c39;padding:0 5px}
 </section>
 <section id="drWisdom" hidden aria-label="Wisdom library">
 <header class="jw-wisdom-heading sy-library-heading">
- <div><p><a href="wisdom.html">← Today's wisdom</a></p><h1>Wisdom library</h1><p>Find a teaching that speaks to what is present in your life.</p></div>
+ <div><h1>Wisdom library</h1><p>Find a teaching that speaks to what is present in your life.</p></div>
  <a class="sy-secondary-button" href="wisdom.html#syDailyWisdom">Begin with today's teaching <span aria-hidden="true">→</span></a>
 </header>
 <div class="jw-wisdom-filter sy-library-filters" role="group" aria-label="Find wisdom">
@@ -256,4 +256,4 @@ body footer.site-footer span{color:#a17c39;padding:0 5px}
   </article>
 
 </section>
-<section id="jwContinue" class="jw-continue-strip" hidden aria-label="Continue your practice"><a id="jwContinueBack" href="#start">← Explore another practice</a><a href="#journal">Open my journal</a></section></main><footer class="footer site-footer jw-site-footer"><div class="jw-footer-brand">Samyama <span aria-hidden="true">·</span> A journey of self-discovery <span aria-hidden="true">·</span> <a class="sy-initiative-link" href="about.html#aatmikjoy">An AatmikJoy initiative</a></div><nav class="jw-footer-nav" aria-label="Footer navigation"><a href="about.html">About</a><a href="inspiration.html">Inspiration</a><a href="how-to-use.html">How to use</a><a href="why-affirmations.html">Why affirm &amp; reflect</a><a href="acknowledgements.html">Acknowledgements</a><a href="affirmations.html#backup">Data &amp; Privacy</a></nav></footer><script src="gita-collection.js?v=20261216" defer></script><script src="nourish-data.js?v=20261218" defer></script><script src="scripture-wisdom.js?v=20261221patanjali" defer></script><script src="additional-wisdom.js?v=20261222f" defer></script><script src="samyama-player.js?v=20261230" defer></script><script src="daily-reflections.js?v=20261230wisdom-guide" defer></script><script src="daily-emotions.js?v=20261216release" defer></script></body></html>
+<section id="jwContinue" class="jw-continue-strip" hidden aria-label="Continue your practice"><a id="jwContinueBack" href="#start">← Explore another practice</a><a href="#journal">Open my journal</a></section></main><footer class="footer site-footer jw-site-footer"><div class="jw-footer-brand">Samyama <span aria-hidden="true">·</span> A journey of self-discovery <span aria-hidden="true">·</span> <a class="sy-initiative-link" href="about.html#aatmikjoy">An AatmikJoy initiative</a></div><nav class="jw-footer-nav" aria-label="Footer navigation"><a href="about.html">About</a><a href="inspiration.html">Inspiration</a><a href="how-to-use.html">How to use</a><a href="why-affirmations.html">Why affirm &amp; reflect</a><a href="acknowledgements.html">Acknowledgements</a><a href="affirmations.html#backup">Data &amp; Privacy</a></nav></footer><script src="gita-collection.js?v=20261216" defer></script><script src="nourish-data.js?v=20261218" defer></script><script src="scripture-wisdom.js?v=20261221patanjali" defer></script><script src="additional-wisdom.js?v=20261222f" defer></script><script src="samyama-player.js?v=20261230" defer></script><script src="daily-reflections.js?v=20261230wisdom-guide2" defer></script><script src="daily-emotions.js?v=20261216release" defer></script></body></html>
