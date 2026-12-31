@@ -844,3 +844,63 @@ html body #dailyReflections #syJournalPrompts{scroll-margin-top:150px}
 @media(max-width:760px){
  html body #dailyReflections .sy-journal-mobile-prompt:not([hidden]){display:inline-flex!important;align-self:flex-start;margin:0 0 13px;min-height:42px}
 }
+
+/* Wisdom as a compact topic workspace: no repeated cards or nested reader steps. */
+html body #dailyReflections .sy-library-heading {margin:0 0 14px!important;align-items:center}
+html body #dailyReflections .sy-library-heading h1 {margin:0!important}
+html body #dailyReflections .sy-library-filters {margin-bottom:10px!important;padding:13px 14px}
+html body #dailyReflections .sy-topic-toolbar {justify-content:flex-start!important;margin:7px 0 10px!important;font-size:.88rem;color:var(--sy-muted)}
+.sy-topic-workspace{display:grid;grid-template-columns:minmax(190px,240px) minmax(0,1fr);gap:16px;align-items:start;width:100%;box-sizing:border-box}
+html body #dailyReflections .sy-topic-workspace #wisdomRail{display:block;max-height:min(75vh,740px);overflow:auto;padding:10px 9px!important;border:1px solid var(--sy-line)!important;border-radius:9px;position:sticky;top:calc(var(--id-global-nav-height,70px) + 13px);background:var(--sy-paper)!important;min-width:0;scrollbar-width:thin}
+.sy-topic-rail-group{padding:0 0 8px;margin:0 0 8px;border-bottom:1px solid var(--sy-line)}
+.sy-topic-rail-group:last-child{margin:0;padding-bottom:0;border:0}
+html body #dailyReflections .sy-topic-rail-group h3{font:650 .77rem/1.35 var(--sy-font)!important;letter-spacing:.02em!important;color:var(--sy-muted)!important;margin:5px 9px 6px!important}
+html body #dailyReflections .sy-topic-nav-button{display:flex;width:100%;min-height:40px;box-sizing:border-box;align-items:center;justify-content:space-between;gap:8px;text-align:left;font:500 .9rem/1.3 var(--sy-font)!important;padding:8px 9px!important;border:1px solid transparent!important;border-radius:6px!important;background:transparent!important;color:var(--sy-ink)!important;cursor:pointer;box-shadow:none!important;margin:0!important}
+html body #dailyReflections .sy-topic-nav-button:hover{background:var(--sy-bg)!important;border-color:var(--sy-line)!important}
+html body #dailyReflections .sy-topic-nav-button[aria-current=true]{background:var(--sy-soft)!important;border-color:#d5b5a3!important;font-weight:650!important;color:var(--sy-navy)!important}
+html body #dailyReflections .sy-topic-nav-button small{font-size:.72rem!important;white-space:nowrap;color:var(--sy-muted)!important;font-weight:400;flex:none}
+.sy-topic-reader{min-width:0;scroll-margin-top:calc(var(--id-global-nav-height,70px) + 15px)}
+.sy-topic-panel{background:var(--sy-paper);border:1px solid var(--sy-line);border-radius:10px;overflow:hidden;min-width:0;box-sizing:border-box}
+.sy-topic-head{padding:17px 23px 12px;display:flex;align-items:center;justify-content:space-between;gap:14px;border-bottom:1px solid var(--sy-line)}
+html body #dailyReflections .sy-topic-head h2{font:600 clamp(1.55rem,2.4vw,2.05rem)/1.2 var(--sy-serif)!important;margin:0!important;text-align:left}
+html body #dailyReflections .sy-topic-dimension{font:550 .82rem/1.4 var(--sy-font)!important;margin:0 0 4px!important;color:var(--sy-muted)!important}
+html body #dailyReflections .sy-topic-play{border:1px solid var(--sy-accent)!important;background:var(--sy-paper)!important;color:var(--sy-navy)!important;border-radius:7px!important;font-size:.88rem!important;white-space:nowrap;box-shadow:none!important;min-height:43px;padding:8px 12px!important;margin:0!important}
+html body #dailyReflections .sy-topic-play:hover{background:var(--sy-soft)!important}
+.sy-topic-teaching{padding:16px 23px;background:var(--sy-paper);border-bottom:1px solid var(--sy-line);display:grid;gap:12px}
+.sy-topic-source{min-width:0}
+.sy-topic-source+.sy-topic-source{border-top:1px solid var(--sy-line);padding-top:11px}
+html body #dailyReflections .sy-topic-reference{font:600 .85rem/1.4 var(--sy-font)!important;color:var(--sy-navy)!important;margin:0 0 6px!important;text-align:left}
+html body #dailyReflections .sy-topic-reference a{color:inherit!important;text-decoration:underline;text-underline-offset:3px}
+html body #dailyReflections .sy-topic-meaning{font:400 1.1rem/1.55 var(--sy-serif)!important;color:var(--sy-ink)!important;margin:0 0 6px!important}
+.sy-topic-context{margin-top:7px}
+html body #dailyReflections .sy-topic-context summary{font:550 .84rem/1.4 var(--sy-font)!important;color:var(--sy-muted)!important;cursor:pointer;display:list-item;text-align:left}
+html body #dailyReflections .sy-topic-context[open]{padding-bottom:6px}
+html body #dailyReflections .sy-topic-context h4{font:650 .9rem/1.4 var(--sy-font)!important;margin:13px 0 5px!important;text-align:left}
+html body #dailyReflections .sy-topic-context :is(p,ul){font:400 .94rem/1.6 var(--sy-font)!important;color:var(--sy-text)!important;margin:6px 0!important}
+html body #dailyReflections .sy-topic-context ul{padding-left:20px;list-style:disc}
+html body #dailyReflections .sy-topic-context .sy-topic-verse{font:400 1.2rem/1.7 var(--sy-serif)!important;white-space:pre-line}
+html body #dailyReflections .sy-topic-context .sy-topic-iast{white-space:pre-line;font:italic 400 1.02rem/1.6 var(--sy-serif)!important}
+.sy-topic-reflection{padding:18px 23px 22px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.sy-topic-questions,.sy-topic-writing{min-width:0}
+.sy-topic-writing{border-left:1px solid var(--sy-line);padding-left:23px;box-sizing:border-box}
+html body #dailyReflections .sy-topic-reflection h3{font:600 1.18rem/1.35 var(--sy-serif)!important;margin:0 0 8px!important;text-align:left}
+html body #dailyReflections .sy-topic-note{font-size:.83rem!important;color:var(--sy-muted)!important;line-height:1.45!important;margin:0 0 9px!important}
+.sy-topic-question-list{display:flex;flex-direction:column;gap:0}
+html body #dailyReflections .sy-topic-question{width:100%;text-align:left;display:flex;align-items:flex-start;gap:9px;font:400 1rem/1.5 var(--sy-font)!important;color:var(--sy-text)!important;box-sizing:border-box;min-height:39px;border:0!important;border-bottom:1px solid var(--sy-line)!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;cursor:pointer;padding:9px 4px 9px 3px!important;margin:0!important}
+html body #dailyReflections .sy-topic-question::before{content:"";width:7px;height:7px;flex:none;margin-top:8px;border-radius:50%;background:var(--sy-accent);opacity:.64}
+html body #dailyReflections .sy-topic-question:last-child{border-bottom:0!important}
+html body #dailyReflections .sy-topic-question[aria-pressed=true]{background:var(--sy-soft)!important;color:var(--sy-navy)!important;box-shadow:inset 3px 0 var(--sy-accent)!important;padding-left:8px!important;font-weight:600!important}
+html body #dailyReflections .sy-topic-question:hover{background:var(--sy-bg)!important}
+html body #dailyReflections .sy-topic-prompt-source{font:600 .78rem/1.4 var(--sy-font)!important;color:var(--sy-muted)!important;margin:9px 0 1px!important}
+html body #dailyReflections .sy-topic-selected-prompt{font:500 .94rem/1.5 var(--sy-font)!important;border-left:3px solid var(--sy-accent);background:var(--sy-soft);padding:9px 10px;margin:0 0 9px!important;color:var(--sy-ink)!important}
+.sy-topic-selected-prompt[hidden]{display:none!important}
+html body #dailyReflections .sy-topic-text{display:block;box-sizing:border-box;resize:vertical;width:100%;min-height:175px;border:1px solid #ccbcae!important;border-radius:7px!important;padding:11px 12px!important;background:var(--sy-paper)!important;color:var(--sy-ink)!important;font:400 .99rem/1.55 var(--sy-font)!important;margin:0!important}
+.sy-topic-actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 5px}
+html body #dailyReflections .sy-topic-actions .dr-action{font-size:.82rem!important;padding:8px 10px!important;min-height:41px!important;line-height:1.35!important;margin:0!important;white-space:normal}
+html body #dailyReflections .sy-topic-status{min-height:0!important;font-size:.83rem!important;color:var(--sy-muted)!important;margin:6px 0!important}
+html body #dailyReflections .sy-topic-status:empty{display:none!important}
+html body #dailyReflections .sy-topic-link{display:inline-block;color:var(--sy-navy)!important;text-decoration:underline;text-underline-offset:3px;font-size:.85rem!important;margin:5px 12px 0 0}
+.sy-topic-empty{padding:28px;text-align:center;background:var(--sy-paper);border:1px solid var(--sy-line);border-radius:9px;color:var(--sy-muted)}
+@media(max-width:1050px){.sy-topic-workspace{grid-template-columns:205px minmax(0,1fr);gap:12px}.sy-topic-reflection{gap:16px;padding:16px 18px}.sy-topic-writing{padding-left:15px}.sy-topic-head,.sy-topic-teaching{padding-inline:18px}}
+@media(max-width:900px){.sy-topic-reflection{grid-template-columns:1fr;gap:16px}.sy-topic-writing{padding-left:0;border:0;border-top:1px solid var(--sy-line);padding-top:17px}}
+@media(max-width:760px){.sy-topic-workspace{display:block}.sy-topic-select{display:grid!important;margin:0 0 10px!important}.sy-topic-head,.sy-topic-teaching,.sy-topic-reflection{padding-inline:16px}.sy-topic-head{gap:9px;align-items:center}.sy-topic-play{white-space:normal!important;flex:none}.sy-topic-reader{scroll-margin-top:calc(var(--id-global-nav-height,100px) + 10px)}.sy-topic-text{min-height:150px!important}}
