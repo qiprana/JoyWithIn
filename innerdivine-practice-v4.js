@@ -220,6 +220,31 @@ function bindAffirmationActions(prefix,getCurrent){
  $(prefix+'Lists').addEventListener('click',()=>openFavoritePanel(prefix,getCurrent()));
  $(prefix+'Reflect').addEventListener('click',()=>openNotes(prefix,getCurrent()));
 }
+function playAffirmations(items,startId='',autoplay=false,title='Affirmations'){
+ if(!window.SamyamaPlayer)return;
+ window.SamyamaPlayer.open({items:items.map(item=>({id:item.id,title:item.title,text:item.affirmation,source:item.personal?'My affirmation':item.sourceTitle})),startId,autoplay,title});
+}
+function affirmationPlayerButton(items,item,title){
+ const button=$node('button','sy-player-launch','▶ Practice in player');
+ button.type='button';button.addEventListener('click',()=>playAffirmations(items,item.id,false,title));
+ const row=$node('div','sy-card-play-row');row.append(button);return row;
+}
+function journeyPlayerItems(){return journey.sequence.map(index=>pool[index]).filter(Boolean);}
+function appendCardTeaching(card,item){
+ const context=scriptureContext(item);if(!context)return;
+ const details=$node('details','sy-card-teaching');details.append($node('summary','','Source & reflection'),context);card.append(details);
+}
+function cardSource(item){return item.personal?'My affirmation':item.sourceTitle||'';}
+function explorePlayerTitle(){
+ const list=favorites.lists.find(x=>x.id===favoriteFilter);
+ if(favoriteFilter==='any')return 'Favorite affirmations';
+ if(list&&favoriteFilter!=='all')return list.name;
+ return TOPICS.find(t=>t.id===selectedTopic)?.name||'Affirmations';
+}
+$('journeyPlayAll')?.addEventListener('click',()=>playAffirmations(journeyPlayerItems(),'',true,'21-Day Journey'));
+$('journeyPlayCard')?.addEventListener('click',()=>playAffirmations(journeyPlayerItems(),pool[journey.sequence[selectedDay-1]]?.id,false,'21-Day Journey'));
+$('explorePlayAll')?.addEventListener('click',()=>playAffirmations(filteredItems(),'',true,explorePlayerTitle()));
+$('explorePlayCard')?.addEventListener('click',()=>playAffirmations(filteredItems(),selectedExploreId,false,explorePlayerTitle()));
 let journeyView='panel';
 const AFFIRMATION_EMPHASIS={};
 function renderAffirmationWords(host,item){
@@ -251,9 +276,10 @@ function renderJourneyCollection(){
  host.replaceChildren();host.dataset.view=journeyView;
  journey.sequence.forEach((index,i)=>{
   const item=pool[index],day=i+1;if(!item)return;
-  const card=$node('article','trial-affirmation-card document-boundary'),om=$node('div','document-om','ॐ');om.setAttribute('aria-hidden','true');
-  card.append(om,renderCardTags($node('div','practice-card-tags'),item),$node('p','reader-eyebrow','Day '+day+' of 21'),$node('h3','',item.title),$node('p','practice-reminder','Center · Breathe · Read · Internalize · Reflect'),renderAffirmationWords($node('p','trial-words'),item),$node('p','practice-intention','Feel it. Embody it. Live it.'));
-  if(item.wisdomRecord)card.append(scriptureContext(item));
+  const card=$node('article','trial-affirmation-card document-boundary sy-playable-card');
+  card.append($node('p','sy-compact-source','Day '+day+' of 21 · '+cardSource(item)),$node('h3','',item.title),renderAffirmationWords($node('p','trial-words'),item));
+  card.append(affirmationPlayerButton(journeyPlayerItems(),item,'21-Day Journey'));
+  if(item.wisdomRecord)appendCardTeaching(card,item);
   const actions=$node('div','reader-action-row'),fav=$node('button','','♡ Favorite'),list=$node('button','','+ List'),note=$node('button','','Reflect'),done=$node('button','primary-practice-action');
   const lists=$node('div','favorite-editor'),notesBox=$node('div','reflection-panel');lists.hidden=true;notesBox.hidden=true;
   [fav,list,note,done].forEach(b=>b.type='button');
@@ -500,12 +526,14 @@ function renderExploreList(){
  $('sankalpaFeature').hidden=!special;
  
  $('exploreMatchCount').hidden=special;
+ if($('explorePlayAll'))$('explorePlayAll').hidden=special;
  const collectionView=!special&&exploreView!=='panel';
  $('exploreViewSelector').hidden=special;
  $('exploreTrialCards').hidden=!collectionView;
  $('exploreWorkspace').hidden=special||collectionView;
  if(special){$('exploreReader').hidden=true;return;}
  const items=filteredItems();$('exploreMatchCount').textContent=items.length+' affirmations';
+ if($('explorePlayAll')){$('explorePlayAll').disabled=!items.length;$('explorePlayAll').textContent='▶ Play all ('+items.length+')';}
  if(collectionView){renderTrialCards(items);return;}
  const list=$('exploreResults'),scrollTop=list.scrollTop;list.replaceChildren();
  if(!items.length){list.append($node('p','explore-empty',selectedTopic==='personal'&&!search?'Your saved personalized affirmations will appear here.':'No matches. Try a different theme or search.'));$('exploreReader').hidden=true;return;}
@@ -525,11 +553,11 @@ function renderTrialCards(items){
  const host=$('exploreTrialCards');host.replaceChildren();host.dataset.view=exploreView;
  if(!items.length){host.append($node('p','explore-empty',selectedTopic==='personal'&&!search?'Your saved personalized affirmations will appear here.':'No matches. Try a different theme or search.'));return;}
  items.forEach(item=>{
-  const card=$node('article','trial-affirmation-card document-boundary');
-  const om=$node('div','document-om','ॐ');om.setAttribute('aria-hidden','true');
-  card.append(om,renderCardTags($node('div','practice-card-tags'),item),$node('h3','',item.title),$node('p','practice-reminder','Center · Breathe · Read · Internalize · Reflect'),renderAffirmationWords($node('p','trial-words'),item),$node('p','practice-intention','Feel it. Embody it. Live it.'));
+  const card=$node('article','trial-affirmation-card document-boundary sy-playable-card');
+  card.append($node('p','sy-compact-source',cardSource(item)),$node('h3','',item.title),renderAffirmationWords($node('p','trial-words'),item));
+  card.append(affirmationPlayerButton(items,item,explorePlayerTitle()));
   if(!item.personal){const meaning=matchingMeaning(item);if(meaning){meaning.open=false;card.append(meaning);}}
-  if(item.wisdomRecord)card.append(scriptureContext(item));
+  if(item.wisdomRecord)appendCardTeaching(card,item);
   if(item.safetyNote)card.append($node('p','practice-note',item.safetyNote));
   const actions=$node('div','reader-action-row'),fav=$node('button','','♡ Favorite'),list=$node('button','','+ List'),note=$node('button','','Reflect'),done=$node('button','','✓ Mark Practiced');
   const lists=$node('div','favorite-editor'),notesBox=$node('div','reflection-panel');lists.hidden=true;notesBox.hidden=true;
