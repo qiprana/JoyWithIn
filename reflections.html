@@ -114,14 +114,14 @@ body footer.site-footer span{color:#a17c39;padding:0 5px}
 <style id="footer-data-link-style">body footer.site-footer .footer-data-link{margin-top:4px;font:400 .82rem/1.5 Georgia,serif}body footer.site-footer .footer-data-link a{color:#76536d;text-decoration:underline;text-decoration-color:#b99c71;text-underline-offset:3px}body footer.site-footer .footer-data-link a:focus-visible{outline:2px solid #bf9648;outline-offset:3px}</style>
 <link rel="stylesheet" href="daily-reflections.css?v=8">
 <link rel="stylesheet" href="daily-emotions.css?v=20261216release"><link rel="stylesheet" href="aatmikjoy-affirmations-theme.css?v=20261211joywithin">
-<link rel="stylesheet" href="gita-collection.css?v=20261216"><link rel="stylesheet" href="nourish-reflections.css?v=20261218"><link rel="stylesheet" href="joywithin-card-frame.css?v=20261218"><link rel="stylesheet" href="joywithin-navigation.css?v=20261220wisdom"><link rel="stylesheet" href="scripture-wisdom.css?v=20261220"><link rel="stylesheet" href="samyama.css?v=20261230editorial-player"><link rel="stylesheet" href="samyama-player.css?v=20261230"></head>
+<link rel="stylesheet" href="gita-collection.css?v=20261216"><link rel="stylesheet" href="nourish-reflections.css?v=20261218"><link rel="stylesheet" href="joywithin-card-frame.css?v=20261218"><link rel="stylesheet" href="joywithin-navigation.css?v=20261220wisdom"><link rel="stylesheet" href="scripture-wisdom.css?v=20261220"><link rel="stylesheet" href="samyama.css?v=20261230editorial-clay"><link rel="stylesheet" href="samyama-player.css?v=20261230clay"></head>
 <body><nav class="site-nav jw-primary-nav" aria-label="Main navigation">
 <a class="brand" href="index.html" aria-label="Samyama home"><span class="samyama-mark" aria-hidden="true"></span><span class="aj-affirmation-brand-title">Samyama</span></a>
 <a href="index.html">Home</a>
 <a href="wisdom.html" data-jw-wisdom>Wisdom</a>
 <a href="explore.html" data-jw-explore>Explore</a>
 <a href="practice.html" data-jw-reconnect>Practice</a>
-<a href="reflections.html#journal" data-jw-journal>Reflect</a>
+<a href="reflections.html#journal" data-jw-journal>Journal</a>
 <div class="site-library-access" aria-label="Search and saved affirmations">
 <form class="site-library-search" action="affirmations.html#search" method="get" role="search"><input type="search" name="q" placeholder="Search…" aria-label="Search affirmations"><button type="submit" class="site-library-control" aria-label="Search" title="Search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></button></form>
 <div class="explore-list-actions"><a class="site-library-control" href="affirmations.html#favorites" aria-label="Favorites" title="Favorites"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg><span class="library-control-label">Favorites</span></a><a class="site-library-control" href="affirmations.html#lists" aria-label="My Lists" title="My Lists"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h12"/><path d="m17 17 3 3 3-3"/></svg><span class="library-control-label">My Lists</span></a></div>
@@ -164,9 +164,14 @@ body footer.site-footer span{color:#a17c39;padding:0 5px}
 </section>
 <section id="drParts" hidden aria-label="Exploring my inner parts"><div class="jw-parts-intro"><h2>Exploring my inner parts</h2><p>Sometimes different sides of me want different things. I can notice them with curiosity, without labeling any part as wrong.</p><p class="jw-parts-note">This is a gentle, IFS-inspired self-reflection, not therapy. Focus on what feels manageable today; pause or skip anything that feels overwhelming. <a href="https://ifs-institute.com/resources/articles/internal-family-systems-model-outline" target="_blank" rel="noopener noreferrer">About Internal Family Systems</a>.</p></div><p class="jw-optional"><a href="#wisdom-contemporary/samyama-parts">Understand inner parts</a> · <a href="#wisdom-archetypes">Explore archetypal patterns</a></p><div id="jwPartsReader" class="jw-parts-reader"></div></section>
 <section id="drJournal" hidden aria-label="My Journal">
-<div class="jw-journal-heading"><h1>Reflect &amp; journal</h1><p>Write what is present. Keep an insight if you wish, or release it without saving.</p></div>
+<div class="jw-journal-heading"><h1>My Journal</h1><p>Begin with a question, or simply write what is present. Save what you wish to revisit and release the rest.</p></div>
 <div class="jw-journal-layout">
 <article class="dr-card jw-journal-compose"><h3 id="jwJournalEditorTitle">Write what is on your mind</h3>
+<div class="sy-journal-selected" id="syJournalSelected" hidden><div><small id="syJournalPromptSource"></small><p id="syJournalPromptText"></p></div><button type="button" id="syJournalClearPrompt" class="dr-action">Clear prompt</button></div>
+<details class="sy-journal-prompts" id="syJournalPrompts" open><summary>Choose a journal prompt <span>(optional)</span></summary>
+ <div class="sy-journal-prompt-list" id="syJournalPromptList"></div>
+ <div class="sy-journal-prompt-more"><a href="#explore">Explore all guided reflection prompts <span aria-hidden="true">→</span></a></div>
+</details>
 <label for="jwJournalTitle">Title (optional)</label><input id="jwJournalTitle" maxlength="160" placeholder="Give this reflection a title">
 <label for="jwJournalText">My reflection</label><textarea id="jwJournalText" rows="8" maxlength="10000" placeholder="Let your thoughts unfold…" autocomplete="off"></textarea>
 <div class="dr-actions"><button type="button" id="jwJournalSave" class="dr-action dr-primary">Save to My Journal</button><button type="button" id="jwJournalRelease" class="dr-action">Release without saving</button><button type="button" id="jwJournalCancel" class="dr-action" hidden>Cancel edit</button></div><p id="jwJournalStatus" class="dr-status" role="status"></p>
@@ -200,14 +205,27 @@ body footer.site-footer span{color:#a17c39;padding:0 5px}
   </div>
 </section>
 <section id="drWisdom" hidden aria-label="Wisdom library">
-<header class="jw-wisdom-heading"><p><a href="wisdom.html">← All wisdom traditions</a></p><h1>Wisdom library</h1></header>
-
-<div class="jw-wisdom-filter"><label for="wisdomFoundationSelect">Tradition / perspective</label><select id="wisdomFoundationSelect"></select><label for="wisdomDimension">Area of life</label><select id="wisdomDimension"><option value="">All areas</option></select><label for="wisdomSearch">Search wisdom</label><input type="search" id="wisdomSearch" placeholder="Search topic, text or verse reference"></div>
-<div class="dr-toolbar"><span id="wisdomCount" role="status"></span><button type="button" class="sy-player-all" id="wisdomPlayAll" disabled>▶ Play all</button><div id="wisdomViews" class="dr-views" role="group" aria-label="Wisdom view" hidden>
-<button type="button" data-wisdom-view="panel" aria-pressed="true" aria-label="Panel view" title="Panel view"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg></button>
-<button type="button" data-wisdom-view="list" aria-pressed="false" aria-label="List view" title="List view"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 6h13M8 12h13M8 18h13M3 6h1M3 12h1M3 18h1"/></svg></button>
-<button type="button" data-wisdom-view="card" aria-pressed="false" aria-label="Card view" title="Card view"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></button>
-</div></div>
+<header class="jw-wisdom-heading sy-library-heading">
+ <div><p><a href="wisdom.html">← Today's wisdom</a></p><h1>Wisdom library</h1><p>Find a teaching that speaks to what is present in your life.</p></div>
+ <a class="sy-secondary-button" href="wisdom.html#syDailyWisdom">Begin with today's teaching <span aria-hidden="true">→</span></a>
+</header>
+<div class="jw-wisdom-filter sy-library-filters" role="group" aria-label="Find wisdom">
+ <div class="sy-filter-field sy-filter-search"><label for="wisdomSearch">Search wisdom</label><input type="search" id="wisdomSearch" placeholder="Search a topic, teaching or verse"></div>
+ <div class="sy-filter-field"><label for="wisdomFoundationSelect">Tradition</label><select id="wisdomFoundationSelect"></select></div>
+ <div class="sy-filter-field"><label for="wisdomDimension">Area of life</label><select id="wisdomDimension"><option value="">All areas</option></select></div>
+ <button type="button" class="sy-filter-reset" id="wisdomReset">Clear filters</button>
+</div>
+<div class="dr-toolbar sy-library-toolbar">
+ <span id="wisdomCount" role="status"></span>
+ <div class="sy-library-view-controls">
+  <button type="button" class="sy-player-all" id="wisdomPlayAll" disabled>▶ Play all</button>
+  <div id="wisdomViews" class="dr-views sy-library-views" role="group" aria-label="Wisdom view">
+   <button type="button" data-wisdom-view="card" aria-pressed="true" aria-label="Card view">Cards</button>
+   <button type="button" data-wisdom-view="list" aria-pressed="false" aria-label="List view">List</button>
+   <button type="button" data-wisdom-view="panel" aria-pressed="false" aria-label="Panel view">Reader</button>
+  </div>
+ </div>
+</div>
 <div id="wisdomWorkspace" class="dr-workspace"><aside id="wisdomRail" aria-label="Wisdom reflections"></aside><div class="sy-wisdom-mobile"><label for="wisdomRecordSelect">Choose a teaching</label><select id="wisdomRecordSelect"></select></div><div id="wisdomReader"></div></div>
 <div id="wisdomCards" hidden></div><div id="wisdomPagination" class="nourish-reader-nav" hidden></div>
 <p class="nourish-note">Sanskrit passages identify traditional teachings. Modern perspectives are credited separately. Meanings, reflection prompts, affirmations and practices are interpretive applications, not quotations.</p>
@@ -238,4 +256,4 @@ body footer.site-footer span{color:#a17c39;padding:0 5px}
   </article>
 
 </section>
-<section id="jwContinue" class="jw-continue-strip" hidden aria-label="Continue your practice"><a id="jwContinueBack" href="#start">← Explore another practice</a><a href="#journal">Open my journal</a></section></main><footer class="footer site-footer jw-site-footer"><div class="jw-footer-brand">Samyama <span aria-hidden="true">·</span> A journey of self-discovery <span aria-hidden="true">·</span> <a class="sy-initiative-link" href="about.html#aatmikjoy">An AatmikJoy initiative</a></div><nav class="jw-footer-nav" aria-label="Footer navigation"><a href="about.html">About</a><a href="inspiration.html">Inspiration</a><a href="how-to-use.html">How to use</a><a href="why-affirmations.html">Why affirm &amp; reflect</a><a href="acknowledgements.html">Acknowledgements</a><a href="affirmations.html#backup">Data &amp; Privacy</a></nav></footer><script src="gita-collection.js?v=20261216" defer></script><script src="nourish-data.js?v=20261218" defer></script><script src="scripture-wisdom.js?v=20261221patanjali" defer></script><script src="additional-wisdom.js?v=20261222f" defer></script><script src="samyama-player.js?v=20261230" defer></script><script src="daily-reflections.js?v=20261230player" defer></script><script src="daily-emotions.js?v=20261216release" defer></script></body></html>
+<section id="jwContinue" class="jw-continue-strip" hidden aria-label="Continue your practice"><a id="jwContinueBack" href="#start">← Explore another practice</a><a href="#journal">Open my journal</a></section></main><footer class="footer site-footer jw-site-footer"><div class="jw-footer-brand">Samyama <span aria-hidden="true">·</span> A journey of self-discovery <span aria-hidden="true">·</span> <a class="sy-initiative-link" href="about.html#aatmikjoy">An AatmikJoy initiative</a></div><nav class="jw-footer-nav" aria-label="Footer navigation"><a href="about.html">About</a><a href="inspiration.html">Inspiration</a><a href="how-to-use.html">How to use</a><a href="why-affirmations.html">Why affirm &amp; reflect</a><a href="acknowledgements.html">Acknowledgements</a><a href="affirmations.html#backup">Data &amp; Privacy</a></nav></footer><script src="gita-collection.js?v=20261216" defer></script><script src="nourish-data.js?v=20261218" defer></script><script src="scripture-wisdom.js?v=20261221patanjali" defer></script><script src="additional-wisdom.js?v=20261222f" defer></script><script src="samyama-player.js?v=20261230" defer></script><script src="daily-reflections.js?v=20261230wisdom-guide" defer></script><script src="daily-emotions.js?v=20261216release" defer></script></body></html>

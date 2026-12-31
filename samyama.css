@@ -1,9 +1,9 @@
 /* Samyama — independent editorial design system. Existing practice logic and storage are unchanged. */
 :root{
- --sy-bg:#f6f5f1;--sy-paper:#fffefa;--sy-ink:#192d42;--sy-text:#34475b;--sy-muted:#526276;
- --sy-navy:#233d55;--sy-accent:#a24d36;--sy-line:#d9dde0;--sy-soft:#eaf0f4;--sy-sand:#f3e9db;
+ --sy-bg:#f6f5f1;--sy-paper:#fffefa;--sy-ink:#422619;--sy-text:#5b4034;--sy-muted:#765d52;
+ --sy-navy:#553323;--sy-accent:#a24d36;--sy-line:#e5dbd4;--sy-soft:#f4eeea;--sy-sand:#f3e9db;
  --sy-font:"Avenir Next","Segoe UI",system-ui,-apple-system,BlinkMacSystemFont,Arial,sans-serif;
- --jw-bg:var(--sy-bg);--jw-surface:var(--sy-paper);--jw-ink:var(--sy-ink);--jw-muted:var(--sy-muted);--jw-brand:var(--sy-navy);--jw-brand-dark:var(--sy-ink);--jw-soft:var(--sy-soft);--jw-border:var(--sy-line);--jw-warm:var(--sy-sand);--jw-rose:#f5e7e1;--jw-blue:#e5edf4;--jw-lilac:#e8e9f1;--jw-gold:#8a5d3b;--jw-font:var(--sy-font);
+ --jw-bg:var(--sy-bg);--jw-surface:var(--sy-paper);--jw-ink:var(--sy-ink);--jw-muted:var(--sy-muted);--jw-brand:var(--sy-navy);--jw-brand-dark:var(--sy-ink);--jw-soft:var(--sy-soft);--jw-border:var(--sy-line);--jw-warm:var(--sy-sand);--jw-rose:#f5e7e1;--jw-blue:#f4ebe5;--jw-lilac:#f1ece8;--jw-gold:#8a5d3b;--jw-font:var(--sy-font);
  --aj-ink:var(--sy-ink);--aj-text:var(--sy-text);--aj-ivory:var(--sy-paper);--aj-sage:var(--sy-soft);--aj-mint:var(--sy-soft);--aj-peach:var(--sy-sand);--aj-sun:var(--sy-sand);--aj-line:var(--sy-line);--aj-coral:var(--sy-accent);--aj-green:var(--sy-navy);
  --id-ink:var(--sy-ink);--id-plum:var(--sy-navy);--id-gold:var(--sy-accent);--id-border:var(--sy-line);--id-muted:var(--sy-muted);--id-paper:var(--sy-paper);--id-cream:var(--sy-bg);
  --ink:var(--sy-ink);--muted:var(--sy-muted);--plum:var(--sy-navy);--plum-deep:var(--sy-ink);--rose:#f5e7e1;--gold:var(--sy-accent);--cream:var(--sy-paper);--paper:var(--sy-bg);--paper-deep:var(--sy-soft);--line:var(--sy-line);--sage:var(--sy-soft);--sage-dark:var(--sy-navy);
@@ -31,15 +31,15 @@ html body header.hero{margin:0!important;max-width:none!important;width:100%!imp
 html body header.hero :is(h1,.subtitle,.theme-line,.eyebrow){text-align:left!important;color:#fff!important;font-style:normal!important;text-transform:none!important;letter-spacing:normal!important;margin-left:0!important;margin-right:0!important}
 html body header.hero h1{font-size:clamp(2rem,4vw,3rem)!important;line-height:1.13!important;margin:0 0 10px!important;font-weight:650!important}
 html body header.hero .theme-line{font-size:1.05rem!important;font-weight:600!important;margin:0 0 8px!important;color:#e7d1be!important}
-html body header.hero .subtitle{font-size:1rem!important;line-height:1.65!important;margin:0!important;max-width:760px!important;color:#dce7ef!important}
+html body header.hero .subtitle{font-size:1rem!important;line-height:1.65!important;margin:0!important;max-width:760px!important;color:#efe4dc!important}
 html body header.hero .eyebrow{display:none!important}
 html body header.hero::after,html body header.hero .theme-line::after{content:none!important;display:none!important}
 html body .jw-hero{background:var(--sy-soft)!important;border-color:var(--sy-line)!important;border-radius:8px!important}
 html body footer.site-footer,html body footer.jw-site-footer,html body footer.jw-footer{background:var(--sy-paper)!important;border-top:1px solid var(--sy-line)!important;color:var(--sy-muted)!important;box-shadow:none!important}
-html body footer.site-footer a,html body footer.jw-site-footer .jw-footer-nav a,html body footer.jw-footer a{color:var(--sy-text)!important;text-decoration-color:#aebac5!important}
+html body footer.site-footer a,html body footer.jw-site-footer .jw-footer-nav a,html body footer.jw-footer a{color:var(--sy-text)!important;text-decoration-color:#ccb7a7!important}
 html body .jw-footer-brand{font-family:var(--sy-font)!important;font-size:.95rem}
 html body :is(.dr-card,.dr-workspace aside,.dr-entry,.em-group,.em-overview-card,.em-lesson-part,.nourish-path,.nourish-practice,.card,.welcome-card,.story-panel,.profile-card,.joy-guided,.joy-free,.joy-checkin,.jw-arrival,.jw-path-link,.jw-parts-questions,.jaw-card,.personalized-item){background:var(--sy-paper)!important;border:1px solid var(--sy-line)!important;border-radius:9px!important;box-shadow:none!important;color:var(--sy-ink)!important}
-html body #dailyReflections .dr-card,html body #journeySection #journeyReader,html body #exploreSection #exploreReader,html body #journeyCollection .trial-affirmation-card,html body #exploreTrialCards .trial-affirmation-card,html body #personalWorkspace .personalized-item{background:var(--sy-paper)!important;border:1px solid var(--sy-line)!important;border-radius:10px!important;box-shadow:0 2px 8px #192d4207!important}
+html body #dailyReflections .dr-card,html body #journeySection #journeyReader,html body #exploreSection #exploreReader,html body #journeyCollection .trial-affirmation-card,html body #exploreTrialCards .trial-affirmation-card,html body #personalWorkspace .personalized-item{background:var(--sy-paper)!important;border:1px solid var(--sy-line)!important;border-radius:10px!important;box-shadow:0 2px 8px #42261907!important}
 html body :is(.card,.dr-card,.story-panel,.profile-card,.home-panel,.trial-affirmation-card)::before,html body :is(.card,.dr-card,.story-panel,.profile-card,.home-panel,.trial-affirmation-card)::after{content:none!important;display:none!important}
 html body :is(.dr-om,.document-om,.home-reflections-om){color:var(--sy-accent)!important}
 html body #dailyReflections .dr-question,html body #exploreSection #exploreReader .affirmation-words,html body #journeySection #journeyReader .affirmation-words,html body #journeyCollection .trial-words,html body #exploreTrialCards .trial-words,html body :is(.affirmation-words,.trial-words,.contemplation-reading,.jw-source-companion){background:var(--sy-soft)!important;color:var(--sy-ink)!important;border:0!important;border-radius:6px!important;border-left:3px solid var(--sy-accent)!important}
@@ -47,15 +47,15 @@ html body :is(.dr-card,.dr-reader,.em-lesson-part,.dr-entry,.nourish-path,.jw-pa
 html body :is(.dr-card-tag,.dr-intention,.dr-practice,.dr-toolbar,.reader-eyebrow,.jw-reflection-source-note,.jw-scripture-label,.jw-optional,.nourish-note,.jw-need-heading p,.jw-parts-intro p,.jw-journal-heading p,.jw-journal-privacy,.jw-wisdom-heading p){color:var(--sy-muted)!important}
 html body :is(.jw-tool-back,.jw-optional,.jw-reflection-source-note,.jw-source-companion,.jw-journal-privacy) a{color:var(--sy-navy)!important}
 html body #dailyReflections :is(.dr-action,.dr-views button,.dr-category button,.em-chip,.dr-title),html body .reader-action-row button,html body #exploreResults .explore-result{background:var(--sy-paper)!important;border-color:var(--sy-line)!important;color:var(--sy-ink)!important;border-radius:6px!important;box-shadow:none!important}
-html body #dailyReflections :is(.dr-title[aria-current=true],.dr-category button[aria-pressed=true],.dr-views button[aria-pressed=true],.em-chip[aria-pressed=true]),html body #exploreResults .explore-result[aria-current=true],html body #exploreTopics .explore-primary-collections button.explore-topic[aria-pressed=true]{background:var(--sy-soft)!important;color:var(--sy-ink)!important;border:1px solid #8da2b5!important}
+html body #dailyReflections :is(.dr-title[aria-current=true],.dr-category button[aria-pressed=true],.dr-views button[aria-pressed=true],.em-chip[aria-pressed=true]),html body #exploreResults .explore-result[aria-current=true],html body #exploreTopics .explore-primary-collections button.explore-topic[aria-pressed=true]{background:var(--sy-soft)!important;color:var(--sy-ink)!important;border:1px solid #b59e8d!important}
 html body #dailyReflections .dr-action.dr-primary,html body .reader-action-row button.primary-practice-action,html body :is(.primary-btn,.link-btn,.jw-primary-link,.joy-primary,.self-cta){background:var(--sy-navy)!important;color:#fff!important;border-color:var(--sy-navy)!important;border-radius:6px!important;box-shadow:none!important}
-html body :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),textarea,select){background:var(--sy-paper)!important;color:var(--sy-ink)!important;border-color:#c5cdd4!important;border-radius:6px!important}
+html body :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),textarea,select){background:var(--sy-paper)!important;color:var(--sy-ink)!important;border-color:#dacabf!important;border-radius:6px!important}
 html body :is(nav.dr-tabs,nav#dailyPracticeNav){background:var(--sy-paper)!important;border-color:var(--sy-line)!important;box-shadow:none!important}
 html body nav.dr-tabs :is(a,button){color:var(--sy-text)!important}
 html body nav.dr-tabs :is(a[aria-current=page],button[aria-pressed=true]){color:var(--sy-ink)!important;background:var(--sy-soft)!important;border-bottom-color:var(--sy-accent)!important}
 html body :is(.dr-workspace,#wisdomRail,.explore-sidebar,#exploreResults,.day-rail){border-color:var(--sy-line)!important;box-shadow:none!important;background:var(--sy-paper)!important}
 html body :is(.nourish-grid,.em-groups,.jw-tool-paths){gap:12px}
-html body :is(.jw-path-link,.nourish-path):hover{background:var(--sy-soft)!important;border-color:#a3b3c0!important}
+html body :is(.jw-path-link,.nourish-path):hover{background:var(--sy-soft)!important;border-color:#c6ae9d!important}
 html body .jw-path-link::after{color:var(--sy-accent)!important}
 html body #wisdomRail small{color:var(--sy-muted)!important}
 /* Home: a short introduction, three source cards, and two purposeful groupings. */
@@ -72,7 +72,7 @@ html body.samyama-home .jw-home-main{max-width:1120px;width:calc(100% - 48px);bo
 html body.samyama-home .jw-foundations{text-align:left;margin:0 0 35px}
 html body.samyama-home .jw-foundation-grid{gap:14px}
 html body.samyama-home .jw-foundation-card{background:var(--sy-paper)!important;border:1px solid var(--sy-line)!important;border-radius:8px!important;box-shadow:none!important;align-items:flex-start;text-align:left;padding:23px 22px;gap:9px;color:var(--sy-ink)!important;min-height:198px;box-sizing:border-box;filter:none}
-html body.samyama-home .jw-foundation-card:hover{border-color:#899eb0!important;background:var(--sy-soft)!important}
+html body.samyama-home .jw-foundation-card:hover{border-color:#b09989!important;background:var(--sy-soft)!important}
 html body.samyama-home .jw-foundation-mark{background:var(--sy-soft);color:var(--sy-navy);padding:5px 12px;font-size:1.15rem;font-family:serif!important;border-radius:4px;min-height:0}
 html body.samyama-home .jw-foundation-card h3{margin:3px 0 0;font-size:clamp(1.14rem,2vw,1.42rem)!important;line-height:1.3}
 html body.samyama-home .jw-foundation-card p{font-size:1rem!important;font-style:normal;color:var(--sy-text)!important}
@@ -95,10 +95,10 @@ html body.samyama-home .jw-foundation-action{color:var(--sy-accent);text-decorat
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
 /* Strengthen the new theme on the older nested reader selectors. */
 html body #dailyReflections :is(.em-lesson-part,.dr-entry,.nourish-path,.jw-parts-questions){background:var(--sy-paper)!important;border-color:var(--sy-line)!important;color:var(--sy-text)!important;border-radius:8px!important}
-html body #dailyReflections :is(.dr-title[aria-current=true],.dr-category button[aria-pressed=true]){background:var(--sy-soft)!important;border-color:#8da2b5!important;color:var(--sy-ink)!important}
+html body #dailyReflections :is(.dr-title[aria-current=true],.dr-category button[aria-pressed=true]){background:var(--sy-soft)!important;border-color:#b59e8d!important;color:var(--sy-ink)!important}
 html body #dailyReflections .dr-action:not(.dr-primary){color:var(--sy-navy)!important;border-color:var(--sy-line)!important}
 html body #exploreTopics .explore-primary-collections button.explore-topic,html body #exploreTopics .explore-secondary-tags button.explore-topic{background:var(--sy-paper)!important;color:var(--sy-ink)!important;border-color:var(--sy-line)!important;border-radius:6px!important}
-html body #exploreTopics .explore-primary-collections button.explore-topic[aria-pressed=true]{background:var(--sy-soft)!important;border-color:#8da2b5!important;box-shadow:none!important}
+html body #exploreTopics .explore-primary-collections button.explore-topic[aria-pressed=true]{background:var(--sy-soft)!important;border-color:#b59e8d!important;box-shadow:none!important}
 html body #exploreTopics .explore-secondary-tags button.explore-topic[aria-pressed=true]{background:var(--sy-navy)!important;color:#fff!important}
 html body #exploreSection :is(.explore-sidebar,#exploreResults,.explore-list),html body #journeySection .day-rail{background:var(--sy-paper)!important;border-color:var(--sy-line)!important}
 html body :is(.jw-card,.joy-tile,.joy-practice,.self-node,.awareness-reader,.awareness-item){border-color:var(--sy-line)!important;box-shadow:none!important}
@@ -121,8 +121,8 @@ html body.samyama-home header.hero h1{font-size:clamp(2.45rem,5vw,4.1rem)!import
    restoring the retired home pathways or earlier branding. */
 :root{
  --sy-bg:#fcfaf5;--sy-paper:#fffefa;--sy-line:#e2ddd3;
- --sy-ink:#283b41;--sy-text:#46565a;--sy-muted:#5d6868;
- --sy-navy:#324d55;--sy-accent:#906341;--sy-soft:#edf2f0;--sy-sand:#f5ecdf;
+ --sy-ink:#413028;--sy-text:#5d4b43;--sy-muted:#725d53;
+ --sy-navy:#553d32;--sy-accent:#906341;--sy-soft:#f4efeb;--sy-sand:#f5ecdf;
  --sy-serif:Georgia,"Times New Roman",serif;
 }
 /* Serif reading typography, modern controls and independent Samyama branding. */
@@ -144,11 +144,11 @@ html body.samyama-home .sy-hero-action span{color:inherit!important}
    approved design, with centered Sanskrit labels, serif type and a top rule. */
 html body.samyama-home .jw-foundations{text-align:center;margin:0 0 32px}
 html body.samyama-home .sy-section-head{display:flex;flex-direction:column;align-items:center;gap:6px;margin-bottom:20px}
-html body.samyama-home .sy-section-head h2{font-family:var(--sy-serif)!important;font-size:clamp(1.85rem,3.1vw,2.55rem)!important;font-weight:700!important;color:#294e38!important;letter-spacing:-.012em!important;margin:0!important}
+html body.samyama-home .sy-section-head h2{font-family:var(--sy-serif)!important;font-size:clamp(1.85rem,3.1vw,2.55rem)!important;font-weight:700!important;color:#4e3529!important;letter-spacing:-.012em!important;margin:0!important}
 html body.samyama-home .sy-section-head a{font-family:var(--sy-font)!important;font-size:.9rem;color:var(--sy-muted)!important;line-height:1.4;text-underline-offset:3px}
 html body.samyama-home .jw-foundation-grid{gap:clamp(12px,1.7vw,22px);grid-auto-rows:1fr}
 html body.samyama-home .jw-foundation-card{
- --foundation-surface:#f5f9f1;--foundation-border:#c6d9c5;--foundation-rule:#91b18e;--foundation-ink:#294e38;
+ --foundation-surface:#f9f4f1;--foundation-border:#dbcdc3;--foundation-rule:#b19d8e;--foundation-ink:#4e3529;
  display:flex!important;flex-direction:column;align-items:center!important;text-align:center!important;
  min-height:238px;box-sizing:border-box;padding:clamp(21px,2.6vw,31px) clamp(12px,1.5vw,21px) 24px;gap:10px;
  background:var(--foundation-surface)!important;color:var(--foundation-ink)!important;
@@ -158,14 +158,14 @@ html body.samyama-home .jw-foundation-card{
 html body.samyama-home .jw-foundation-card[data-foundation=yoga]{--foundation-surface:#faf7ed;--foundation-border:#e7dabc;--foundation-rule:#c6a364;--foundation-ink:#6f592f}
 html body.samyama-home .jw-foundation-card[data-foundation=gita]{--foundation-surface:#f8f3f8;--foundation-border:#e4d3db;--foundation-rule:#a985a0;--foundation-ink:#74546d}
 html body.samyama-home .jw-foundation-card .jw-foundation-mark{font-family:var(--sy-serif)!important;background:transparent!important;color:var(--foundation-ink)!important;font-size:clamp(1.4rem,2.3vw,1.85rem)!important;line-height:1.4;padding:0;margin:0 0 2px;min-height:36px}
-html body.samyama-home .jw-foundation-card h3{font-family:var(--sy-serif)!important;font-size:clamp(1.32rem,2.2vw,1.78rem)!important;line-height:1.28!important;color:#294e38!important;font-weight:700!important;letter-spacing:-.012em!important;margin:0!important}
+html body.samyama-home .jw-foundation-card h3{font-family:var(--sy-serif)!important;font-size:clamp(1.32rem,2.2vw,1.78rem)!important;line-height:1.28!important;color:#4e3529!important;font-weight:700!important;letter-spacing:-.012em!important;margin:0!important}
 html body.samyama-home .jw-foundation-card p{font-family:var(--sy-serif)!important;font-style:italic!important;font-size:clamp(1.04rem,1.6vw,1.22rem)!important;line-height:1.4!important;color:var(--foundation-ink)!important;margin:0!important}
 html body.samyama-home .jw-foundation-card small{font-family:var(--sy-serif)!important;color:var(--foundation-ink)!important;font-size:.99rem!important;line-height:1.5!important;margin:0 0 7px}
 html body.samyama-home .jw-foundation-action{font-family:var(--sy-serif)!important;color:var(--foundation-ink)!important;font-size:1rem!important;font-weight:700!important;text-decoration:underline!important;text-underline-offset:4px;margin-top:auto}
-html body.samyama-home .jw-foundation-card:hover{background:var(--foundation-surface)!important;border-color:var(--foundation-rule)!important;box-shadow:0 4px 14px #292d2210!important}
+html body.samyama-home .jw-foundation-card:hover{background:var(--foundation-surface)!important;border-color:var(--foundation-rule)!important;box-shadow:0 4px 14px #2e252110!important}
 html body.samyama-home .sy-group{border-radius:13px}
 html body.samyama-home .sy-group-header{background:#f7f3eb}
-html body.samyama-home .sy-group:nth-child(2) .sy-group-header{background:#f0f3f0}
+html body.samyama-home .sy-group:nth-child(2) .sy-group-header{background:#f5f1ee}
 html body.samyama-home .sy-group-header h2{font-family:var(--sy-serif)!important;font-size:1.5rem!important}
 html body.samyama-home .sy-tool-links a strong{font-family:var(--sy-serif)!important;font-size:1.12rem!important;font-weight:600!important}
 @media(max-width:760px){
@@ -178,7 +178,7 @@ html body.samyama-home .sy-tool-links a strong{font-family:var(--sy-serif)!impor
 /* Cohesive Samyama identity: three separate paths meeting at one point,
    quiet editorial surfaces and a common navigation shell. */
 :root{
- --sy-sage:#f5f9f1;--sy-sage-line:#c6d9c5;--sy-sage-accent:#91b18e;
+ --sy-sage:#f9f4f1;--sy-sage-line:#dbcdc3;--sy-sage-accent:#b19d8e;
  --sy-gold:#faf7ed;--sy-gold-line:#e7dabc;--sy-gold-accent:#c6a364;
  --sy-mauve:#f8f3f8;--sy-mauve-line:#e4d3db;--sy-mauve-accent:#a985a0;
  --sy-cream:#f5f0e6;--sy-radius:14px;
@@ -190,7 +190,7 @@ html body nav.site-nav .samyama-mark{
 html body nav.site-nav .samyama-mark::before,html body nav.site-nav .samyama-mark::after{
  content:"";display:block;position:absolute;inset:auto;top:8px;left:16px;width:2px;height:24px;border:0!important;border-radius:1px!important;transform-origin:50% 0;
 }
-html body nav.site-nav .samyama-mark::before{background:#66816b!important;transform:rotate(34deg)}
+html body nav.site-nav .samyama-mark::before{background:#866d61!important;transform:rotate(34deg)}
 html body nav.site-nav .samyama-mark::after{background:#89667f!important;transform:rotate(-34deg)}
 html body nav.site-nav.jw-primary-nav{
  width:100%;box-sizing:border-box;display:flex!important;align-items:center!important;justify-content:center!important;
@@ -243,9 +243,9 @@ html body .aw-shell :is(.aw-verse,.aw-affirm),html body #dailyReflections :is(.n
 html body .aw-shell .aw-section{border-color:var(--sy-line)!important;color:var(--sy-text)!important}
 html body .aw-shell .aw-verse .aw-sanskrit{font-family:"Noto Sans Devanagari","Kohinoor Devanagari",Mangal,serif!important}
 html body .aw-shell :is(.aw-tabs button,.aw-views button,.aw-rail button,.aw-list-item){background:var(--sy-paper)!important;border:1px solid var(--sy-line)!important;border-radius:8px!important;color:var(--sy-text)!important}
-html body .aw-shell :is(.aw-tabs button[aria-pressed=true],.aw-views button[aria-pressed=true],.aw-rail button[aria-current=true]){background:var(--sy-soft)!important;border-color:#a9bcb1!important;color:var(--sy-ink)!important}
+html body .aw-shell :is(.aw-tabs button[aria-pressed=true],.aw-views button[aria-pressed=true],.aw-rail button[aria-current=true]){background:var(--sy-soft)!important;border-color:#c6af9f!important;color:var(--sy-ink)!important}
 html body .aw-shell .aw-primary,html body .jw-modern .jw-primary,html body .joy-guided .joy-primary{background:var(--sy-navy)!important;border-color:var(--sy-navy)!important;color:white!important;border-radius:7px!important}
-html body :is(.joy-practice,.joy-tile){border:1px solid var(--sy-line)!important;border-top:3px solid #a3b4a5!important;border-radius:var(--sy-radius)!important;box-shadow:none!important;color:var(--sy-ink)!important}
+html body :is(.joy-practice,.joy-tile){border:1px solid var(--sy-line)!important;border-top:3px solid #c1a896!important;border-radius:var(--sy-radius)!important;box-shadow:none!important;color:var(--sy-ink)!important}
 html body :is(.joy-practice,.joy-tile):is(.sage,.blue){background:var(--sy-sage)!important;border-color:var(--sy-sage-line)!important;border-top-color:var(--sy-sage-accent)!important}
 html body :is(.joy-practice,.joy-tile):is(.peach,.gold){background:var(--sy-gold)!important;border-color:var(--sy-gold-line)!important;border-top-color:var(--sy-gold-accent)!important}
 html body :is(.joy-practice,.joy-tile).lavender{background:var(--sy-mauve)!important;border-color:var(--sy-mauve-line)!important;border-top-color:var(--sy-mauve-accent)!important}
@@ -337,7 +337,7 @@ html body:not(:has(#exploreSection)):not(:has(#personalWorkspace)) nav.site-nav.
 html body nav.site-nav.jw-primary-nav>a[data-jw-journal]{
  background:var(--sy-navy)!important;color:#fff!important;border:1px solid var(--sy-navy)!important;border-radius:8px!important;min-height:41px!important;padding:8px 17px!important;text-decoration:none!important;font-weight:650!important
 }
-html body nav.site-nav.jw-primary-nav>a[data-jw-journal][aria-current=page]{background:#e5eee6!important;color:var(--sy-ink)!important;border-color:#9db79e!important}
+html body nav.site-nav.jw-primary-nav>a[data-jw-journal][aria-current=page]{background:#efe9e4!important;color:var(--sy-ink)!important;border-color:#c0a694!important}
 html body nav.site-nav.jw-primary-nav>a[data-jw-journal]:hover{filter:brightness(.94)}
 html body .jw-need-tabs[hidden],html body #wisdomViews[hidden]{display:none!important}
 html body[data-reflection-mode=wisdom] header.hero,html body[data-reflection-mode=journal] header.hero{display:none!important}
@@ -397,17 +397,17 @@ html body #dailyReflections .nourish-wisdom-card .sy-devotional-words{font-size:
 :root {
   --sy-bg:#f8f5ee;
   --sy-paper:#fffdfa;
-  --sy-ink:#283e36;
-  --sy-text:#40534b;
-  --sy-muted:#59685f;
-  --sy-navy:#31574b;
+  --sy-ink:#3e2f28;
+  --sy-text:#55453e;
+  --sy-muted:#705b51;
+  --sy-navy:#573d31;
   --sy-accent:#94613b;
   --sy-line:#dedbd0;
-  --sy-soft:#eaf0e7;
+  --sy-soft:#f1ebe6;
   --sy-sand:#f4e9d9;
-  --sy-sage:#f2f6ee;
-  --sy-sage-line:#c6d6c3;
-  --sy-sage-accent:#73916f;
+  --sy-sage:#f6f1ee;
+  --sy-sage-line:#dacabf;
+  --sy-sage-accent:#94796c;
   --sy-gold:#fbf7ee;
   --sy-gold-line:#e7d9bd;
   --sy-gold-accent:#b18b50;
@@ -450,10 +450,10 @@ html body nav.site-nav.jw-primary-nav>a:not(.brand) {
   line-height:1.25!important;
 }
 html body nav.site-nav.jw-primary-nav>a:not(.brand):hover {
-  background:#f2f4ee!important;
+  background:#f5f0ed!important;
 }
 html body nav.site-nav.jw-primary-nav>a:not(.brand)[aria-current=page] {
-  background:#e7eee4!important;border:1px solid #cbd9c7!important;
+  background:#efe8e3!important;border:1px solid #dccec4!important;
   font-weight:650!important;color:var(--sy-ink)!important;
 }
 html body nav.site-nav.jw-primary-nav>a[data-jw-journal] {
@@ -461,13 +461,13 @@ html body nav.site-nav.jw-primary-nav>a[data-jw-journal] {
   border-color:var(--sy-navy)!important;
 }
 html body nav.site-nav.jw-primary-nav>a[data-jw-journal]:hover {
-  background:#25463c!important;filter:none;
+  background:#462f25!important;filter:none;
 }
 html body nav.site-nav.jw-primary-nav>a[data-jw-journal][aria-current=page] {
-  background:#e7eee4!important;color:var(--sy-ink)!important;border-color:#cbd9c7!important;
+  background:#efe8e3!important;color:var(--sy-ink)!important;border-color:#dccec4!important;
 }
 html body footer.site-footer.jw-site-footer {
-  background:#263e36!important;border:0!important;color:#f5efe1!important;
+  background:#3e2e26!important;border:0!important;color:#f5efe1!important;
   padding:27px max(20px,calc((100vw - var(--sy-container))/2)) 23px!important;
   margin-top:32px!important;
 }
@@ -481,7 +481,7 @@ html body footer.jw-site-footer .jw-footer-brand {
 }
 html body footer.jw-site-footer .jw-footer-nav a {
   color:#f0ecdf!important;font-size:.9rem!important;
-  text-decoration-color:#aab9ab!important;
+  text-decoration-color:#c6ae9d!important;
 }
 html body footer.jw-site-footer a:hover {text-decoration:underline!important;color:white!important}
 
@@ -496,8 +496,8 @@ html body.samyama-home header.hero.sy-arrival-hero {
   display:grid!important;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);
   min-height:350px!important;overflow:hidden;isolation:isolate;
   align-items:stretch; padding:0!important;
-  border:1px solid #d7dfd1!important;border-radius:16px!important;
-  background:#eaf0e7!important;color:var(--sy-ink)!important;
+  border:1px solid #e2d6ce!important;border-radius:16px!important;
+  background:#f1ebe6!important;color:var(--sy-ink)!important;
   text-align:left!important;
 }
 .sy-hero-copy {
@@ -527,7 +527,7 @@ html body .sy-welcome-button {
   background:var(--sy-navy);color:white!important;border:1px solid var(--sy-navy);
   border-radius:6px;font-size:.95rem!important;font-weight:650;text-decoration:none!important;
 }
-html body .sy-welcome-button:hover {background:#25463c}
+html body .sy-welcome-button:hover {background:#462f25}
 html body .sy-welcome-link {font-size:.94rem!important;color:var(--sy-ink)!important;text-underline-offset:4px}
 .sy-hero-art {
   min-width:0;min-height:100%;position:relative;overflow:hidden;
@@ -538,8 +538,8 @@ html body .sy-art-caption {
   position:absolute;inset:auto 20px 19px;display:flex;gap:clamp(7px,1.3vw,18px);
   flex-wrap:wrap;align-items:center;justify-content:center;
   padding:11px 12px;box-sizing:border-box;background:#fffdf5ef;
-  color:#30463a!important;font:500 clamp(.9rem,1.5vw,1.1rem)/1.4 var(--sy-serif)!important;
-  border-radius:5px;box-shadow:0 2px 13px #1e32251c;
+  color:#463730!important;font:500 clamp(.9rem,1.5vw,1.1rem)/1.4 var(--sy-serif)!important;
+  border-radius:5px;box-shadow:0 2px 13px #32241e1c;
 }
 html body .sy-art-caption span {color:#8a653d!important}
 
@@ -555,7 +555,7 @@ html body.samyama-home .sy-arrival-intro {
 .sy-arrival-grid,.sy-resource-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
 html body.samyama-home a.sy-arrival-card {
   --entry-line:var(--sy-sage-line);--entry-accent:var(--sy-sage-accent);
-  --entry-ink:#334b39;--entry-bg:var(--sy-sage);
+  --entry-ink:#4b3b33;--entry-bg:var(--sy-sage);
   display:flex;flex-direction:column;gap:12px;min-width:0;min-height:198px;
   padding:22px 23px 18px;box-sizing:border-box;
   background:var(--entry-bg);border:1px solid var(--entry-line);
@@ -570,7 +570,7 @@ html body.samyama-home a.sy-arrival-card[data-tone=mauve] {
   --entry-line:var(--sy-mauve-line);--entry-accent:var(--sy-mauve-accent);--entry-ink:#6a4b61;--entry-bg:var(--sy-mauve);
 }
 html body.samyama-home a.sy-arrival-card:hover {
-  border-color:var(--entry-accent);transform:translateY(-2px);box-shadow:0 6px 18px #293f3410;
+  border-color:var(--entry-accent);transform:translateY(-2px);box-shadow:0 6px 18px #3f302910;
 }
 html body.samyama-home .sy-arrival-card h3 {
   font:600 clamp(1.35rem,2.05vw,1.65rem)/1.25 var(--sy-serif)!important;
@@ -593,7 +593,7 @@ html body.samyama-home .sy-resource {
   min-width:0;padding:17px 18px;box-sizing:border-box;border:1px solid var(--sy-line);
   background:var(--sy-paper);border-radius:8px;text-decoration:none!important;text-align:left;
 }
-html body.samyama-home .sy-resource:hover {border-color:var(--sy-sage-accent);background:#f5f8f2}
+html body.samyama-home .sy-resource:hover {border-color:var(--sy-sage-accent);background:#f8f5f2}
 html body.samyama-home .sy-resource strong {
   font:600 1.2rem/1.35 var(--sy-serif)!important;
   color:var(--sy-ink)!important;
@@ -620,7 +620,7 @@ html body .sy-sutra-meaning a {color:var(--sy-navy)!important;font-size:.92rem;f
 /* Compact section banners and left-aligned section headings, with the home
    page's card accents, reading typography and spacing on the discovery hubs. */
 html body.samyama-hub header.hero.sy-hub-hero {
-  background:linear-gradient(105deg,#35574c 0%,#29473f 100%)!important;
+  background:linear-gradient(105deg,#574035 0%,#473329 100%)!important;
   border:0!important;border-bottom:2px solid #c4a16a!important;
   padding:26px max(24px,calc((100vw - var(--sy-container))/2)) 28px!important;
   text-align:left!important;
@@ -644,7 +644,7 @@ html body.samyama-hub header.hero.sy-hub-hero .subtitle {
   box-shadow:none;transition:border-color .16s,transform .16s,box-shadow .16s;
 }
 .sy-card-click:hover {
-  border-color:var(--card-accent);transform:translateY(-2px);box-shadow:0 6px 18px #293f3410;filter:none;
+  border-color:var(--card-accent);transform:translateY(-2px);box-shadow:0 6px 18px #3f302910;filter:none;
 }
 html body .sy-card h3 {font-size:clamp(1.3rem,2vw,1.59rem)!important}
 html body .sy-card p {font-size:1.12rem!important}
@@ -713,3 +713,123 @@ html body .sy-hub-heading h2 {margin:0!important;font-size:clamp(1.6rem,2.65vw,2
  .sy-card-grid:has(> .sy-card:nth-child(5):last-child) .sy-card{grid-column:span 2}
  .sy-card-grid:has(> .sy-card:nth-child(5):last-child) .sy-card:nth-last-child(-n+2){grid-column:span 3}
 }
+
+/* Terracotta & sandalwood — Samyama's warm, quiet palette. */
+:root{
+ --sy-bg:#fcf5ea;--sy-paper:#fffdfa;--sy-ink:#382a25;--sy-text:#57473f;--sy-muted:#735f54;
+ --sy-navy:#78473c;--sy-accent:#a25f47;--sy-line:#e3d5c6;--sy-soft:#f5e7dc;--sy-sand:#f2e4cf;
+ --sy-sage:#fcf1e8;--sy-sage-line:#ead5c3;--sy-sage-accent:#be8066;
+ --sy-gold:#f9f1df;--sy-gold-line:#e8d7b8;--sy-gold-accent:#ad8a5d;
+ --sy-mauve:#f8ece8;--sy-mauve-line:#e8d1ca;--sy-mauve-accent:#b78373;
+ --sy-cream:#f5e9d9;--jw-rose:#f8ece8;--jw-blue:#f4e5d8;--jw-lilac:#f5e8e1;
+}
+html body nav.site-nav .samyama-mark{
+ width:41px!important;height:41px!important;flex:0 0 41px!important;
+ background:url("assets/samyama-mark.svg") center/contain no-repeat!important;
+}
+html body nav.site-nav .samyama-mark::before,html body nav.site-nav .samyama-mark::after{display:none!important;content:none!important}
+html body nav.site-nav.jw-primary-nav{background:var(--sy-paper)!important;border-color:var(--sy-line)!important}
+html body nav.site-nav.jw-primary-nav>a:not(.brand):hover{background:var(--sy-soft)!important}
+html body nav.site-nav.jw-primary-nav>a:not(.brand)[aria-current=page],
+html body nav.site-nav.jw-primary-nav>a[data-jw-journal][aria-current=page]{background:var(--sy-soft)!important;border:1px solid #d8b8a7!important;color:var(--sy-navy)!important}
+html body nav.site-nav.jw-primary-nav>a[data-jw-journal]{background:var(--sy-navy)!important;color:white!important;border-color:var(--sy-navy)!important}
+html body nav.site-nav.jw-primary-nav>a[data-jw-journal]:hover{background:#663b32!important;color:white!important}
+html body nav.site-nav.jw-primary-nav>a[data-jw-journal][aria-current=page]:hover{background:var(--sy-soft)!important;color:var(--sy-navy)!important}
+html body footer.site-footer.jw-site-footer{background:#603b32!important}
+html body.samyama-home header.hero.sy-arrival-hero{background:var(--sy-soft)!important;border-color:var(--sy-line)!important}
+html body.samyama-home .sy-welcome-button:hover{background:#663b32}
+html body.samyama-home .sy-resource:hover{border-color:var(--sy-accent);background:var(--sy-soft)}
+html body.samyama-home a.sy-arrival-card{--entry-ink:var(--sy-navy)}
+html body.samyama-home a.sy-arrival-card[data-tone=gold]{--entry-ink:#76542e}
+html body.samyama-home a.sy-arrival-card[data-tone=mauve]{--entry-ink:#78473c}
+
+/* Wisdom arrival: one manageable teaching, then optional ways to explore. */
+.sy-wisdom-home{max-width:var(--sy-container);width:calc(100% - 48px);margin:0 auto;padding:35px 0 26px;box-sizing:border-box}
+.sy-wisdom-intro{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin:0 0 25px}
+html body .sy-wisdom-intro h1{font:400 clamp(2.35rem,4vw,3.3rem)/1.12 var(--sy-serif)!important;margin:0 0 9px!important}
+html body .sy-wisdom-intro p{font:400 clamp(1.03rem,1.4vw,1.18rem)/1.5 var(--sy-font)!important;color:var(--sy-muted);margin:0}
+html body .sy-primary-button,html body .sy-secondary-button{display:inline-flex;align-items:center;justify-content:center;gap:14px;padding:11px 17px;min-height:46px;box-sizing:border-box;border-radius:7px;border:1px solid var(--sy-navy);font-weight:650!important;font-size:.95rem!important;line-height:1.35;text-decoration:none!important;white-space:normal}
+html body .sy-primary-button{background:var(--sy-navy);color:#fff!important}
+html body .sy-primary-button:hover{background:#663b32}
+html body .sy-secondary-button{background:var(--sy-paper);border-color:var(--sy-line);color:var(--sy-navy)!important}
+html body .sy-secondary-button:hover{background:var(--sy-soft);border-color:var(--sy-accent)}
+html body .sy-text-link{color:var(--sy-navy)!important;font-size:.94rem!important;font-weight:650;text-underline-offset:4px;text-decoration:underline!important;display:inline-flex;gap:8px;align-items:center}
+.sy-daily-wisdom{background:var(--sy-paper);border:1px solid var(--sy-line);border-radius:15px;overflow:hidden;scroll-margin-top:110px}
+.sy-daily-wisdom[hidden]{display:none!important}
+.sy-daily-head{padding:13px clamp(20px,3vw,34px);display:flex;justify-content:space-between;align-items:center;gap:10px;background:#78473c;color:white;font-size:1rem;font-weight:650;line-height:1.3}
+.sy-daily-head time{font-size:.9rem;font-weight:400;color:#f8e5d7}
+.sy-daily-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:stretch}
+.sy-daily-reading,.sy-daily-practice{padding:clamp(23px,3vw,39px);min-width:0}
+.sy-daily-reading{display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+html body .sy-daily-reading h2{font:400 clamp(1.85rem,3.2vw,2.7rem)/1.19 var(--sy-serif)!important;letter-spacing:-.02em!important;margin:0 0 17px!important}
+html body .sy-daily-meaning{font:400 clamp(1.12rem,1.65vw,1.3rem)/1.65 var(--sy-serif)!important;color:var(--sy-text);margin:0 0 15px!important}
+html body .sy-daily-source{font-size:.88rem!important;color:var(--sy-muted);margin:0 0 17px!important}
+.sy-daily-practice{background:#f8ebdf;border-left:1px solid var(--sy-line)}
+html body .sy-daily-practice h3{font:650 .92rem/1.4 var(--sy-font)!important;letter-spacing:.01em!important;color:var(--sy-navy)!important;margin:0 0 8px!important}
+html body .sy-daily-practice p{font:400 1.06rem/1.6 var(--sy-font)!important;margin:0 0 20px!important;color:var(--sy-text)}
+html body .sy-daily-practice .sy-daily-question{font:400 clamp(1.24rem,1.85vw,1.46rem)/1.46 var(--sy-serif)!important;color:var(--sy-ink);margin-bottom:23px!important}
+.sy-wisdom-browse{margin:33px 0 0}
+.sy-wisdom-subheading{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 14px}
+html body .sy-wisdom-subheading h2{font:600 clamp(1.47rem,2.5vw,1.9rem)/1.3 var(--sy-serif)!important;margin:0!important}
+.sy-area-grid,.sy-tradition-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.sy-area-grid>a,.sy-tradition-grid>a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 13px;align-items:center;background:var(--sy-paper);border:1px solid var(--sy-line);border-radius:9px;padding:14px 16px;text-decoration:none!important;min-height:80px;box-sizing:border-box;color:var(--sy-ink)!important}
+.sy-area-grid>a:hover,.sy-tradition-grid>a:hover{background:var(--sy-soft);border-color:#ccaa96}
+html body .sy-area-grid strong,html body .sy-tradition-grid strong{font:600 1.13rem/1.35 var(--sy-serif)!important;color:var(--sy-ink)}
+.sy-area-grid span,.sy-tradition-grid span{font-size:.87rem;color:var(--sy-muted);grid-column:1;line-height:1.4}
+.sy-area-grid b,.sy-tradition-grid b{font-size:1.15rem;color:var(--sy-accent);grid-row:1/span 2;grid-column:2}
+.sy-tradition-grid>a{min-height:76px}
+.sy-tradition-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:850px){.sy-area-grid,.sy-tradition-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sy-daily-grid{grid-template-columns:1fr}.sy-daily-practice{border-left:0;border-top:1px solid var(--sy-line)}}
+@media(max-width:600px){.sy-wisdom-home{width:calc(100% - 30px);padding-top:23px}.sy-wisdom-intro{align-items:flex-start;flex-direction:column;gap:12px}.sy-daily-head{padding:13px 17px}.sy-daily-reading,.sy-daily-practice{padding:22px 19px}.sy-area-grid,.sy-tradition-grid{grid-template-columns:1fr;gap:8px}.sy-wisdom-browse{margin-top:25px}.sy-area-grid>a,.sy-tradition-grid>a{min-height:65px;padding:12px 14px}.sy-daily-practice .sy-primary-button{width:100%}}
+
+/* The library is for deliberate browsing, not a wall of full-length readings. */
+html body[data-reflection-mode=wisdom] #dailyReflections{max-width:var(--sy-container)!important;width:calc(100% - 48px)!important;margin-inline:auto!important;box-sizing:border-box}
+html body #dailyReflections .sy-library-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:15px;text-align:left!important;margin:0 0 21px}
+html body #dailyReflections .sy-library-heading h1{text-align:left!important;font:400 clamp(2rem,3vw,2.7rem)/1.18 var(--sy-serif)!important;margin:6px 0!important}
+html body #dailyReflections .sy-library-heading p{text-align:left!important;margin:0!important;color:var(--sy-muted)!important}
+html body #dailyReflections .sy-library-heading p>a{color:var(--sy-navy)!important;text-decoration:underline;text-underline-offset:4px}
+html body #dailyReflections .sy-library-filters{display:grid!important;grid-template-columns:minmax(190px,1.4fr) minmax(190px,1fr) minmax(170px,.9fr) auto;align-items:end;gap:13px;max-width:none!important;width:100%;padding:16px;box-sizing:border-box;margin:0 0 16px!important;background:var(--sy-paper);border:1px solid var(--sy-line);border-radius:10px}
+.sy-filter-field{display:flex;flex-direction:column;gap:6px;min-width:0}
+html body #dailyReflections .sy-library-filters label{font:600 .87rem/1.3 var(--sy-font)!important;margin:0!important;color:var(--sy-text)!important;text-align:left}
+html body #dailyReflections .sy-library-filters :is(input,select){height:46px;min-height:46px;box-sizing:border-box;width:100%;max-width:none!important;margin:0!important;padding:9px 11px!important;font:400 .95rem/1.35 var(--sy-font)!important;box-shadow:none!important;appearance:auto;border-radius:7px!important;border:1px solid #cfbcae!important;color:var(--sy-ink)!important;background:var(--sy-paper)!important}
+html body #dailyReflections .sy-filter-reset{height:46px;min-height:46px;box-sizing:border-box;padding:9px 11px;border:1px solid var(--sy-line);border-radius:7px;background:var(--sy-paper);color:var(--sy-navy);font-weight:600;font-size:.88rem;white-space:nowrap;cursor:pointer}
+html body #dailyReflections .sy-filter-reset:hover{background:var(--sy-soft)}
+html body #dailyReflections .sy-filter-reset:disabled{opacity:.5;cursor:default}
+.sy-library-toolbar{display:flex!important;align-items:center;justify-content:space-between;gap:12px;margin:10px 0 16px!important;flex-wrap:wrap}
+.sy-library-view-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+html body #dailyReflections .sy-library-views{display:flex;gap:0!important;padding:3px;background:var(--sy-paper);border:1px solid var(--sy-line);border-radius:8px}
+html body #dailyReflections .sy-library-views button{font-size:.9rem!important;min-height:36px;width:auto!important;padding:7px 11px!important;border:1px solid transparent!important;border-radius:5px!important;color:var(--sy-text)!important;background:transparent!important;box-shadow:none!important}
+html body #dailyReflections .sy-library-views button[aria-pressed=true]{border-color:#d3b2a0!important;color:var(--sy-navy)!important;background:var(--sy-soft)!important;font-weight:650!important}
+html body #dailyReflections #wisdomCards[data-view=card]{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+html body #dailyReflections #wisdomCards[data-view=list]{grid-template-columns:1fr;gap:9px}
+.sy-wisdom-result{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:20px;box-sizing:border-box;border:1px solid var(--sy-line);border-radius:10px;background:var(--sy-paper);text-align:left}
+html body .sy-wisdom-result-source{font-size:.81rem!important;font-weight:550;color:var(--sy-muted)!important;line-height:1.4!important;margin:0!important}
+html body .sy-wisdom-result h3{font:600 1.3rem/1.3 var(--sy-serif)!important;margin:0!important}
+html body .sy-wisdom-result-question{font:400 1.13rem/1.5 var(--sy-serif)!important;margin:0 0 6px!important;color:var(--sy-text)}
+.sy-wisdom-result-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:auto}
+html body #dailyReflections .sy-wisdom-result-actions .dr-action{margin:0!important;min-height:41px;padding:8px 11px!important;font-size:.86rem!important}
+html body #dailyReflections #wisdomCards[data-view=list] .sy-wisdom-result{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:15px 19px}
+html body #dailyReflections #wisdomCards[data-view=list] .sy-wisdom-result-source,html body #dailyReflections #wisdomCards[data-view=list] h3,html body #dailyReflections #wisdomCards[data-view=list] .sy-wisdom-result-question{grid-column:1}
+html body #dailyReflections #wisdomCards[data-view=list] .sy-wisdom-result-actions{grid-column:2;grid-row:1/span 3;align-self:center;margin:0}
+html body #dailyReflections #wisdomReader .nourish-wisdom-card{padding:clamp(19px,3vw,31px)!important}
+html body #dailyReflections #wisdomReader .nourish-wisdom-card h2{text-align:left!important;margin-top:0!important}
+html body #dailyReflections #wisdomReader .nourish-wisdom-card .dr-card-tag{text-align:left!important}
+@media(max-width:980px){html body #dailyReflections .sy-library-filters{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}.sy-filter-search{grid-column:1/-1}html body #dailyReflections #wisdomCards[data-view=card]{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){html body[data-reflection-mode=wisdom] #dailyReflections{width:calc(100% - 28px)!important}html body #dailyReflections .sy-library-heading{align-items:flex-start;flex-direction:column;gap:10px}html body #dailyReflections .sy-library-filters{grid-template-columns:1fr;gap:10px;padding:12px}.sy-filter-search{grid-column:auto}html body #dailyReflections .sy-filter-reset{width:100%;height:40px;min-height:40px}html body #dailyReflections #wisdomCards[data-view=card]{grid-template-columns:1fr}html body #dailyReflections #wisdomCards[data-view=list] .sy-wisdom-result{display:flex;gap:5px;padding:15px}html body #dailyReflections #wisdomCards[data-view=list] .sy-wisdom-result-actions{align-self:flex-start}.sy-library-view-controls{width:100%;justify-content:space-between}.sy-wisdom-result{padding:16px}}
+
+/* Journal prompt choices stay beside the writing experience. */
+.sy-journal-prompts{border:1px solid var(--sy-line);border-radius:8px;background:var(--sy-paper);padding:12px 14px;margin:0 0 17px;box-sizing:border-box}
+html body #dailyReflections .sy-journal-prompts summary{color:var(--sy-navy)!important;font-weight:650;cursor:pointer;font-size:.96rem;line-height:1.4}
+html body #dailyReflections .sy-journal-prompts summary span{font-weight:400;color:var(--sy-muted)!important}
+.sy-journal-prompts[open] summary{margin-bottom:11px}
+.sy-journal-prompt-list{display:grid;gap:7px}
+html body #dailyReflections .sy-journal-prompt{color:var(--sy-ink)!important;text-align:left;background:var(--sy-bg)!important;border:1px solid var(--sy-line)!important;border-radius:6px;padding:10px 12px!important;font:400 .94rem/1.4 var(--sy-font)!important;min-height:42px;cursor:pointer;margin:0!important}
+html body #dailyReflections .sy-journal-prompt:hover,html body #dailyReflections .sy-journal-prompt[aria-pressed=true]{background:var(--sy-soft)!important;border-color:var(--sy-accent)!important}
+.sy-journal-prompt-more{margin-top:12px}
+html body #dailyReflections .sy-journal-prompt-more a{font-size:.86rem!important;color:var(--sy-navy)!important;text-underline-offset:3px}
+.sy-journal-selected{display:flex;align-items:center;gap:12px;justify-content:space-between;background:var(--sy-soft);border-left:3px solid var(--sy-accent);border-radius:7px;padding:12px 14px;margin:0 0 14px}
+.sy-journal-selected[hidden],.sy-journal-prompts[hidden]{display:none!important}
+html body #dailyReflections .sy-journal-selected small{color:var(--sy-muted)!important;font-size:.8rem}
+html body #dailyReflections .sy-journal-selected p{font:400 1.12rem/1.5 var(--sy-serif)!important;margin:3px 0 0!important;color:var(--sy-ink)!important}
+html body #dailyReflections .sy-journal-selected button{flex:0 0 auto;margin:0!important;min-height:39px;padding:7px 9px!important;font-size:.8rem!important}
+@media(max-width:480px){.sy-journal-selected{flex-direction:column;align-items:flex-start}}

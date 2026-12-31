@@ -1,12 +1,12 @@
 /* Shared player controls, kept independent of the existing card renderers. */
 html body .sy-player-launch,html body .sy-player-all {
   min-height:42px;display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  box-sizing:border-box;border:1px solid #557467!important;border-radius:7px!important;
-  background:#31574b!important;color:#fff!important;padding:9px 16px!important;
+  box-sizing:border-box;border:1px solid #755f54!important;border-radius:7px!important;
+  background:#573d31!important;color:#fff!important;padding:9px 16px!important;
   font:600 .94rem/1.35 var(--sy-font,system-ui,sans-serif)!important;
   cursor:pointer;text-decoration:none!important;box-shadow:none!important;
 }
-html body .sy-player-launch:hover,html body .sy-player-all:hover {background:#24483c!important}
+html body .sy-player-launch:hover,html body .sy-player-all:hover {background:#482f24!important}
 html body .sy-player-launch:disabled,html body .sy-player-all:disabled {opacity:.49;cursor:not-allowed}
 html body .sy-player-all[hidden],html body .sy-player-launch[hidden]{display:none!important}
 .sy-card-play-row{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0}
@@ -15,48 +15,48 @@ html body .collection-view-toolbar .sy-player-all{margin-left:auto}
 html body .collection-view-toolbar :is(#journeyViewSelector,#exploreViewSelector){margin-left:0}
 html body .dr-toolbar .sy-player-all{margin-inline:auto 0}
 html body dialog.sy-practice-player {
-  padding:0!important;border:1px solid #cbd6c8!important;border-radius:17px!important;
-  background:#fffdfa!important;color:#263e36!important;width:min(1000px,calc(100vw - 32px));
+  padding:0!important;border:1px solid #dbcdc3!important;border-radius:17px!important;
+  background:#fffdfa!important;color:#3e2e26!important;width:min(1000px,calc(100vw - 32px));
   max-width:none;max-height:calc(100dvh - 34px);box-sizing:border-box;overflow:auto;
-  margin:auto;box-shadow:0 18px 80px #12291e4d;
+  margin:auto;box-shadow:0 18px 80px #2919124d;
 }
-.sy-practice-player::backdrop {background:#172e25ac}
+.sy-practice-player::backdrop {background:#2e1e17ac}
 .sy-player-shell {display:flex;flex-direction:column;gap:16px;padding:22px;box-sizing:border-box}
 .sy-player-header{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
-html body .sy-player-header h2 {font:600 1.52rem/1.2 Georgia,serif!important;color:#263e36!important;margin:0 0 4px!important;text-align:left}
-html body .sy-player-collection{font-size:.94rem!important;color:#59685f!important;margin:0!important;line-height:1.4}
+html body .sy-player-header h2 {font:600 1.52rem/1.2 Georgia,serif!important;color:#3e2e26!important;margin:0 0 4px!important;text-align:left}
+html body .sy-player-collection{font-size:.94rem!important;color:#705b51!important;margin:0!important;line-height:1.4}
 .sy-player-top-actions,.sy-player-transport{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 html body .sy-practice-player button,html body .sy-practice-player select {
   display:inline-flex;justify-content:center;align-items:center;min-height:44px;min-width:0;
-  padding:9px 13px!important;box-sizing:border-box;color:#263e36!important;
-  border:1px solid #cbd6c8!important;border-radius:6px!important;
+  padding:9px 13px!important;box-sizing:border-box;color:#3e2e26!important;
+  border:1px solid #dbcdc3!important;border-radius:6px!important;
   background:#fffdfa!important;box-shadow:none!important;text-shadow:none!important;
   font:600 .94rem/1.2 var(--sy-font,system-ui,sans-serif)!important;cursor:pointer;
 }
-html body .sy-practice-player button:hover:not(:disabled){background:#eaf0e7!important}
+html body .sy-practice-player button:hover:not(:disabled){background:#f1ebe6!important}
 html body .sy-practice-player button:disabled{opacity:.4;cursor:not-allowed}
-html body .sy-practice-player button.sy-player-primary{background:#31574b!important;border-color:#31574b!important;color:white!important;min-width:142px}
-html body .sy-practice-player button.sy-player-primary:hover:not(:disabled){background:#24483c!important}
+html body .sy-practice-player button.sy-player-primary{background:#573d31!important;border-color:#573d31!important;color:white!important;min-width:142px}
+html body .sy-practice-player button.sy-player-primary:hover:not(:disabled){background:#482f24!important}
 .sy-player-stage{
   display:flex;flex-direction:column;justify-content:center;position:relative;min-height:clamp(250px,44vh,410px);
   padding:20px clamp(18px,5vw,64px) 27px;box-sizing:border-box;
-  border:1px solid #ccd8ca;border-radius:12px;background:radial-gradient(ellipse at 5% 95%,#e5ece0,transparent 58%),linear-gradient(128deg,#f6f2e7,#eaf0e7 58%,#f2ecdf);
+  border:1px solid #ddcfc5;border-radius:12px;background:radial-gradient(ellipse at 5% 95%,#ede5df,transparent 58%),linear-gradient(128deg,#f6f2e7,#f1ebe6 58%,#f2ecdf);
   overflow:auto;
 }
 .sy-player-stage-top{display:flex;justify-content:flex-start;align-items:center;gap:10px}
-html body #syPlayerCount{font-size:.86rem!important;font-weight:600;color:#4b6758!important;margin:0!important}
+html body #syPlayerCount{font-size:.86rem!important;font-weight:600;color:#67544b!important;margin:0!important}
 .sy-player-reading{display:flex;flex:1;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:19px;padding:18px 0 4px;min-width:0}
 html body #syPlayerTitle{font:500 clamp(1.25rem,2.4vw,1.8rem)/1.2 Georgia,serif!important;color:#805a39!important;margin:0!important;overflow-wrap:anywhere}
-html body #syPlayerWords{font:400 clamp(1.55rem,3vw,2.25rem)/1.5 Georgia,serif!important;color:#263e36!important;margin:0!important;white-space:pre-wrap;overflow-wrap:anywhere;max-width:760px}
+html body #syPlayerWords{font:400 clamp(1.55rem,3vw,2.25rem)/1.5 Georgia,serif!important;color:#3e2e26!important;margin:0!important;white-space:pre-wrap;overflow-wrap:anywhere;max-width:760px}
 html body #syPlayerWords.sy-player-long{font-size:clamp(1.12rem,2.1vw,1.6rem)!important;line-height:1.55!important}
-html body #syPlayerSource{font-size:.87rem!important;line-height:1.4;color:#59685f!important;margin:0!important}
+html body #syPlayerSource{font-size:.87rem!important;line-height:1.4;color:#705b51!important;margin:0!important}
 .sy-player-progress{display:flex;align-items:center;gap:10px;height:19px}
-.sy-player-progress progress{flex:1;min-width:0;width:100%;height:7px;accent-color:#527b66}
-.sy-player-progress span{white-space:nowrap;font-size:.82rem;color:#59685f!important;margin-left:auto;font-variant-numeric:tabular-nums}
+.sy-player-progress progress{flex:1;min-width:0;width:100%;height:7px;accent-color:#7b5f52}
+.sy-player-progress span{white-space:nowrap;font-size:.82rem;color:#705b51!important;margin-left:auto;font-variant-numeric:tabular-nums}
 .sy-player-controls{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
-.sy-player-speed{display:flex;align-items:center;gap:8px;font-size:.9rem;font-weight:550;color:#40534b!important}
+.sy-player-speed{display:flex;align-items:center;gap:8px;font-size:.9rem;font-weight:550;color:#55453e!important}
 .sy-player-speed select{min-width:120px}
-html body #syPlayerStatus{margin:0!important;color:#59685f!important;font-size:.88rem!important;line-height:1.4;text-align:center}
+html body #syPlayerStatus{margin:0!important;color:#705b51!important;font-size:.88rem!important;line-height:1.4;text-align:center}
 html body dialog.sy-practice-player.sy-player-expanded{width:calc(100vw - 24px);max-height:calc(100dvh - 24px);height:calc(100dvh - 24px)}
 .sy-player-expanded .sy-player-shell{min-height:100%}
 .sy-player-expanded .sy-player-stage{flex:1}
@@ -82,25 +82,28 @@ html body[data-reflection-mode=journal] .jw-journal-heading h1,html body[data-re
 /* Compact cards prioritize the actual words and the player. Source context
    is still present and expandable; the panel reader keeps its full detail. */
 html body :is(#exploreTrialCards,#journeyCollection) .sy-playable-card {
-  background:#fffdfa!important;border:1px solid #dedbd0!important;border-top:3px solid #789269!important;
+  background:#fffdfa!important;border:1px solid #dedbd0!important;border-top:3px solid #927669!important;
   border-radius:11px!important;box-shadow:none!important;padding:21px 20px!important;
 }
 html body :is(#exploreTrialCards,#journeyCollection) .sy-playable-card h3 {
   font:600 clamp(1.24rem,2vw,1.58rem)/1.3 Georgia,serif!important;
-  font-style:normal!important;text-align:center!important;color:#263e36!important;margin:5px 0 10px!important;
+  font-style:normal!important;text-align:center!important;color:#3e2e26!important;margin:5px 0 10px!important;
 }
 html body :is(#exploreTrialCards,#journeyCollection) .sy-compact-source {
   color:#6e624c!important;font-size:.82rem!important;line-height:1.4;text-align:center;margin:0!important;
 }
 html body :is(#exploreTrialCards,#journeyCollection) .sy-playable-card .trial-words {
-  background:#f2f6ee!important;border:1px solid #d7e1d5!important;border-radius:8px!important;
-  color:#334b39!important;font:400 clamp(1.1rem,1.65vw,1.32rem)/1.62 Georgia,serif!important;
+  background:#f6f1ee!important;border:1px solid #e4dad2!important;border-radius:8px!important;
+  color:#4b3b33!important;font:400 clamp(1.1rem,1.65vw,1.32rem)/1.62 Georgia,serif!important;
   margin:3px 0 8px!important;padding:17px 14px!important;flex:1 0 auto;
 }
 html body :is(#exploreTrialCards,#journeyCollection) .sy-playable-card .trial-words :is(span,strong){font-family:Georgia,serif!important}
 html body .sy-card-teaching{border:1px solid #dedbd0;background:#fffdfa;border-radius:6px;padding:10px 12px;margin:6px 0 8px;box-sizing:border-box;text-align:left}
-html body .sy-card-teaching summary{font:550 .92rem/1.4 var(--sy-font,system-ui,sans-serif)!important;cursor:pointer;color:#40534b!important}
+html body .sy-card-teaching summary{font:550 .92rem/1.4 var(--sy-font,system-ui,sans-serif)!important;cursor:pointer;color:#55453e!important}
 html body .sy-card-teaching[open] summary{margin-bottom:10px}
 html body :is(#exploreTrialCards,#journeyCollection) .sy-playable-card .reader-action-row{gap:6px;padding-top:12px;border-top:1px solid #dedbd0;justify-content:center}
 html body :is(#exploreTrialCards,#journeyCollection) .sy-playable-card .reader-action-row button{min-height:36px;font-size:.85rem!important;margin-left:0!important}
 @media(max-width:640px){html body :is(#exploreTrialCards,#journeyCollection) .sy-playable-card{padding:16px 13px!important}}
+html body .sy-player-launch,html body .sy-player-all{background:var(--sy-navy,#78473c)!important;border-color:var(--sy-navy,#78473c)!important}
+html body .sy-player-launch:hover,html body .sy-player-all:hover{background:#663b32!important}
+html body dialog.sy-practice-player{background:var(--sy-paper,#fffdfa)!important;border-color:var(--sy-line,#e3d5c6)!important;color:var(--sy-ink,#382a25)!important}
