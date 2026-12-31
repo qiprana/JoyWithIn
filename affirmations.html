@@ -1618,6 +1618,6 @@ const core=player('core');})();
  try{if(sessionStorage.getItem('innerdivine.restoreNotice')==='1'){sessionStorage.removeItem('innerdivine.restoreNotice');notice.textContent='Backup restored successfully.';notice.hidden=false;setTimeout(()=>{notice.hidden=true;},5000);}}catch(error){}
 })();
 </script><script>
-(function(){const dialog=document.getElementById('siteBackupDialog');const open=()=>{if(!dialog.open)dialog.showModal();};document.getElementById('siteBackupOpen').addEventListener('click',open);document.getElementById('footerPrivacyOpen').addEventListener('click',event=>{event.preventDefault();open();});if(location.hash==='#backup')open();window.addEventListener('hashchange',()=>{if(location.hash==='#backup')open();});})();
+(function(){const dialog=document.getElementById('siteBackupDialog');if(!dialog)return;const open=()=>{if(!dialog.open)dialog.showModal();};document.getElementById('siteBackupOpen')?.addEventListener('click',open);document.querySelectorAll('#footerPrivacyOpen, footer .jw-footer-nav a[href="affirmations.html#backup"]').forEach(link=>link.addEventListener('click',event=>{event.preventDefault();open();}));if(location.hash==='#backup')open();window.addEventListener('hashchange',()=>{if(location.hash==='#backup')open();});})();
 </script><script>document.getElementById('globalSearchSubmit').addEventListener('click',function(){const field=document.getElementById('exploreSearch');field.dispatchEvent(new Event('input',{bubbles:true}));field.focus();});</script>
 </body></html>
