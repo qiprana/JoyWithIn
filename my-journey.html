@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="my-journey.css?v=3">
 <script src="samyama-journey-store.js?v=2" defer></script>
 <script src="samyama-player.js?v=20261230editorial" defer></script>
-<script src="my-journey.js?v=3" defer></script>
+<script src="my-journey.js?v=4" defer></script>
 </head>
 <body class="mj-app">
 <a class="mj-skip" href="#main-content">Skip to content</a>
@@ -18,7 +18,7 @@
   <div class="mj-header-inner">
     <a class="mj-brand" href="index.html"><span class="mj-mark" aria-hidden="true"></span><span>Samyama</span></a>
     <nav class="mj-primary-nav" aria-label="Main navigation">
-      <a href="index.html">Today</a>
+      <a href="today.html">Today</a>
       <a href="my-journey.html" aria-current="page">My Journey</a>
       <a href="wisdom.html">Wisdom &amp; Learning</a>
     </nav>
@@ -32,7 +32,7 @@
   <div class="mj-main">
     <div class="mj-pagehead">
       <div><p id="sectionContext" class="mj-context" hidden></p><h1 id="pageTitle">My Journey</h1><p id="pageDescription">A space to cultivate, reflect and grow at your own pace.</p></div>
-      <div class="mj-page-actions"><button type="button" class="mj-btn mj-secondary" id="continueFocus" hidden>Current focus ↓</button><button id="addItem" class="mj-btn mj-primary" type="button"><span aria-hidden="true">+</span> Create</button></div>
+      <div class="mj-page-actions"><a href="today.html" class="mj-btn mj-secondary" id="continueFocus" hidden>Open Today →</a><button id="addItem" class="mj-btn mj-primary" type="button"><span aria-hidden="true">+</span> Create</button></div>
     </div>
     <p class="mj-status" id="notice" role="status" aria-live="polite"></p>
     <section id="overview" aria-label="My Journey overview">
@@ -40,8 +40,7 @@
         <h2 class="mj-sr" id="collectionsHeading">My personal collections</h2>
         <div class="mj-collections" id="collectionShortcuts"></div>
       </section>
-      <div class="mj-overview-grid">
-        <article class="mj-focus" id="focusCard" aria-labelledby="focusHeading"></article>
+      <div id="journeyJournalParking" hidden>
         <article class="mj-journal-card" aria-labelledby="quickJournalHeading" id="quickJournal">
           <div class="mj-card-head"><div><h2 id="quickJournalHeading">My journal</h2><p id="journalDate"></p></div><a href="#journal" class="mj-icon-link" aria-label="Open saved journal">↗</a></div>
           <form id="quickJournalForm">

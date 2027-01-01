@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fcf5ea">
+<meta name="description" content="Begin your day with one meaningful practice, a moment of reflection, and your own routines.">
+<title>Today · Samyama</title>
+<link rel="stylesheet" href="samyama-player.css?v=20261230editorial">
+<link rel="stylesheet" href="my-journey.css?v=3">
+<link rel="stylesheet" href="today.css?v=1">
+<script src="samyama-journey-store.js?v=2" defer></script>
+<script src="samyama-today-model.js?v=1" defer></script>
+<script src="samyama-player.js?v=20261230editorial" defer></script>
+<script src="today.js?v=1" defer></script>
+</head>
+<body class="mj-app sy-today">
+<a class="mj-skip" href="#main-content">Skip to content</a>
+<header class="mj-header"><div class="mj-header-inner">
+ <a class="mj-brand" href="index.html"><span class="mj-mark" aria-hidden="true"></span><span>Samyama</span></a>
+ <nav class="mj-primary-nav" aria-label="Main navigation"><a href="today.html" aria-current="page">Today</a><a href="my-journey.html">My Journey</a><a href="wisdom.html">Wisdom &amp; Learning</a></nav>
+ <a class="mj-about" href="about.html">About</a>
+</div></header>
+<main class="td-shell" id="main-content">
+ <header class="td-pagehead"><div><p class="td-date" id="todayDate"></p><h1>Today</h1><p>One meaningful moment for yourself. Come as you are.</p></div></header>
+ <p class="mj-status" id="todayNotice" role="status" aria-live="polite"></p>
+ <div class="td-main-grid">
+  <article class="td-focus mj-focus" id="todayFocus" aria-labelledby="todayFocusTitle"></article>
+  <article class="mj-journal-card td-journal" id="todayJournal" aria-labelledby="todayJournalTitle">
+   <div class="mj-card-head"><div><h2 id="todayJournalTitle">My daily journal</h2><p id="todayJournalCount">A moment to notice what is within.</p></div><a class="mj-icon-link" href="my-journey.html#journal" aria-label="Open my journal">↗</a></div>
+   <form id="todayJournalForm">
+    <div class="mj-field"><label for="todayPrompt">Reflection prompt <span>(optional)</span></label><select id="todayPrompt"></select></div>
+    <p class="mj-linked" id="todayLinked" hidden></p>
+    <label class="mj-sr" for="todayText">My journal entry</label>
+    <textarea id="todayText" rows="5" maxlength="20000" placeholder="Write whatever is present for you…"></textarea>
+    <div class="mj-actions"><button class="mj-btn mj-primary" type="submit" id="todaySave">Save to journal</button><button class="mj-btn mj-plain" type="button" id="todayRelease">Release without saving</button></div>
+    <p id="todayJournalStatus" class="mj-inline-notice" role="status"></p>
+   </form>
+  </article>
+ </div>
+ <section class="td-routines" id="todayRoutines" hidden aria-labelledby="todayRoutinesTitle">
+  <div class="td-section-head"><h2 id="todayRoutinesTitle">My saved routines</h2><a href="my-journey.html#routine" class="mj-text-link">All routines ↗</a></div>
+  <div class="td-routine-grid" id="todayRoutineList"></div>
+ </section>
+ <section class="td-more" aria-label="Explore and manage">
+  <a class="td-shortcut" href="wisdom.html#syDailyWisdom"><span class="td-art" aria-hidden="true"></span><div><strong>Today's wisdom</strong><span>Read one teaching for inspiration.</span></div><span class="td-arrow" aria-hidden="true">›</span></a>
+  <a class="td-shortcut" href="my-journey.html"><div><strong>My Journey</strong><span>Choose and organize what I want to work on.</span></div><span class="td-arrow" aria-hidden="true">›</span></a>
+ </section>
+ <noscript><p class="mj-noscript">Enable JavaScript to see your saved focus and write in your journal. <a href="wisdom.html">Explore Wisdom &amp; Learning.</a></p></noscript>
+</main>
+<footer class="mj-footer"><span>A personal companion for conscious living and self-discovery.</span><span><a href="data-privacy.html">Data &amp; privacy</a> · <a href="index.html">Home</a></span><div class="mj-footer-preview">Your personal entries stay in this browser. <a class="mj-text-link" href="my-journey.html">Manage or export them in My Journey.</a></div></footer>
+<dialog class="mj-dialog mj-dialog-small" id="todayFocusDialog" aria-labelledby="todayFocusDialogTitle">
+ <form id="todayFocusForm">
+  <div class="mj-dialog-head"><h2 id="todayFocusDialogTitle">Choose a focus</h2><button type="button" class="mj-close" id="todayFocusClose" aria-label="Close focus settings">×</button></div>
+  <div class="mj-field" id="todayChoiceField"><label for="todayChoice">Focus</label><select id="todayChoice" required></select></div>
+  <p id="todayFocusPreview" class="mj-focus-preview"></p>
+  <div class="mj-field"><label for="todayDuration">Time to sit with it</label><select id="todayDuration"><option value="3">3 days</option><option value="7" selected>7 days</option><option value="14">14 days</option><option value="21">21 days</option><option value="0">No end date</option></select></div>
+  <p id="todayFocusExplanation" class="mj-field-hint"></p><p id="todayFocusStatus" role="status" class="mj-inline-notice"></p>
+  <div class="mj-actions"><button id="todayStartFocus" class="mj-btn mj-primary" type="submit">Start practising</button><button id="todayCancelFocus" type="button" class="mj-btn mj-plain">Cancel</button></div>
+ </form>
+</dialog>
+</body>
+</html>

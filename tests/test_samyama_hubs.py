@@ -29,12 +29,12 @@ class HubTests(unittest.TestCase):
             if not d.n:continue # redirect pages
             with self.subTest(page=d.path.name):
                 self.assertEqual(d.n,1);self.assertEqual(d.marks,1)
-                self.assertEqual(d.nav[1:6],expected)
+                self.assertEqual(d.nav[1:],['today.html','my-journey.html','wisdom.html','about.html']) if d.path.name in ('wisdom.html','wisdom-learning.html') else self.assertEqual(d.nav[1:6],expected)
                 for p in ['about.html','inspiration.html','how-to-use.html','acknowledgements.html']:self.assertIn(p,d.footer)
                 self.assertIn('samyama.css?v=20261230editorial',d.path.read_text())
     def test_new_local_links(self):
-        pages=['index.html','wisdom.html','explore.html','practice.html','wisdom-topics.html','guided-practice.html','about.html','inspiration.html','how-to-use.html']
-        dynamic={'reflections.html','affirmations.html'}
+        pages=['index.html','wisdom.html','explore.html','practice.html','wisdom-topics.html','wisdom-learning.html','today.html','guided-practice.html','about.html','inspiration.html','how-to-use.html']
+        dynamic={'reflections.html','affirmations.html','my-journey.html'}
         for name in pages:
             d=Document(ROOT/name)
             for href in d.hrefs:
@@ -45,10 +45,12 @@ class HubTests(unittest.TestCase):
                 if u.fragment and target.name not in dynamic:
                     self.assertIn(u.fragment,Document(target).ids,(name,href))
     def test_reflect_and_new_sections(self):
-        for name in ('index.html','practice.html','wisdom.html','explore.html','about.html'):
+        for name in ('index.html','practice.html','explore.html','about.html'):
             d=Document(ROOT/name)
             self.assertIn('reflections.html#journal', d.nav)
             self.assertIn('about.html#aatmikjoy',d.hrefs)
+        self.assertIn('today.html',Document(ROOT/'wisdom.html').nav)
+        self.assertIn('my-journey.html',Document(ROOT/'wisdom.html').nav)
         self.assertIn('reflections.html#wisdom-gratitude',Document(ROOT/'practice.html').hrefs)
         self.assertIn('reflections.html#wisdom-archetypes',Document(ROOT/'explore.html').hrefs)
         self.assertIn('aatmikjoy',Document(ROOT/'about.html').ids)
@@ -66,6 +68,7 @@ class HubTests(unittest.TestCase):
         self.assertIn('main-content',d.ids)
         self.assertIn('daily-start',d.ids)
         self.assertIn('#daily-start',d.hrefs)
+        self.assertIn('today.html',d.hrefs)
         self.assertIn('how-to-use.html',d.hrefs)
         self.assertIn('src="assets/samyama-morning.webp"',source)
         self.assertTrue((ROOT/'assets/samyama-morning.webp').is_file())

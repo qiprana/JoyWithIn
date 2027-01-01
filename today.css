@@ -1,0 +1,41 @@
+/* Today shares Samyama's warm home and personal-workspace palette. */
+.td-shell{width:min(1080px,calc(100% - 64px));margin:auto;padding:34px 0 44px;min-height:65vh}
+.td-pagehead{display:flex;justify-content:space-between;gap:14px;align-items:center;margin-bottom:24px}
+.td-date{font-size:.88rem;color:var(--navy);font-weight:620;margin-bottom:7px}
+.td-pagehead h1{font:500 clamp(2.35rem,4vw,3.35rem)/1.13 var(--serif);letter-spacing:-.045em;margin-bottom:7px}
+.td-pagehead>div>p:last-child{color:var(--muted);font-size:1.04rem;line-height:1.5}
+.td-main-grid{display:grid;grid-template-columns:minmax(0,1.14fr) minmax(0,.86fr);gap:18px;align-items:stretch}
+.td-focus.mj-focus{padding:28px;min-height:335px}
+.td-focus .mj-card-head{align-items:flex-start}
+.td-focus h2{font-size:1.09rem}
+.td-focus .mj-focus-body{max-width:650px;gap:10px}
+.td-focus .mj-focus-quote{font-size:clamp(1.75rem,3vw,2.3rem);line-height:1.34}
+.td-focus .mj-focus-quote.mj-long{font-size:1.35rem;line-height:1.5}
+.td-focus .mj-actions{gap:10px 14px}
+.td-focus .mj-focus-description{font-size:.94rem}
+.td-focus .td-focus-link{font-size:.86rem;font-weight:600;color:#ffe9db;text-decoration:underline;text-underline-offset:3px;padding:5px 0;cursor:pointer}
+.td-focus .td-focus-link:hover{color:#fff}
+.td-focus .td-focus-actions{margin-top:14px}
+.td-journal{padding:26px}
+.td-journal textarea{min-height:132px}
+.td-journal .mj-card-head h2{font-size:1.16rem}
+.td-routines{margin-top:26px}
+.td-section-head{display:flex;align-items:baseline;justify-content:space-between;gap:14px;margin-bottom:12px}
+.td-section-head h2{font-size:1.25rem}
+.td-routine-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.td-routine{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:17px;min-width:0;display:flex;flex-direction:column;gap:7px}
+.td-routine .td-routine-kind{font-size:.78rem;color:var(--muted);font-weight:600}
+.td-routine h3{font-size:1.04rem;line-height:1.35;overflow-wrap:anywhere}
+.td-routine p{font-size:.88rem;color:var(--muted)}
+.td-routine .mj-actions{margin-top:auto;padding-top:5px;gap:8px}
+.td-routine .mj-btn{font-size:.82rem;min-height:38px;padding:8px 12px}
+.td-more{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:24px}
+.td-shortcut{display:flex;align-items:center;gap:14px;min-width:0;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px;min-height:72px}
+.td-shortcut:hover{background:var(--blue);border-color:#c7a899}
+.td-shortcut>div{min-width:0;flex:1}
+.td-shortcut strong{display:block;color:var(--ink);font-size:1rem}
+.td-shortcut div span{display:block;font-size:.85rem;color:var(--muted);margin-top:2px;line-height:1.4}
+.td-art{flex:0 0 54px;width:54px;height:46px;border-radius:7px;background:url('assets/samyama-morning.webp') center/cover no-repeat}
+.td-arrow{flex:0 0 auto;color:var(--navy);font-size:1.3rem}
+@media(max-width:850px){.td-shell{width:calc(100% - 40px);padding-top:25px}.td-main-grid{grid-template-columns:1fr 1fr;gap:12px}.td-focus.mj-focus,.td-journal{padding:20px}.td-routine-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.td-shell{width:calc(100% - 28px);padding:20px 0 30px}.td-pagehead{margin-bottom:18px}.td-main-grid{grid-template-columns:1fr;gap:13px}.td-focus.mj-focus,.td-journal{padding:20px;min-height:0}.td-focus .mj-focus-body{padding:23px 0 19px}.td-focus .mj-focus-quote{font-size:1.92rem}.td-routine-grid,.td-more{grid-template-columns:1fr;gap:10px}.td-shortcut{padding:13px 15px;min-height:65px}.td-more{margin-top:18px}}

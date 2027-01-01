@@ -44,7 +44,7 @@ const prompts=[
  'What am I learning about myself?',
  'What matters most to me right now?'
 ];
-const suggested={kind:'affirmation',title:'Growing at my own pace',text:'I can grow at my own pace.',origin:{type:'suggestion',id:'grow-at-own-pace',label:'Samyama starting affirmation',version:'1'}};
+
 let state=M.initial(),storageReady=true,route='overview',archived=false,query='',editing=null,focusCandidate=null,focusOperation='start',journalFocus=null,focusJournalPending=false;
 const el=(tag,cls,words)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(words!==undefined)n.textContent=words;return n;};
 const icon=name=>{const n=el('span','mj-group-icon');n.setAttribute('aria-hidden','true');n.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+icons[name]+'</svg>';return n;};
@@ -84,33 +84,6 @@ function renderNav(){
   nav.append(wrap);
  }
 }
-function focusCard(){
- const area=$('focusCard'),f=current();area.replaceChildren();
- const head=el('div','mj-card-head');const h=el('h2','', 'My current focus');h.id='focusHeading';head.append(h);
- if(f){
-  const meta=el('div','mj-focus-meta');
-  meta.append(el('span','mj-chip',f.focus.status==='paused'?'Paused':f.complete?'Check in · planned period complete':f.focus.days?'Day '+f.day+' of '+f.focus.days:'At my own pace'));
-  head.append(meta);
- }else head.append(el('span','mj-label','A place to begin'));
- area.append(head);
- const body=el('div','mj-focus-body');
- if(!f){
-  body.append(el('p','mj-label','An affirmation to explore'),el('p','mj-focus-quote',suggested.text),el('p','mj-focus-description','Stay with one thought for as long as it feels meaningful.'));
-  area.append(body);
-  const actions=el('div','mj-actions');actions.append(button('Choose this affirmation','mj-btn mj-light',chooseSuggestion),button('Create my own','mj-focus-link',()=>openEditor('affirmation')));area.append(actions);
- }else{
-  body.append(el('p','mj-label',f.item.title||typeLabel(f.item)));
-  const words=el('p','mj-focus-quote'+(f.item.text.length>180?' mj-long':''),f.item.text);
-  body.append(words,el('p','mj-focus-description',f.complete?'Keep working with this focus, extend it, or integrate it into your journey.':f.focus.status==='paused'?'Take your time. Resume whenever you are ready.':'Return to these words and notice what they mean to you today.'));
-  area.append(body);
-  const actions=el('div','mj-actions');
-  actions.append(button(f.focus.status==='paused'?'Resume focus':'▶ Practise','mj-btn mj-light',()=>f.focus.status==='paused'?handleFocus('resume'):play(f.item)),button('Reflect in my journal','mj-focus-link',()=>linkJournal(f.item)));area.append(actions);
-  const details=el('details','mj-focus-actions');details.append(el('summary','', 'Manage focus'));const tools=el('div','mj-actions');
-  if(f.focus.status==='active')tools.append(button('Pause','',()=>handleFocus('pause')));
-  tools.append(button('Extend','',()=>openFocus(f.item,'extend')),button('Integrate','',()=>handleFocus('integrate')),button('Stop practising','',()=>handleFocus('stop')));
-  details.append(tools);area.append(details);
- }
-}
 function collectionShortcuts(){
  const root=$('collectionShortcuts');root.replaceChildren();
  for(const g of groups){
@@ -148,19 +121,8 @@ function play(item){
  [{id:item.id,title:item.title||typeLabel(item),text:item.text,source:item.origin?.label||''}];
  window.SamyamaPlayer?.open({items,title:item.kind==='routine'?'My routine':'My contemplative practice',autoplay:true});
 }
-function chooseSuggestion(){
- const existing=state.items.find(x=>x.kind==='affirmation'&&x.origin?.id===suggested.origin.id);
- if(existing){
-  if(existing.archived){announce('This affirmation is archived. Restore it from your affirmations first.');openRoute('affirmation');archived=true;renderCollection();}
-  else openFocus(existing);
-  return;
- }
- const candidateId=id();
- if(!write(s=>M.saveItem(s,suggested,{id:candidateId}))){return;}
- render();openFocus(state.items.find(x=>x.id===candidateId));
-}
 function linkJournal(item){
- journalFocus={id:item.id,title:M.displayTitle(item)};focusJournalPending=true;openRoute('overview');
+ journalFocus={id:item.id,title:M.displayTitle(item)};focusJournalPending=true;openRoute('journal');
 }
 function drawJournalLink(){
  const label=$('linkedFocus');label.replaceChildren();label.hidden=!journalFocus;
@@ -227,13 +189,13 @@ function render(){
  document.body.classList.toggle('mj-overview',route==='overview');
  $('continueFocus').hidden=route!=='overview';
  $('overview').hidden=route!=='overview';$('collection').hidden=route==='overview';
- if(route==='journal')$('collection').prepend($('quickJournal'));else if($('quickJournal').parentNode!==document.querySelector('.mj-overview-grid'))document.querySelector('.mj-overview-grid').append($('quickJournal'));
+ if(route==='journal')$('collection').prepend($('quickJournal'));else if($('quickJournal').parentNode!==$('journeyJournalParking'))$('journeyJournalParking').append($('quickJournal'));
  $('pageTitle').textContent=route==='overview'?'My Journey':defs[route].label;
  $('pageDescription').textContent=route==='overview'?'A space to cultivate, reflect and grow at your own pace.':defs[route].about;
  $('sectionContext').hidden=route==='overview';$('sectionContext').replaceChildren(link('My Journey ↗','#overview','mj-text-link'));
  $('addItem').textContent=route==='overview'?'+ Create':route==='journal'?'+ Write':'+ New '+defs[route].one;
- if(route==='overview'){focusCard();collectionShortcuts();recent();drawJournalLink();}else{renderCollection();if(route==='journal')drawJournalLink();}
- if(focusJournalPending&&(route==='overview'||route==='journal')){focusJournalPending=false;requestAnimationFrame(()=>{$('journalText').focus();$('quickJournal').scrollIntoView({behavior:'smooth',block:'nearest'});});}
+ if(route==='overview'){collectionShortcuts();recent();}else{renderCollection();if(route==='journal')drawJournalLink();}
+ if(focusJournalPending&&route==='journal'){focusJournalPending=false;requestAnimationFrame(()=>{$('journalText').focus();$('quickJournal').scrollIntoView({behavior:'smooth',block:'nearest'});});}
 }
 function onRoute(){
  const key=decodeURIComponent(location.hash.slice(1)),previous=route;route=Object.hasOwn(defs,key)?key:'overview';archived=false;query='';$('searchItems').value='';announce('');render();if(previous!==route&&!focusJournalPending)window.scrollTo({top:0,behavior:'instant'});
@@ -262,11 +224,6 @@ function openFocus(item,operation='start'){
  $('focusExplanation').textContent=operation==='extend'?'Add time to your current focus, or keep it open-ended.':current()&&current().item.id!==item.id?'This will replace your current focus. Previous entries and observations remain saved.':'This is your own practice, not a requirement or a streak.';
  $('focusStatus').textContent='';$('focusDialog').showModal();
 }
-function handleFocus(action){
- if(action==='integrate'&&!confirm('Keep this entry as integrated and end the current focus?'))return;
- if(action==='stop'&&!confirm('Stop practising this focus? The entry and your journal stay saved.'))return;
- if(write(s=>M.manageFocus(s,action))){announce({pause:'Focus paused.',resume:'Focus resumed.',integrate:'Focus integrated.',stop:'Focus saved for later.'}[action]);render();}
-}
 function saveQuickJournal(e){
  e.preventDefault();const text=$('journalText').value.trim();
  if(!text){$('journalStatus').textContent='Write a few words before saving.';$('journalText').focus();return;}
@@ -283,7 +240,6 @@ function init(){
  $('journalPrompt').value=prompts[0];$('journalDate').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
  $('addItem').addEventListener('click',()=>{if(route==='journal'){$('journalText').focus();$('quickJournal').scrollIntoView({behavior:'smooth',block:'nearest'});}else openEditor(route==='overview'?'affirmation':route);});
  $('itemKind').addEventListener('change',updateEditorKind);
- $('continueFocus').addEventListener('click',()=>$('focusCard').scrollIntoView({behavior:'smooth',block:'start'}));
  $('itemForm').addEventListener('submit',e=>{
   e.preventDefault();const section=$('itemKind').value,kind=M.kindFor(section),input={id:editing?.id,kind,title:$('itemTitle').value,text:$('itemText').value,routineType:section==='routine'?$('routineType').value:section};
   if(kind==='enquiry')input.prompt=$('enquiryPrompt').value;
@@ -297,7 +253,7 @@ function init(){
  $('focusForm').addEventListener('submit',e=>{
   e.preventDefault();const days=Number($('focusDuration').value);
   if(!write(s=>focusOperation==='extend'?M.manageFocus(s,'extend',M.dateKey(),days):M.startFocus(s,focusCandidate.id,days,M.dateKey(),true),$('focusStatus')))return;
-  $('focusDialog').close();openRoute('overview');render();announce(focusOperation==='extend'?'Focus extended.':'Your focus is ready.');requestAnimationFrame(()=>$('focusCard').scrollIntoView({behavior:'smooth',block:'start'}));
+  $('focusDialog').close();location.href='today.html';
  });
  document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>$(b.dataset.close).close()));
  $('quickJournalForm').addEventListener('submit',saveQuickJournal);
