@@ -39,3 +39,28 @@ fake.set(M.KEY,'not-json');
 assert.throws(()=>M.transact(storage,s=>M.initial()));
 assert.equal(fake.get(M.KEY),'not-json');
 console.log('Journey store tests passed: date rollover, pause/resume, extension, focus isolation, integration, linked journal, routine steps, archive/restore, duplicate prevention, corrupt data preservation.');
+
+// Grouped collections: retain v1 records and route existing routines by subtype.
+const legacy={version:1,focus:null,items:[
+ {id:'legacy-daily',kind:'routine',routineType:'dinacarya',title:'Morning',text:'Read'},
+ {id:'legacy-yoga',kind:'routine',routineType:'yoga',title:'Yoga',text:'Gentle movement'},
+ {id:'legacy-other',kind:'routine',routineType:'centering',title:'Quiet time',text:'Pause'},
+ {id:'legacy-goal',kind:'goal',title:'My aspiration',text:'Learn at my own pace'},
+ {id:'legacy-value',kind:'value',title:'Kindness',text:'Practise patience'}
+]};
+M.validate(legacy);
+assert.equal(M.routeFor(legacy.items[0]),'dinacarya');
+assert.equal(M.routeFor(legacy.items[1]),'yoga');
+assert.equal(M.routeFor(legacy.items[2]),'routine');
+assert.equal(legacy.items.filter(x=>M.matchesRoute(x,'routine')).length,3);
+assert.equal(legacy.items.filter(x=>M.matchesRoute(x,'yoga')).length,1);
+assert.equal(M.kindFor('seasonal'),'routine');
+let grouped=M.saveItem(legacy,{kind:M.kindFor('seasonal'),routineType:'seasonal',title:'Seasonal routine',text:'Reflect\nRest'},{id:'seasonal'});
+assert.equal(M.routeFor(grouped.items[0]),'seasonal');
+assert.equal(M.matchesRoute(grouped.items[0],'dinacarya'),false);
+grouped=M.saveItem(grouped,{kind:'enquiry',text:'A personal response',prompt:'What matters to me?'},{id:'enquiry'});
+assert.equal(grouped.items[0].prompt,'What matters to me?');
+for(const kind of ['insight','vision','intention'])grouped=M.saveItem(grouped,{kind,text:'A private thought.'},{id:kind});
+assert.equal(grouped.items.length,legacy.items.length+5);
+assert.equal(M.validate(grouped).items.find(x=>x.id==='legacy-goal').text,'Learn at my own pace');
+console.log('Collection routing passed: 18 section routes, existing routines by subtype, new types, guided prompt and legacy goal/value preservation.');

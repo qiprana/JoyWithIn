@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Samyama — a personal companion for conscious living and self-discovery.">
-<meta name="theme-color" content="#f5f7fc">
+<meta name="theme-color" content="#fcf5ea">
 <title>My Journey · Samyama</title>
 <link rel="stylesheet" href="samyama-player.css?v=20261230editorial">
-<link rel="stylesheet" href="my-journey.css?v=1">
-<script src="samyama-journey-store.js?v=1" defer></script>
+<link rel="stylesheet" href="my-journey.css?v=2">
+<script src="samyama-journey-store.js?v=2" defer></script>
 <script src="samyama-player.js?v=20261230editorial" defer></script>
-<script src="my-journey.js?v=1" defer></script>
+<script src="my-journey.js?v=2" defer></script>
 </head>
 <body class="mj-app">
 <a class="mj-skip" href="#main-content">Skip to content</a>
 <header class="mj-header">
   <div class="mj-header-inner">
-    <a class="mj-brand" href="index.html"><span class="mj-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Samyama</span></a>
+    <a class="mj-brand" href="index.html"><span class="mj-mark" aria-hidden="true"></span><span>Samyama</span></a>
     <nav class="mj-primary-nav" aria-label="Main navigation">
       <a href="index.html">Today</a>
       <a href="my-journey.html" aria-current="page">My Journey</a>
@@ -28,19 +28,18 @@
 <main id="main-content" class="mj-shell">
   <aside class="mj-sidebar" aria-label="My Journey sections">
     <nav id="sectionNav" class="mj-section-nav" aria-label="Personal collections"></nav>
-    <div class="mj-privacy">
-      <span class="mj-privacy-icon" aria-hidden="true">◇</span>
-      <p><strong>Made for you</strong><br>Preview entries stay in this browser. Your earlier saved work remains in the existing app.</p>
-      <button class="mj-text-btn" type="button" id="exportJourney">Export preview data ↗</button>
-    </div>
   </aside>
   <div class="mj-main">
     <div class="mj-pagehead">
       <div><p id="sectionContext" class="mj-context" hidden></p><h1 id="pageTitle">My Journey</h1><p id="pageDescription">A space to cultivate, reflect and grow at your own pace.</p></div>
-      <button id="addItem" class="mj-btn mj-primary" type="button"><span aria-hidden="true">+</span> Create</button>
+      <div class="mj-page-actions"><button type="button" class="mj-btn mj-secondary" id="continueFocus" hidden>Current focus ↓</button><button id="addItem" class="mj-btn mj-primary" type="button"><span aria-hidden="true">+</span> Create</button></div>
     </div>
     <p class="mj-status" id="notice" role="status" aria-live="polite"></p>
     <section id="overview" aria-label="My Journey overview">
+      <section class="mj-section mj-overview-collections" aria-labelledby="collectionsHeading">
+        <div class="mj-section-head"><h2 id="collectionsHeading">Nourish every part of myself</h2></div>
+        <div class="mj-collections" id="collectionShortcuts"></div>
+      </section>
       <div class="mj-overview-grid">
         <article class="mj-focus" id="focusCard" aria-labelledby="focusHeading"></article>
         <article class="mj-journal-card" aria-labelledby="quickJournalHeading" id="quickJournal">
@@ -58,10 +57,6 @@
           </form>
         </article>
       </div>
-      <section class="mj-section" aria-labelledby="collectionsHeading">
-        <div class="mj-section-head"><h2 id="collectionsHeading">Nourish every part of myself</h2></div>
-        <div class="mj-collections" id="collectionShortcuts"></div>
-      </section>
       <section class="mj-section" aria-labelledby="recentHeading">
         <div class="mj-section-head"><h2 id="recentHeading">Recently saved</h2><a class="mj-text-link" href="#journal">Open journal ↗</a></div>
         <div id="recentItems" class="mj-recent"></div>
@@ -79,14 +74,15 @@
     </section>
   </div>
 </main>
-<footer class="mj-footer"><span>A personal companion for conscious living and self-discovery.</span><span><a href="data-privacy.html">Data &amp; privacy</a> · <a href="index.html">Existing Samyama</a></span></footer>
+<footer class="mj-footer"><span>A personal companion for conscious living and self-discovery.</span><span><a href="data-privacy.html">Data &amp; privacy</a> · <a href="index.html">Existing Samyama</a></span><div class="mj-footer-preview"><span>Preview entries stay in this browser. Earlier saved work remains in the existing app.</span><button class="mj-text-btn" type="button" id="exportJourney">Export preview data ↗</button></div></footer>
 
 <dialog id="itemDialog" class="mj-dialog" aria-labelledby="itemDialogTitle">
   <form id="itemForm">
     <div class="mj-dialog-head"><h2 id="itemDialogTitle">Create an entry</h2><button type="button" class="mj-close" data-close="itemDialog" aria-label="Close editor">×</button></div>
     <div class="mj-field"><label for="itemKind">Section</label><select id="itemKind" required></select></div>
     <div class="mj-field"><label for="itemTitle">Title <span>(optional)</span></label><input id="itemTitle" maxlength="120" placeholder="Give it a name"></div>
-    <div class="mj-field" id="routineTypeField" hidden><label for="routineType">Routine type</label><select id="routineType"><option value="dinacarya">Dinacaryā</option><option value="yoga">Yoga</option><option value="centering">Centering</option><option value="other">Other</option></select></div>
+    <div class="mj-field" id="routineTypeField" hidden><label for="routineType">Routine type</label><select id="routineType"><option value="dinacarya">Dinacaryā</option><option value="yoga">Yoga</option><option value="seasonal">Seasonal practices</option><option value="centering">Centering</option><option value="other">Other</option></select></div>
+    <div class="mj-field" id="enquiryPromptField" hidden><label for="enquiryPrompt">Choose a prompt <span>(optional)</span></label><select id="enquiryPrompt"></select></div>
     <div class="mj-field"><label for="itemText" id="itemTextLabel">Your words</label><textarea id="itemText" rows="6" required maxlength="20000" placeholder="Write in your own words…"></textarea><p id="itemHint" class="mj-field-hint"></p></div>
     <p id="itemStatus" class="mj-inline-notice" role="status"></p>
     <div class="mj-actions"><button type="submit" class="mj-btn mj-primary" id="saveItem">Save</button><button type="submit" class="mj-btn mj-secondary" id="saveAndFocus" value="focus">Save &amp; choose focus</button><button type="button" class="mj-btn mj-plain" data-close="itemDialog">Cancel</button></div>

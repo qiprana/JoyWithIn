@@ -4,9 +4,13 @@
 })(typeof globalThis==='object'?globalThis:this,function(){
  'use strict';
  const KEY='samyama.myJourney.preview.v1';
- const KINDS=['affirmation','reflection','lesson','emotion','parts','body','routine','food','journal','gratitude','goal','value'];
- const FOCUSABLE=['affirmation','reflection','lesson','gratitude','goal','value'];
+ const KINDS=['affirmation','reflection','lesson','emotion','parts','body','routine','food','journal','gratitude','enquiry','insight','goal','vision','intention','value'];
+ const FOCUSABLE=['affirmation','reflection','lesson','gratitude','enquiry','insight','goal','vision','intention','value'];
  const DURATIONS=[0,3,7,14,21];
+ const ROUTINE_ROUTES={dinacarya:'dinacarya',yoga:'yoga',seasonal:'seasonal'};
+ function kindFor(route){return Object.hasOwn(ROUTINE_ROUTES,route)?'routine':route;}
+ function routeFor(item){return item.kind==='routine'&&Object.hasOwn(ROUTINE_ROUTES,item.routineType)?ROUTINE_ROUTES[item.routineType]:item.kind;}
+ function matchesRoute(item,route){return route==='routine'?item.kind==='routine':routeFor(item)===route;}
  function initial(){return{version:1,items:[],focus:null};}
  function dateKey(date=new Date()){return [date.getFullYear(),String(date.getMonth()+1).padStart(2,'0'),String(date.getDate()).padStart(2,'0')].join('-');}
  function dayNumber(key){
@@ -34,8 +38,8 @@
   if(previous&&previous.kind!==input.kind)throw Error('An existing entry stays in its original section.');
   const item={...previous,id:previous?.id||id,kind:input.kind,title:text(input.title,120),text:words,createdAt:previous?.createdAt||now,updatedAt:now,archived:previous?.archived||false,integrated:previous?.integrated||false};
   if(!item.id)throw Error('Missing entry ID.');
-  if(input.kind==='routine')item.routineType=['dinacarya','yoga','centering','other'].includes(input.routineType)?input.routineType:'other';
-  if(input.kind==='journal'){
+  if(input.kind==='routine')item.routineType=['dinacarya','yoga','seasonal','centering','other'].includes(input.routineType)?input.routineType:(previous?.routineType||'other');
+  if(input.kind==='journal'||input.kind==='enquiry'){
    if(input.prompt!==undefined)item.prompt=text(input.prompt,300);
    if(input.focusId!==undefined)item.focusId=text(input.focusId,100);
    if(input.focusTitle!==undefined)item.focusTitle=text(input.focusTitle,120);
@@ -80,5 +84,5 @@
  }
  function routineSteps(item){return item.kind==='routine'?item.text.split(/\r?\n/).map(s=>s.trim()).filter(Boolean):[];}
  function displayTitle(item){return item.title||item.text.split(/\r?\n/)[0].slice(0,72)||(item.kind==='journal'?'Journal entry':'Untitled');}
- return{KEY,KINDS,FOCUSABLE,DURATIONS,initial,dateKey,elapsed,shiftDate,validate,read,transact,saveItem,archive,remove,startFocus,focusInfo,manageFocus,routineSteps,displayTitle};
+ return{KEY,KINDS,FOCUSABLE,DURATIONS,kindFor,routeFor,matchesRoute,initial,dateKey,elapsed,shiftDate,validate,read,transact,saveItem,archive,remove,startFocus,focusInfo,manageFocus,routineSteps,displayTitle};
 });

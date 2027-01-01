@@ -3,24 +3,31 @@
 'use strict';
 const M=window.SamyamaJourney,$=id=>document.getElementById(id);
 const defs={
- affirmation:{label:'Affirmations',one:'affirmation',about:'Words I choose to cultivate and return to.',write:'Affirmation',placeholder:'I…',empty:'Create your own affirmation or take inspiration from the wisdom library.',href:'affirmations.html#explore',link:'Explore existing affirmations'},
- reflection:{label:'Reflections',one:'reflection',about:'Questions and insights I wish to sit with.',write:'Reflection or question',placeholder:'What am I learning about myself?',empty:'Keep a reflection question or an insight you would like to revisit.',href:'reflections.html#wisdom',link:'Explore wisdom and prompts'},
- lesson:{label:'Life lessons',one:'life lesson',about:'What life is teaching me, in my own words.',write:'My life lesson',placeholder:'What have I come to understand?',empty:'Capture a realization or something an experience has taught you.'},
- emotion:{label:'Emotional work',one:'emotional reflection',about:'Make space for feelings without judgment.',write:'What is present for me?',placeholder:'What am I feeling? What might I need?',empty:'Start with any feeling or experience. You choose what to keep or leave unwritten.',href:'emotions.html',link:'Explore emotional awareness'},
- parts:{label:'Inner parts',one:'parts reflection',about:'Explore the different parts of myself with curiosity.',write:'What I notice',placeholder:'What part of me needs attention today?',empty:'Write about a part of yourself you want to understand.',href:'wisdom-topics.html#parts',link:'Learn about inner parts'},
- body:{label:'Body awareness',one:'body observation',about:'Listen to my body with curiosity and respect.',write:'Observation',placeholder:'What am I noticing in my body today?',empty:'Note rest, energy, comfort or other sensations in your own words without scoring or judging your body.',href:'body.html',link:'Explore body awareness'},
- routine:{label:'My routines',one:'routine',about:'Daily rhythms, yoga and practices that support me.',write:'My routine steps',placeholder:'One step per line…',empty:'Create a simple personal routine by writing one step per line. The library-based routine builder will come in the next phase.'},
- food:{label:'Food practices',one:'food practice',about:'Notice how I nourish myself with care.',write:'My food practice or observation',placeholder:'What helps me feel nourished and present?',empty:'Record a food or mealtime practice that supports presence and nourishment.'},
+ affirmation:{label:'My affirmations',one:'affirmation',about:'Words I choose to cultivate and return to.',write:'Affirmation',placeholder:'I…',empty:'Create your own affirmation or take inspiration from the wisdom library.',href:'affirmations.html#explore',link:'Explore existing affirmations'},
+ reflection:{label:'My reflections',one:'reflection',about:'Questions and insights I wish to sit with.',write:'Reflection or question',placeholder:'What am I learning about myself?',empty:'Keep a reflection question or an insight you would like to revisit.',href:'reflections.html#wisdom',link:'Explore wisdom and prompts'},
+ lesson:{label:'My life lessons',one:'life lesson',about:'What life is teaching me, in my own words.',write:'My life lesson',placeholder:'What have I come to understand?',empty:'Capture a realization or something an experience has taught you.'},
+ emotion:{label:'My emotional work',one:'emotional reflection',about:'Make space for feelings without judgment.',write:'What is present for me?',placeholder:'What am I feeling? What might I need?',empty:'Start with any feeling or experience. You choose what to keep or leave unwritten.',href:'emotions.html',link:'Explore emotional awareness'},
+ parts:{label:'My inner parts',one:'parts reflection',about:'Explore the different parts of myself with curiosity.',write:'What I notice',placeholder:'What part of me needs attention today?',empty:'Write about a part of yourself you want to understand.',href:'wisdom-topics.html#parts',link:'Learn about inner parts'},
+ dinacarya:{label:'My dinacaryā',one:'daily routine',about:'Create a daily rhythm that fits your life.',write:'My daily practices',placeholder:'One practice per line…',empty:'Create your own morning or evening routine. Add one step per line, then play it in order.'},
+ food:{label:'My food practices',one:'food practice',about:'Notice how I nourish myself with care.',write:'My food practice or observation',placeholder:'What helps me feel nourished and present?',empty:'Record a food or mealtime practice that supports presence and nourishment.'},
+ yoga:{label:'My yoga routine',one:'yoga routine',about:'Build a sequence of practices you can return to.',write:'My yoga sequence',placeholder:'One practice per line…',empty:'Create your own sequence, with one practice per line, and play the steps in order.',href:'practice.html',link:'Explore existing practices'},
+ body:{label:'My body awareness',one:'body observation',about:'Listen to my body with curiosity and respect.',write:'Observation',placeholder:'What am I noticing in my body today?',empty:'Note rest, energy, comfort or other sensations in your own words without scoring or judging your body.',href:'body.html',link:'Explore body awareness'},
+ seasonal:{label:'My seasonal practices',one:'seasonal routine',about:'Make room for changes in the seasons and everyday life.',write:'My seasonal practices',placeholder:'One practice per line…',empty:'Create a personal seasonal routine with steps you want to revisit as the seasons change.'},
  journal:{label:'Daily journal',one:'journal entry',about:'A personal space for what arises in everyday life.',write:'My writing',placeholder:'Write what is present for you…',empty:'Take a moment to write freely. A prompt is always optional.',href:'reflections.html#journal',link:'Open earlier saved journal'},
  gratitude:{label:'Gratitude',one:'gratitude',about:'Recognize the people and moments that nourish me.',write:'What I am grateful for',placeholder:'Today I appreciate…',empty:'Save a small moment, person or experience you appreciate.',href:'reflections.html#wisdom-gratitude',link:'Explore gratitude and prayers'},
- goal:{label:'Goals & visions',one:'goal or vision',about:'Make space for what matters and what I wish to move toward.',write:'My goal or vision',placeholder:'What would I like to cultivate?',empty:'Write an aspiration that feels meaningful to you.'},
- value:{label:'Values & intentions',one:'value or intention',about:'Choose what I want to bring into my everyday life.',write:'My intention or value',placeholder:'What matters to me?',empty:'Name a value or intention and how you want to live it.'}
+ enquiry:{label:'Guided enquiry',one:'enquiry',about:'Explore a question about yourself with curiosity rather than judgment.',write:'My response',placeholder:'What arises as I sit with this question?',empty:'Choose a reflection prompt and make space for what comes up.',href:'reflections.html#wisdom',link:'Explore further wisdom prompts'},
+ insight:{label:'Personal insights',one:'personal insight',about:'Keep the understanding that emerges from reflection and lived experience.',write:'My insight',placeholder:'I am beginning to understand…',empty:'Record an insight you would like to remember and revisit.'},
+ goal:{label:'My goals',one:'goal',about:'Make space for what I wish to move toward.',write:'My goal',placeholder:'What would I like to cultivate?',empty:'Write an aspiration that feels meaningful to you.'},
+ vision:{label:'My vision',one:'vision',about:'Explore how I would like to live and grow.',write:'My vision',placeholder:'What kind of life would I like to cultivate?',empty:'Describe the life, relationships or experiences you want to make space for.'},
+ intention:{label:'My intentions',one:'intention',about:'Choose how I want to show up in everyday life.',write:'My intention',placeholder:'What quality would I like to bring into today?',empty:'Name an intention you can return to at your own pace.'},
+ value:{label:'My values',one:'value',about:'Remember what is most meaningful to me.',write:'My value',placeholder:'What matters to me?',empty:'Name a value and how you wish to live it.'},
+ routine:{label:'All routines',one:'routine',about:'All your daily, yoga, seasonal and other personal routines.',write:'My routine steps',placeholder:'One step per line…',empty:'Create a simple personal routine by writing one step per line.'}
 };
 const groups=[
- {label:'Inner growth',icon:'flower',color:'#e9e6fb',kinds:['affirmation','reflection','lesson','emotion','parts']},
- {label:'Nourishing myself',icon:'leaf',color:'#e3f2e5',kinds:['body','routine','food']},
- {label:'My journal',icon:'book',color:'#e7efff',kinds:['journal','gratitude']},
- {label:'Living with intention',icon:'star',color:'#f7edcd',kinds:['goal','value']}
+ {label:'Inner growth',icon:'flower',color:'#efe5f1',kinds:['affirmation','reflection','lesson','emotion','parts']},
+ {label:'Nourishing myself',icon:'leaf',color:'#e3eef1',kinds:['dinacarya','food','yoga','body','seasonal']},
+ {label:'My journal',icon:'book',color:'#f8e6e8',kinds:['journal','gratitude','enquiry','insight']},
+ {label:'Living with intention',icon:'star',color:'#e5ede2',kinds:['goal','vision','intention','value']}
 ];
 const icons={
  home:'<path d="M3 10.5 12 3l9 7.5V21H3z"/><path d="M9 21v-7h6v7"/>',
@@ -44,7 +51,7 @@ const icon=name=>{const n=el('span','mj-group-icon');n.setAttribute('aria-hidden
 const button=(words,cls,fn)=>{const b=el('button',cls,words);b.type='button';b.addEventListener('click',fn);return b;};
 const link=(words,href,cls)=>{const a=el('a',cls,words);a.href=href;return a;};
 const option=(value,words)=>new Option(words,value);
-const typeLabel=item=>defs[item.kind]?.label||'My entry';
+const typeLabel=item=>defs[M.routeFor(item)]?.label||'My entry';
 const prettyDate=value=>{const date=new Date(/^\d{4}-\d{2}-\d{2}$/.test(value||'')?value+'T12:00:00':value);return Number.isNaN(date.getTime())?'':date.toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'});};
 const id=()=>globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
 function announce(message){$('notice').textContent=message;}
@@ -70,7 +77,7 @@ function renderNav(){
   for(const kind of g.kinds){
    const a=link(defs[kind].label,'#'+kind,'mj-nav-link');
    if(kind===route)a.setAttribute('aria-current','page');
-   const count=state.items.filter(x=>x.kind===kind&&!x.archived).length;
+   const count=state.items.filter(x=>M.matchesRoute(x,kind)&&!x.archived).length;
    if(count)a.append(el('span','mj-count',String(count)));
    wrap.append(a);
   }
@@ -112,7 +119,7 @@ function collectionShortcuts(){
   const list=el('div','mj-group-links');
   for(const kind of g.kinds){
    const a=link(defs[kind].label,'#'+kind,'');
-   const n=state.items.filter(x=>x.kind===kind&&!x.archived).length;
+   const n=state.items.filter(x=>M.matchesRoute(x,kind)&&!x.archived).length;
    a.append(el('span','',n?String(n):'↗'));list.append(a);
   }
   card.append(list);root.append(card);
@@ -125,7 +132,7 @@ function recent(){
  for(const item of latest){
   const row=el('div','mj-recent-row'),label=el('div');
   label.append(el('strong','',M.displayTitle(item)),el('p','',typeLabel(item)+' · '+prettyDate(item.updatedAt)));
-  const action=link('Open ↗','#'+item.kind,'mj-text-link');action.addEventListener('click',()=>{query='';archived=false;});
+  const action=link('Open ↗','#'+M.routeFor(item),'mj-text-link');action.addEventListener('click',()=>{query='';archived=false;});
   row.append(label,action);root.append(row);
  }
 }
@@ -156,6 +163,7 @@ function itemCard(item){
  const card=el('article','mj-entry'),head=el('div','mj-entry-header'),left=el('div'),title=el('h3','',M.displayTitle(item));
  left.append(title);
  const meta=[prettyDate(item.date||item.updatedAt)];
+ if(item.kind==='routine'&&route==='routine')meta.push(typeLabel(item));
  if(item.origin?.label)meta.push(item.origin.label);
  if(item.kind==='journal'&&item.focusTitle)meta.push('Focus: '+item.focusTitle);
  left.append(el('p','mj-entry-meta',meta.filter(Boolean).join(' · ')));
@@ -163,7 +171,7 @@ function itemCard(item){
  if(state.focus?.itemId===item.id)head.append(el('span','mj-badge',state.focus.status==='paused'?'Paused focus':'Current focus'));
  else if(item.integrated)head.append(el('span','mj-badge mj-integrated','Integrated'));
  card.append(head);
- if(item.kind==='journal'&&item.prompt)card.append(el('p','mj-entry-meta','Prompt: '+item.prompt));
+ if((item.kind==='journal'||item.kind==='enquiry')&&item.prompt)card.append(el('p','mj-entry-meta','Prompt: '+item.prompt));
  if(item.kind==='routine'){
   const list=el('ol','');
   for(const step of M.routineSteps(item))list.append(el('li','',step));
@@ -176,7 +184,7 @@ function itemCard(item){
    else actions.append(button('Choose as focus','mj-btn mj-primary',()=>openFocus(item)));
    actions.append(button('▶ Play','mj-btn mj-secondary',()=>play(item)));
   }else if(item.kind==='routine')actions.append(button('▶ Begin routine','mj-btn mj-primary',()=>play(item)));
-  actions.append(button('Edit','mj-btn mj-plain',()=>openEditor(item.kind,item)));
+  actions.append(button('Edit','mj-btn mj-plain',()=>openEditor(M.routeFor(item),item)));
   actions.append(button('Archive','mj-btn mj-plain',()=>changeArchive(item,true)));
  }else actions.append(button('Restore','mj-btn mj-secondary',()=>changeArchive(item,false)));
  actions.append(button('Delete','mj-btn mj-plain',()=>removeItem(item)));
@@ -193,7 +201,7 @@ function removeItem(item){
 function renderCollection(){
  if(route==='overview')return;
  const def=defs[route],root=$('itemList');root.replaceChildren();$('showSaved').setAttribute('aria-pressed',String(!archived));$('showArchived').setAttribute('aria-pressed',String(archived));
- let items=state.items.filter(x=>x.kind===route&&Boolean(x.archived)===archived);
+ let items=state.items.filter(x=>M.matchesRoute(x,route)&&Boolean(x.archived)===archived);
  if(query)items=items.filter(x=>(x.title+' '+x.text+' '+(x.prompt||'')).toLowerCase().includes(query.toLowerCase()));
  items.sort((a,b)=>b.updatedAt.localeCompare(a.updatedAt));
  if(!items.length){
@@ -203,11 +211,14 @@ function renderCollection(){
   root.append(empty);
  }else for(const item of items)root.append(itemCard(item));
  $('existingLinks').replaceChildren();
- if(def.href){$('existingLinks').append(document.createTextNode('Existing resources: '),link(def.link+' ↗',def.href,''));}
+ if(def.href&&items.length){$('existingLinks').append(document.createTextNode('Existing resources: '),link(def.link+' ↗',def.href,''));}
+ if(M.kindFor(route)==='routine'&&route!=='routine'){if($('existingLinks').childNodes.length)$('existingLinks').append(document.createTextNode(' · '));$('existingLinks').append(link('View all routines ↗','#routine',''));}
 }
 function article(word){return (/^[aeiou]/i.test(word)?'an ':'a ')+word;}
 function render(){
  renderNav();
+ document.body.classList.toggle('mj-overview',route==='overview');
+ $('continueFocus').hidden=route!=='overview';
  $('overview').hidden=route!=='overview';$('collection').hidden=route==='overview';
  if(route==='journal')$('collection').prepend($('quickJournal'));else if($('quickJournal').parentNode!==document.querySelector('.mj-overview-grid'))document.querySelector('.mj-overview-grid').append($('quickJournal'));
  $('pageTitle').textContent=route==='overview'?'My Journey':defs[route].label;
@@ -218,21 +229,21 @@ function render(){
  if(focusJournalPending&&(route==='overview'||route==='journal')){focusJournalPending=false;requestAnimationFrame(()=>{$('journalText').focus();$('quickJournal').scrollIntoView({behavior:'smooth',block:'nearest'});});}
 }
 function onRoute(){
- const key=decodeURIComponent(location.hash.slice(1));route=defs[key]?key:'overview';archived=false;query='';$('searchItems').value='';announce('');render();
+ const key=decodeURIComponent(location.hash.slice(1)),previous=route;route=Object.hasOwn(defs,key)?key:'overview';archived=false;query='';$('searchItems').value='';announce('');render();if(previous!==route&&!focusJournalPending)window.scrollTo({top:0,behavior:'instant'});
 }
 function updateEditorKind(){
  const kind=$('itemKind').value,def=defs[kind];
  if(!editing)$('itemDialogTitle').textContent='Create '+article(def.one);
  $('itemTextLabel').textContent=def.write;$('itemText').placeholder=def.placeholder;
- $('routineTypeField').hidden=kind!=='routine';$('itemHint').textContent=kind==='routine'?'Write each practice on a new line. You can play the steps in order.':kind==='journal'?'Your entry is saved only when you choose Save.':'';
- $('saveAndFocus').hidden=!M.FOCUSABLE.includes(kind)||Boolean(editing);
+ $('routineTypeField').hidden=kind!=='routine';$('enquiryPromptField').hidden=kind!=='enquiry';$('itemHint').textContent=M.kindFor(kind)==='routine'?'Write each practice on a new line. You can play the steps in order.':kind==='journal'?'Your entry is saved only when you choose Save.':'';
+ $('saveAndFocus').hidden=!M.FOCUSABLE.includes(M.kindFor(kind))||Boolean(editing);
 }
 function openEditor(kind='affirmation',item=null){
  editing=item;
  $('itemForm').reset();$('itemStatus').textContent='';
- $('itemDialogTitle').textContent=item?'Edit '+defs[item.kind].one:'Create '+article(defs[kind].one);
- $('itemKind').disabled=Boolean(item);$('itemKind').value=item?.kind||kind;
- $('itemTitle').value=item?.title||'';$('itemText').value=item?.text||'';$('routineType').value=item?.routineType||'dinacarya';
+ $('itemDialogTitle').textContent=item?'Edit '+defs[M.routeFor(item)].one:'Create '+article(defs[kind].one);
+ $('itemKind').disabled=Boolean(item);$('itemKind').value=item?M.routeFor(item):kind;
+ $('itemTitle').value=item?.title||'';$('itemText').value=item?.text||'';$('routineType').value=item?.routineType||'dinacarya';$('enquiryPrompt').value=item?.prompt||'';
  updateEditorKind();$('itemDialog').showModal();$('itemText').focus();
 }
 function openFocus(item,operation='start'){
@@ -260,22 +271,26 @@ function init(){
  for(const [key,def] of Object.entries(defs))$('itemKind').append(option(key,def.label));
  $('journalPrompt').append(option('','No prompt — free-flow writing'));
  for(const p of prompts)$('journalPrompt').append(option(p,p));
+ $('enquiryPrompt').append(option('','Write my own question'));
+ for(const p of ['What am I learning about myself?','What matters to me beyond others’ expectations?','What might I need right now?','What do I notice when I give myself permission to pause?','Where could I offer myself a little more kindness?'])$('enquiryPrompt').append(option(p,p));
  $('journalPrompt').value=prompts[0];$('journalDate').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
  $('addItem').addEventListener('click',()=>{if(route==='journal'){$('journalText').focus();$('quickJournal').scrollIntoView({behavior:'smooth',block:'nearest'});}else openEditor(route==='overview'?'affirmation':route);});
  $('itemKind').addEventListener('change',updateEditorKind);
+ $('continueFocus').addEventListener('click',()=>$('focusCard').scrollIntoView({behavior:'smooth',block:'start'}));
  $('itemForm').addEventListener('submit',e=>{
-  e.preventDefault();const kind=$('itemKind').value,input={id:editing?.id,kind,title:$('itemTitle').value,text:$('itemText').value,routineType:$('routineType').value};
+  e.preventDefault();const section=$('itemKind').value,kind=M.kindFor(section),input={id:editing?.id,kind,title:$('itemTitle').value,text:$('itemText').value,routineType:section==='routine'?$('routineType').value:section};
+  if(kind==='enquiry')input.prompt=$('enquiryPrompt').value;
   if(kind==='journal'&&!editing)input.date=M.dateKey();
   const itemId=editing?.id||id();
   if(!write(s=>M.saveItem(s,input,{id:itemId}),$('itemStatus')))return;
   $('itemDialog').close();announce('Saved to My Journey.');archived=false;query='';$('searchItems').value='';render();
   if(e.submitter?.value==='focus'){openFocus(state.items.find(x=>x.id===itemId));}
-  else if(route!=='overview'&&route!==kind)openRoute(kind);
+  else if(route!=='overview'&&!M.matchesRoute(state.items.find(x=>x.id===itemId),route))openRoute(M.routeFor(state.items.find(x=>x.id===itemId)));
  });
  $('focusForm').addEventListener('submit',e=>{
   e.preventDefault();const days=Number($('focusDuration').value);
   if(!write(s=>focusOperation==='extend'?M.manageFocus(s,'extend',M.dateKey(),days):M.startFocus(s,focusCandidate.id,days,M.dateKey(),true),$('focusStatus')))return;
-  $('focusDialog').close();openRoute('overview');render();announce(focusOperation==='extend'?'Focus extended.':'Your focus is ready.');
+  $('focusDialog').close();openRoute('overview');render();announce(focusOperation==='extend'?'Focus extended.':'Your focus is ready.');requestAnimationFrame(()=>$('focusCard').scrollIntoView({behavior:'smooth',block:'start'}));
  });
  document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>$(b.dataset.close).close()));
  $('quickJournalForm').addEventListener('submit',saveQuickJournal);
