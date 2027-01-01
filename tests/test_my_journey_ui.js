@@ -22,6 +22,13 @@ const server=http.createServer((req,res)=>{
   assert(await page.getByRole('heading',{name:'My current focus'}).isVisible());
   assert.equal(await page.locator('#collectionShortcuts .mj-group-card').count(),4);
   assert.equal(await page.locator('#collectionShortcuts .mj-group-links a').count(),18);
+  assert.equal(await page.locator('#collectionShortcuts .mj-group-about').count(),4);
+  assert.equal(await page.getByRole('heading',{name:'Areas of exploration',exact:true}).count(),4);
+  assert.equal(await page.locator('#collectionShortcuts .mj-exploration-topics').count(),18);
+  assert(await page.getByText('Self-worth, confidence & self-compassion',{exact:true}).isVisible());
+  assert(await page.getByText('Supportive daily rhythms, sleep & rest',{exact:true}).isVisible());
+  assert(await page.getByText('Purpose, direction & the life I envision',{exact:true}).isVisible());
+
   if(process.env.SCREENSHOT_DIR)await page.screenshot({path:path.join(process.env.SCREENSHOT_DIR,'journey-desktop.png'),fullPage:true});
   await page.getByRole('button',{name:'Choose this affirmation'}).click();
   await page.getByRole('button',{name:'Start practising'}).click();

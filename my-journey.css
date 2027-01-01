@@ -176,3 +176,19 @@ html body.mj-app .sy-player-progress progress{accent-color:var(--navy)}
 .mj-footer-preview .mj-text-btn{font-size:.8rem}
 @media(max-width:850px){.mj-overview .mj-shell{display:block;max-width:100%}.mj-overview-collections{margin-bottom:23px}.mj-collections{gap:11px;padding:12px}.mj-group-card{padding:14px 13px}.mj-group-head h3{font-size:1.1rem}.mj-group-links a{font-size:.97rem;min-height:38px}.mj-page-actions{gap:7px}.mj-page-actions .mj-btn{min-height:39px;padding:7px 10px;font-size:.83rem}}
 @media(max-width:580px){.mj-collections{grid-template-columns:1fr;gap:10px;padding:11px;border-radius:14px}.mj-group-card{padding:14px 15px}.mj-group-head{flex-direction:row;align-items:center;gap:9px;padding-bottom:8px}.mj-group-head h3{font-size:1.15rem}.mj-group-icon{flex-basis:25px;width:25px;height:25px}.mj-group-icon svg{width:23px;height:23px}.mj-group-links a{font-size:.98rem;min-height:42px;padding:9px 5px}.mj-pagehead{flex-wrap:wrap}.mj-page-actions{justify-content:flex-start}.mj-overview-grid{margin-top:18px}.mj-mark{width:34px;height:34px;flex-basis:34px}}
+
+/* Purpose and exploration themes are integrated into each direct collection link.
+   Show the vocabulary of the personal library without extra pages or expanding menus. */
+.mj-overview-collections .mj-group-card{padding:21px 22px 17px}
+.mj-overview-collections .mj-group-head{flex-direction:row;align-items:center;gap:11px;padding-bottom:9px}
+.mj-group-about{font-size:.91rem;line-height:1.5;color:var(--text);margin:0 0 16px;min-height:2.75em}
+.mj-exploration-heading{margin:0 0 5px;color:var(--ink);font-size:.89rem;font-weight:700;line-height:1.3}
+.mj-group-links{margin:0;padding:0;list-style:none;gap:0}
+.mj-exploration-row{min-width:0}
+.mj-group-links .mj-exploration-link{align-items:center;gap:10px;padding:8px 4px 8px 8px;min-height:51px;font-size:1rem;border-radius:8px}
+.mj-exploration-copy{min-width:0;display:flex;flex-direction:column;gap:1px}
+.mj-exploration-title{font-size:.97rem;line-height:1.35;color:var(--ink);font-weight:620;overflow-wrap:anywhere}
+.mj-group-links .mj-exploration-topics{font-size:.8rem;line-height:1.35;color:var(--text);font-weight:400;overflow-wrap:anywhere}
+.mj-group-links .mj-exploration-marker{color:var(--muted);font-size:1.13rem;flex:0 0 auto;padding:0 4px;font-weight:450}
+@media(max-width:850px){.mj-overview-collections .mj-group-card{padding:17px 15px 12px}.mj-group-about{font-size:.88rem}.mj-group-links .mj-exploration-link{padding:8px 3px 8px 5px;gap:6px}.mj-group-links .mj-exploration-topics{font-size:.8rem}}
+@media(max-width:580px){.mj-overview-collections .mj-group-card{padding:17px 15px 14px}.mj-group-about{min-height:0;margin-bottom:12px}.mj-exploration-heading{margin-bottom:3px}.mj-group-links .mj-exploration-link{min-height:48px;padding:7px 4px}.mj-exploration-title{font-size:1rem}}

@@ -3,31 +3,31 @@
 'use strict';
 const M=window.SamyamaJourney,$=id=>document.getElementById(id);
 const defs={
- affirmation:{label:'My affirmations',one:'affirmation',about:'Words I choose to cultivate and return to.',write:'Affirmation',placeholder:'I…',empty:'Create your own affirmation or take inspiration from the wisdom library.',href:'affirmations.html#explore',link:'Explore existing affirmations'},
- reflection:{label:'My reflections',one:'reflection',about:'Questions and insights I wish to sit with.',write:'Reflection or question',placeholder:'What am I learning about myself?',empty:'Keep a reflection question or an insight you would like to revisit.',href:'reflections.html#wisdom',link:'Explore wisdom and prompts'},
- lesson:{label:'My life lessons',one:'life lesson',about:'What life is teaching me, in my own words.',write:'My life lesson',placeholder:'What have I come to understand?',empty:'Capture a realization or something an experience has taught you.'},
- emotion:{label:'My emotional work',one:'emotional reflection',about:'Make space for feelings without judgment.',write:'What is present for me?',placeholder:'What am I feeling? What might I need?',empty:'Start with any feeling or experience. You choose what to keep or leave unwritten.',href:'emotions.html',link:'Explore emotional awareness'},
- parts:{label:'My inner parts',one:'parts reflection',about:'Explore the different parts of myself with curiosity.',write:'What I notice',placeholder:'What part of me needs attention today?',empty:'Write about a part of yourself you want to understand.',href:'wisdom-topics.html#parts',link:'Learn about inner parts'},
- dinacarya:{label:'My dinacaryā',one:'daily routine',about:'Create a daily rhythm that fits your life.',write:'My daily practices',placeholder:'One practice per line…',empty:'Create your own morning or evening routine. Add one step per line, then play it in order.'},
- food:{label:'My food practices',one:'food practice',about:'Notice how I nourish myself with care.',write:'My food practice or observation',placeholder:'What helps me feel nourished and present?',empty:'Record a food or mealtime practice that supports presence and nourishment.'},
- yoga:{label:'My yoga routine',one:'yoga routine',about:'Build a sequence of practices you can return to.',write:'My yoga sequence',placeholder:'One practice per line…',empty:'Create your own sequence, with one practice per line, and play the steps in order.',href:'practice.html',link:'Explore existing practices'},
- body:{label:'My body awareness',one:'body observation',about:'Listen to my body with curiosity and respect.',write:'Observation',placeholder:'What am I noticing in my body today?',empty:'Note rest, energy, comfort or other sensations in your own words without scoring or judging your body.',href:'body.html',link:'Explore body awareness'},
- seasonal:{label:'My seasonal practices',one:'seasonal routine',about:'Make room for changes in the seasons and everyday life.',write:'My seasonal practices',placeholder:'One practice per line…',empty:'Create a personal seasonal routine with steps you want to revisit as the seasons change.'},
- journal:{label:'Daily journal',one:'journal entry',about:'A personal space for what arises in everyday life.',write:'My writing',placeholder:'Write what is present for you…',empty:'Take a moment to write freely. A prompt is always optional.',href:'reflections.html#journal',link:'Open earlier saved journal'},
- gratitude:{label:'Gratitude',one:'gratitude',about:'Recognize the people and moments that nourish me.',write:'What I am grateful for',placeholder:'Today I appreciate…',empty:'Save a small moment, person or experience you appreciate.',href:'reflections.html#wisdom-gratitude',link:'Explore gratitude and prayers'},
- enquiry:{label:'Guided enquiry',one:'enquiry',about:'Explore a question about yourself with curiosity rather than judgment.',write:'My response',placeholder:'What arises as I sit with this question?',empty:'Choose a reflection prompt and make space for what comes up.',href:'reflections.html#wisdom',link:'Explore further wisdom prompts'},
- insight:{label:'Personal insights',one:'personal insight',about:'Keep the understanding that emerges from reflection and lived experience.',write:'My insight',placeholder:'I am beginning to understand…',empty:'Record an insight you would like to remember and revisit.'},
- goal:{label:'My goals',one:'goal',about:'Make space for what I wish to move toward.',write:'My goal',placeholder:'What would I like to cultivate?',empty:'Write an aspiration that feels meaningful to you.'},
- vision:{label:'My vision',one:'vision',about:'Explore how I would like to live and grow.',write:'My vision',placeholder:'What kind of life would I like to cultivate?',empty:'Describe the life, relationships or experiences you want to make space for.'},
- intention:{label:'My intentions',one:'intention',about:'Choose how I want to show up in everyday life.',write:'My intention',placeholder:'What quality would I like to bring into today?',empty:'Name an intention you can return to at your own pace.'},
- value:{label:'My values',one:'value',about:'Remember what is most meaningful to me.',write:'My value',placeholder:'What matters to me?',empty:'Name a value and how you wish to live it.'},
+ affirmation:{label:'My affirmations',explore:'Self-worth, confidence & self-compassion',one:'affirmation',about:'Words I choose to cultivate and return to.',write:'Affirmation',placeholder:'I…',empty:'Create your own affirmation or take inspiration from the wisdom library.',href:'affirmations.html#explore',link:'Explore existing affirmations'},
+ reflection:{label:'My reflections',explore:'Beliefs, patterns & self-understanding',one:'reflection',about:'Questions and insights I wish to sit with.',write:'Reflection or question',placeholder:'What am I learning about myself?',empty:'Keep a reflection question or an insight you would like to revisit.',href:'reflections.html#wisdom',link:'Explore wisdom and prompts'},
+ lesson:{label:'My life lessons',explore:'Experiences, growth & personal learning',one:'life lesson',about:'What life is teaching me, in my own words.',write:'My life lesson',placeholder:'What have I come to understand?',empty:'Capture a realization or something an experience has taught you.'},
+ emotion:{label:'My emotional work',explore:'Emotions, stress & healthy relationships',one:'emotional reflection',about:'Make space for feelings without judgment.',write:'What is present for me?',placeholder:'What am I feeling? What might I need?',empty:'Start with any feeling or experience. You choose what to keep or leave unwritten.',href:'emotions.html',link:'Explore emotional awareness'},
+ parts:{label:'My inner parts',explore:'Inner voices, needs & protective patterns',one:'parts reflection',about:'Explore the different parts of myself with curiosity.',write:'What I notice',placeholder:'What part of me needs attention today?',empty:'Write about a part of yourself you want to understand.',href:'wisdom-topics.html#parts',link:'Learn about inner parts'},
+ dinacarya:{label:'My dinacaryā',explore:'Supportive daily rhythms, sleep & rest',one:'daily routine',about:'Create a daily rhythm that fits your life.',write:'My daily practices',placeholder:'One practice per line…',empty:'Create your own morning or evening routine. Add one step per line, then play it in order.'},
+ food:{label:'My food practices',explore:'Mindful eating, nourishment & food habits',one:'food practice',about:'Notice how I nourish myself with care.',write:'My food practice or observation',placeholder:'What helps me feel nourished and present?',empty:'Record a food or mealtime practice that supports presence and nourishment.'},
+ yoga:{label:'My yoga routine',explore:'Movement, breath & centering',one:'yoga routine',about:'Build a sequence of practices you can return to.',write:'My yoga sequence',placeholder:'One practice per line…',empty:'Create your own sequence, with one practice per line, and play the steps in order.',href:'practice.html',link:'Explore existing practices'},
+ body:{label:'My body awareness',explore:'Energy, sensations & bodily needs',one:'body observation',about:'Listen to my body with curiosity and respect.',write:'Observation',placeholder:'What am I noticing in my body today?',empty:'Note rest, energy, comfort or other sensations in your own words without scoring or judging your body.',href:'body.html',link:'Explore body awareness'},
+ seasonal:{label:'My seasonal practices',explore:'Adapting to nature & seasonal changes',one:'seasonal routine',about:'Make room for changes in the seasons and everyday life.',write:'My seasonal practices',placeholder:'One practice per line…',empty:'Create a personal seasonal routine with steps you want to revisit as the seasons change.'},
+ journal:{label:'Daily journal',explore:'Everyday experiences & self-expression',one:'journal entry',about:'A personal space for what arises in everyday life.',write:'My writing',placeholder:'Write what is present for you…',empty:'Take a moment to write freely. A prompt is always optional.',href:'reflections.html#journal',link:'Open earlier saved journal'},
+ gratitude:{label:'Gratitude',explore:'Appreciation, joy & connection',one:'gratitude',about:'Recognize the people and moments that nourish me.',write:'What I am grateful for',placeholder:'Today I appreciate…',empty:'Save a small moment, person or experience you appreciate.',href:'reflections.html#wisdom-gratitude',link:'Explore gratitude and prayers'},
+ enquiry:{label:'Guided enquiry',explore:'Self-discovery through meaningful questions',one:'enquiry',about:'Explore a question about yourself with curiosity rather than judgment.',write:'My response',placeholder:'What arises as I sit with this question?',empty:'Choose a reflection prompt and make space for what comes up.',href:'reflections.html#wisdom',link:'Explore further wisdom prompts'},
+ insight:{label:'Personal insights',explore:'Recognizing patterns, clarity & realizations',one:'personal insight',about:'Keep the understanding that emerges from reflection and lived experience.',write:'My insight',placeholder:'I am beginning to understand…',empty:'Record an insight you would like to remember and revisit.'},
+ goal:{label:'My goals',explore:'Meaningful next steps & personal growth',one:'goal',about:'Make space for what I wish to move toward.',write:'My goal',placeholder:'What would I like to cultivate?',empty:'Write an aspiration that feels meaningful to you.'},
+ vision:{label:'My vision',explore:'Purpose, direction & the life I envision',one:'vision',about:'Explore how I would like to live and grow.',write:'My vision',placeholder:'What kind of life would I like to cultivate?',empty:'Describe the life, relationships or experiences you want to make space for.'},
+ intention:{label:'My intentions',explore:'Conscious choices & everyday commitments',one:'intention',about:'Choose how I want to show up in everyday life.',write:'My intention',placeholder:'What quality would I like to bring into today?',empty:'Name an intention you can return to at your own pace.'},
+ value:{label:'My values',explore:'What matters, boundaries & personal identity',one:'value',about:'Remember what is most meaningful to me.',write:'My value',placeholder:'What matters to me?',empty:'Name a value and how you wish to live it.'},
  routine:{label:'All routines',one:'routine',about:'All your daily, yoga, seasonal and other personal routines.',write:'My routine steps',placeholder:'One step per line…',empty:'Create a simple personal routine by writing one step per line.'}
 };
 const groups=[
- {label:'Inner growth',icon:'flower',color:'#efe5f1',kinds:['affirmation','reflection','lesson','emotion','parts']},
- {label:'Nourishing myself',icon:'leaf',color:'#e3eef1',kinds:['dinacarya','food','yoga','body','seasonal']},
- {label:'My journal',icon:'book',color:'#f8e6e8',kinds:['journal','gratitude','enquiry','insight']},
- {label:'Living with intention',icon:'star',color:'#e5ede2',kinds:['goal','vision','intention','value']}
+ {label:'Inner growth',about:'Understand myself more deeply and cultivate a kinder relationship with who I am.',icon:'flower',color:'#efe5f1',kinds:['affirmation','reflection','lesson','emotion','parts']},
+ {label:'Nourishing myself',about:'Care for my body, energy and daily rhythm through supportive, mindful practices.',icon:'leaf',color:'#e3eef1',kinds:['dinacarya','food','yoga','body','seasonal']},
+ {label:'My journal',about:'Create space to express, reflect, appreciate and discover what life is teaching me.',icon:'book',color:'#f8e6e8',kinds:['journal','gratitude','enquiry','insight']},
+ {label:'Living with intention',about:'Explore what matters to me and bring my values and aspirations into everyday life.',icon:'star',color:'#e5ede2',kinds:['goal','vision','intention','value']}
 ];
 const icons={
  home:'<path d="M3 10.5 12 3l9 7.5V21H3z"/><path d="M9 21v-7h6v7"/>',
@@ -116,11 +116,18 @@ function collectionShortcuts(){
  for(const g of groups){
   const card=el('div','mj-group-card');card.style.setProperty('--group-color',g.color);
   const header=el('div','mj-group-head');header.append(icon(g.icon),el('h3','',g.label));card.append(header);
-  const list=el('div','mj-group-links');
+  card.append(el('p','mj-group-about',g.about));
+  card.append(el('h4','mj-exploration-heading','Areas of exploration'));
+  const list=el('ul','mj-group-links');
   for(const kind of g.kinds){
-   const a=link(defs[kind].label,'#'+kind,'');
+   const def=defs[kind],row=el('li','mj-exploration-row'),a=link('','#'+kind,'mj-exploration-link');
+   const words=el('div','mj-exploration-copy');
+   words.append(el('span','mj-exploration-title',def.label),el('span','mj-exploration-topics',def.explore));
    const n=state.items.filter(x=>M.matchesRoute(x,kind)&&!x.archived).length;
-   a.append(el('span','',n?String(n):'↗'));list.append(a);
+   const marker=el('span','mj-exploration-marker',n?String(n):'›');
+   if(n)marker.setAttribute('aria-label',n+' saved '+(n===1?'entry':'entries'));
+   else marker.setAttribute('aria-hidden','true');
+   a.append(words,marker);row.append(a);list.append(row);
   }
   card.append(list);root.append(card);
  }
