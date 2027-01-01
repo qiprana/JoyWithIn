@@ -3,9 +3,9 @@
 'use strict';
 const M=window.SamyamaJourney,$=id=>document.getElementById(id);
 const defs={
- affirmation:{label:'My affirmations',explore:'Self-worth, confidence & self-compassion',one:'affirmation',about:'Words I choose to cultivate and return to.',write:'Affirmation',placeholder:'I…',empty:'Create your own affirmation or take inspiration from the wisdom library.',href:'affirmations.html#explore',link:'Explore existing affirmations'},
- reflection:{label:'My reflections',explore:'Beliefs, patterns & self-understanding',one:'reflection',about:'Questions and insights I wish to sit with.',write:'Reflection or question',placeholder:'What am I learning about myself?',empty:'Keep a reflection question or an insight you would like to revisit.',href:'reflections.html#wisdom',link:'Explore wisdom and prompts'},
- lesson:{label:'My life lessons',explore:'Experiences, growth & personal learning',one:'life lesson',about:'What life is teaching me, in my own words.',write:'My life lesson',placeholder:'What have I come to understand?',empty:'Capture a realization or something an experience has taught you.'},
+ affirmation:{label:'My affirmations',explore:'Self-worth, confidence & self-compassion',one:'affirmation',about:'Words I choose to cultivate and return to.',write:'Affirmation',placeholder:'I…',empty:'Create your own affirmation or take inspiration from the wisdom library.',href:'wisdom-decks.html#all/affirmations',link:'Browse affirmation cards'},
+ reflection:{label:'My reflections',explore:'Beliefs, patterns & self-understanding',one:'reflection',about:'Questions and insights I wish to sit with.',write:'Reflection or question',placeholder:'What am I learning about myself?',empty:'Keep a reflection question or an insight you would like to revisit.',href:'wisdom-decks.html#all/reflections',link:'Browse reflection cards'},
+ lesson:{label:'My life lessons',explore:'Experiences, growth & personal learning',one:'life lesson',about:'What life is teaching me, in my own words.',write:'My life lesson',placeholder:'What have I come to understand?',empty:'Capture a realization or something an experience has taught you.',href:'wisdom-decks.html#all/learning',link:'Browse learning cards'},
  emotion:{label:'My emotional work',explore:'Emotions, stress & healthy relationships',one:'emotional reflection',about:'Make space for feelings without judgment.',write:'What is present for me?',placeholder:'What am I feeling? What might I need?',empty:'Start with any feeling or experience. You choose what to keep or leave unwritten.',href:'emotions.html',link:'Explore emotional awareness'},
  parts:{label:'My inner parts',explore:'Inner voices, needs & protective patterns',one:'parts reflection',about:'Explore the different parts of myself with curiosity.',write:'What I notice',placeholder:'What part of me needs attention today?',empty:'Write about a part of yourself you want to understand.',href:'wisdom-topics.html#parts',link:'Learn about inner parts'},
  dinacarya:{label:'My dinacaryā',explore:'Supportive daily rhythms, sleep & rest',one:'daily routine',about:'Create a daily rhythm that fits your life.',write:'My daily practices',placeholder:'One practice per line…',empty:'Create your own morning or evening routine. Add one step per line, then play it in order.'},
@@ -147,6 +147,7 @@ function itemCard(item){
   card.append(list);
  }else if(item.title||item.text!==M.displayTitle(item))card.append(el('p','mj-entry-text',item.text));
  const actions=el('div','mj-actions');
+ if(item.origin?.type==='library'&&/^wisdom-(learning|affirmations|reflections)-[a-z0-9]+$/.test(item.origin.id)){const deckType=item.origin.id.split('-')[1];actions.append(link('View card in Wisdom ↗','wisdom-decks.html#all/'+deckType+'/'+item.origin.id,'mj-text-link'));}
  if(!item.archived){
   if(M.FOCUSABLE.includes(item.kind)){
    if(state.focus?.itemId===item.id)actions.append(button('Reflect','mj-btn mj-primary',()=>linkJournal(item)));
@@ -193,6 +194,7 @@ function render(){
  $('pageTitle').textContent=route==='overview'?'My Journey':defs[route].label;
  $('pageDescription').textContent=route==='overview'?'A space to cultivate, reflect and grow at your own pace.':defs[route].about;
  $('sectionContext').hidden=route==='overview';$('sectionContext').replaceChildren(link('My Journey ↗','#overview','mj-text-link'));
+ const browse=$('browseWisdomDecks'),deckTypes={affirmation:'affirmations',reflection:'reflections',lesson:'learning'};browse.hidden=!Object.hasOwn(deckTypes,route);if(!browse.hidden){browse.href='wisdom-decks.html#all/'+deckTypes[route];browse.textContent='Browse '+(route==='lesson'?'learning':route)+' cards';}
  $('addItem').textContent=route==='overview'?'+ Create':route==='journal'?'+ Write':'+ New '+defs[route].one;
  if(route==='overview'){collectionShortcuts();recent();}else{renderCollection();if(route==='journal')drawJournalLink();}
  if(focusJournalPending&&route==='journal'){focusJournalPending=false;requestAnimationFrame(()=>{$('journalText').focus();$('quickJournal').scrollIntoView({behavior:'smooth',block:'nearest'});});}

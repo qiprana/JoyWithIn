@@ -32,5 +32,7 @@ for(const href of links){
  if(href.startsWith('my-journey.html#'))assert(fs.existsSync(path.join(root,'my-journey.html')));
 }
 assert(fs.existsSync(path.join(root,'assets/samyama-wisdom-collections.webp')));
-for(const oldFoundation of ['ayurveda','yoga','gita','sankhya','contemporary','archetypes','gratitude'])assert(links.some(href=>href.startsWith('reflections.html#wisdom-'+oldFoundation)),'Preserve '+oldFoundation);
+const deckModel=require('../samyama-wisdom-decks.js').build(records);
+for(const oldFoundation of ['ayurveda','yoga','gita','sankhya','contemporary','archetypes','gratitude'])assert(deckModel.cards('all','learning').some(c=>c.sourceHref.startsWith('reflections.html#wisdom-'+oldFoundation)),'Preserve '+oldFoundation);
+for(const topic of deckModel.topics)assert(links.includes('wisdom-decks.html#'+topic.id+'/learning'));
 console.log('PASS: 4 illustrated collections; 25 topic links; 8 learning introductions; existing teaching and practice IDs resolve.');

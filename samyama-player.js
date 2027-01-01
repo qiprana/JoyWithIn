@@ -17,7 +17,7 @@
  if(typeof module==='object'&&module.exports)module.exports={createDeck};
  if(!root||!root.document)return;
  const doc=root.document;
- let dialog,els,deck,opener,seconds=30,remaining=30000,playing=false,finished=false,deadline=0,raf=0;
+ let dialog,els,deck,opener,addCard,pendingAdd,seconds=30,remaining=30000,playing=false,finished=false,deadline=0,raf=0;
  const stopTick=()=>{if(raf)root.cancelAnimationFrame(raf);raf=0;};
  function setProgress(){
   els.progress.max=seconds?seconds*1000:1;els.progress.value=seconds?Math.max(0,Math.min(seconds*1000,remaining)):0;
@@ -79,6 +79,7 @@
   stopTick();playing=false;finished=false;setExpanded(false);
   if(opener?.isConnected)opener.focus({preventScroll:true});
   opener=null;
+  const callback=pendingAdd;pendingAdd=null;addCard=null;if(callback)callback();
  }
  function build(){
   dialog=doc.createElement('dialog');dialog.className='sy-practice-player';
@@ -100,15 +101,16 @@
      <div class="sy-player-transport"><button type="button" id="syPlayerPrev">← Previous</button><button type="button" id="syPlayerToggle" class="sy-player-primary">Begin practice</button><button type="button" id="syPlayerNext">Next →</button></div>
      <label class="sy-player-speed" for="syPlayerDuration">Time per card <select id="syPlayerDuration"><option value="0">Manual</option><option value="15">15 seconds</option><option value="30" selected>30 seconds</option><option value="45">45 seconds</option><option value="60">1 minute</option><option value="90">90 seconds</option></select></label>
     </div>
-    <p class="sy-player-status" id="syPlayerStatus" role="status"></p>
+    <button id="syPlayerAdd" class="sy-player-add" type="button" hidden>+ Add this card to My Journey</button><p class="sy-player-status" id="syPlayerStatus" role="status"></p>
    </div>`;
   doc.body.append(dialog);
   const $=id=>doc.getElementById(id);
-  els={heading:$('syPlayerHeading'),collection:$('syPlayerCollection'),count:$('syPlayerCount'),title:$('syPlayerTitle'),words:$('syPlayerWords'),source:$('syPlayerSource'),stage:$('syPlayerStage'),progress:$('syPlayerProgress'),time:$('syPlayerTime'),previous:$('syPlayerPrev'),next:$('syPlayerNext'),toggle:$('syPlayerToggle'),duration:$('syPlayerDuration'),status:$('syPlayerStatus'),expand:$('syPlayerExpand'),close:$('syPlayerClose')};
+  els={heading:$('syPlayerHeading'),collection:$('syPlayerCollection'),count:$('syPlayerCount'),title:$('syPlayerTitle'),words:$('syPlayerWords'),source:$('syPlayerSource'),stage:$('syPlayerStage'),progress:$('syPlayerProgress'),time:$('syPlayerTime'),previous:$('syPlayerPrev'),next:$('syPlayerNext'),toggle:$('syPlayerToggle'),duration:$('syPlayerDuration'),status:$('syPlayerStatus'),expand:$('syPlayerExpand'),close:$('syPlayerClose'),add:$('syPlayerAdd')};
   els.previous.addEventListener('click',()=>step(-1));els.next.addEventListener('click',()=>step(1));
   els.toggle.addEventListener('click',()=>playing?pause():begin());
   els.duration.addEventListener('change',changeDuration);
   els.expand.addEventListener('click',()=>setExpanded(!dialog.classList.contains('sy-player-expanded')));
+  els.add.addEventListener('click',()=>{if(addCard&&deck.current){const callback=addCard,id=deck.current.id;pendingAdd=()=>callback(id);pause();close();}});
   els.close.addEventListener('click',close);dialog.addEventListener('close',teardown);
   dialog.addEventListener('cancel',()=>pause());
   dialog.addEventListener('keydown',event=>{
@@ -118,12 +120,13 @@
   });
   doc.addEventListener('visibilitychange',()=>{if(doc.hidden)pause();});
  }
- function open({items=[],startId='',title='Practice',autoplay=false}={}){
+ function open({items=[],startId='',title='Practice',autoplay=false,onAddCard=null}={}){
   const valid=items.filter(x=>x&&typeof x.text==='string'&&x.text.trim());
   if(!valid.length)return false;
   const index=Math.max(0,valid.findIndex(x=>String(x.id)===String(startId)));
   if(!dialog)build();
   if(dialog.open){stopTick();playing=false;}else opener=doc.activeElement;
+  addCard=typeof onAddCard==='function'?onAddCard:null;els.add.hidden=!addCard;pendingAdd=null;
   deck=createDeck(valid,index);finished=false;playing=false;
   seconds=Number(els.duration.value);remaining=seconds*1000;
   els.collection.textContent=title;

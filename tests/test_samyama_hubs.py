@@ -33,8 +33,8 @@ class HubTests(unittest.TestCase):
                 for p in ['about.html','inspiration.html','how-to-use.html','acknowledgements.html']:self.assertIn(p,d.footer)
                 self.assertIn('samyama.css?v=20261230editorial',d.path.read_text())
     def test_new_local_links(self):
-        pages=['index.html','wisdom.html','explore.html','practice.html','wisdom-topics.html','wisdom-learning.html','today.html','guided-practice.html','about.html','inspiration.html','how-to-use.html']
-        dynamic={'reflections.html','affirmations.html','my-journey.html'}
+        pages=['index.html','wisdom.html','explore.html','practice.html','wisdom-topics.html','wisdom-learning.html','wisdom-decks.html','today.html','guided-practice.html','about.html','inspiration.html','how-to-use.html']
+        dynamic={'reflections.html','affirmations.html','my-journey.html','wisdom-decks.html'}
         for name in pages:
             d=Document(ROOT/name)
             for href in d.hrefs:
