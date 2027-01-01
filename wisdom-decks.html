@@ -1,18 +1,23 @@
 <!doctype html>
 <html lang="en">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#fcf5ea"><title>Wisdom card decks · Samyama</title>
-<link rel="stylesheet" href="my-journey.css?v=3"><link rel="stylesheet" href="samyama-player.css?v=20261230editorial"><link rel="stylesheet" href="wisdom-decks.css?v=1">
+<link rel="stylesheet" href="my-journey.css?v=3"><link rel="stylesheet" href="samyama-player.css?v=20261230editorial"><link rel="stylesheet" href="wisdom-decks.css?v=2">
 <script src="gita-collection.js?v=20261216" defer></script><script src="nourish-data.js?v=20261218" defer></script><script src="scripture-wisdom.js?v=20261221patanjali" defer></script><script src="additional-wisdom.js?v=20261222f" defer></script>
-<script src="samyama-journey-store.js?v=2" defer></script><script src="samyama-wisdom-decks.js?v=1" defer></script><script src="samyama-player.js?v=20261231decks" defer></script><script src="wisdom-decks.js?v=1" defer></script>
+<script src="samyama-journey-store.js?v=2" defer></script><script src="samyama-wisdom-decks.js?v=2" defer></script><script src="samyama-player.js?v=20261231decks" defer></script><script src="wisdom-decks.js?v=2" defer></script>
 </head><body class="mj-app">
 <a class="mj-skip" href="#main-content">Skip to content</a>
 <header class="mj-header"><div class="mj-header-inner"><a class="mj-brand" href="index.html"><span class="mj-mark" aria-hidden="true"></span><span>Samyama</span></a><nav class="mj-primary-nav" aria-label="Main navigation"><a href="today.html">Today</a><a href="my-journey.html">My Journey</a><a href="wisdom.html" aria-current="page">Wisdom &amp; Learning</a></nav><a class="mj-about" href="about.html">About</a></div></header>
 <main id="main-content" class="wd-shell">
- <a class="mj-text-link wd-back" href="wisdom.html">← All wisdom topics</a>
- <div class="wd-heading"><div><p id="topicGroup" class="wd-group"></p><h1 id="topicTitle">Wisdom &amp; Learning</h1></div><div class="wd-topic-field"><label for="topicSelect">Explore a topic</label><select id="topicSelect"></select></div></div>
+ <a class="mj-text-link wd-back" href="wisdom.html">← Wisdom &amp; Learning</a>
+ <div class="wd-heading"><div><h1 id="topicTitle">Wisdom &amp; Learning</h1></div></div>
  <nav class="wd-tabs" id="deckTabs" aria-label="Card decks"></nav>
+ <div class="wd-filters" id="deckFilters">
+  <nav id="subjectPanels" class="wd-panels" aria-label="Learning areas" hidden></nav>
+  <nav id="sourcePanels" class="wd-panels" aria-label="Traditions and perspectives" hidden></nav>
+  <nav id="topicPanels" class="wd-panels wd-topic-panels" aria-label="Topics and themes" hidden></nav>
+ </div>
  <div class="wd-workspace">
-  <aside class="wd-list-panel" aria-label="Cards in this deck"><div class="wd-list-head"><h2 id="deckTitle">Cards</h2><span id="cardTotal"></span></div><label class="wd-search"><span aria-hidden="true">⌕</span><input type="search" id="cardSearch" placeholder="Search card headings" aria-label="Search cards"></label><div id="cardList" class="wd-list"></div></aside>
+  <aside class="wd-list-panel" aria-label="Cards in this deck"><div class="wd-list-head"><h2 id="deckTitle">Cards</h2><span id="cardTotal"></span></div><label class="wd-search"><span aria-hidden="true">⌕</span><input type="search" id="cardSearch" placeholder="Search headings or cards" aria-label="Search cards"></label><div id="cardList" class="wd-list"></div></aside>
   <section class="wd-reading" aria-label="Selected wisdom card">
    <div class="wd-read-toolbar"><span id="cardPosition"></span><button type="button" id="playDeck" class="mj-btn mj-secondary">▶ Play deck</button></div>
    <article class="wd-card" id="selectedCard" aria-live="polite"><p id="cardLabel" class="wd-card-label"></p><h2 id="cardTitle"></h2><p id="cardText" class="wd-words"></p><p id="cardSource" class="wd-source"></p><a id="sourceLink" class="mj-text-link" href="wisdom.html">Source &amp; context ↗</a></article>

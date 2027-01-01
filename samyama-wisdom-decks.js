@@ -4,6 +4,14 @@
 })(typeof globalThis==='object'?globalThis:this,function(){
  'use strict';
  const TYPES={learning:{label:'Learning',kind:'lesson',section:'My life lessons',purpose:'Understand the concepts and teachings.'},affirmations:{label:'Affirmations',kind:'affirmation',section:'My affirmations',purpose:'Internalize supportive thoughts.'},reflections:{label:'Reflections',kind:'reflection',section:'My reflections',purpose:'Explore how teachings relate to your life.'}};
+ const GRATITUDE={label:'Gratitude & prayer',kind:'gratitude',section:'Gratitude',purpose:'Cultivate appreciation and connection.'};
+ const ALL_TYPES={...TYPES,gratitude:GRATITUDE};
+ const SOURCES=[['ayurveda','Ayurveda'],['yoga','Yoga'],['gita','Bhagavad Gītā'],['sankhya','Sāṃkhya'],['contemporary','Contemporary perspectives'],['archetypes','Archetypes'],['gratitude','Gratitude & prayer'],['intro','Samyama introductions']];
+ const THEMES=[['body','Body & nourishment'],['breath','Breath & presence'],['emotions','Emotional awareness'],['mind','Mind & habitual patterns'],['intellect','Discernment & values'],['self','Sense of self'],['wisdom','Everyday wisdom'],['nature','Nature & seasons'],['parts','Inner parts'],['archetypes','Archetypes'],['gratitude','Gratitude'],['prayer','Prayers']];
+ function themeOf(r){
+  if(r.deckTopic){if(r.deckTopic==='ritucarya')return 'nature';if(r.deckTopic==='meditation')return 'breath';if(r.deckTopic==='yama-niyama')return 'intellect';if(r.deckTopic==='layers-of-self'||r.deckTopic==='yoga-foundations')return 'self';return 'body';}
+  return ({Body:'body',Breath:'breath',Emotions:'emotions',Mind:'mind',Intellect:'intellect','Sense of self':'self',Wisdom:'wisdom',Nature:'nature','Inner parts':'parts','Archetypal patterns':'archetypes',Gratitude:'gratitude',Prayer:'prayer'})[r.dimension]||'wisdom';
+ }
  const area=(dimension,...topics)=>r=>r.dimension===dimension&&(!topics.length||topics.includes(r.topic));
  const foundation=f=>r=>r.foundation===f;
  const ids=(...values)=>r=>values.includes(r.id);
@@ -60,38 +68,69 @@
  const hash=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return(h>>>0).toString(36);};
  const clean=s=>typeof s==='string'?s.trim():'';
  function build(records){
-  const topics=groups.flatMap(g=>g.topics.map(([id,title,match,guide])=>({id,title,group:g.title,match,guide:guide?'wisdom-learning.html#'+guide:null})));
+  const topics=groups.flatMap(g=>g.topics.map(([id,title,match,guide])=>({id,title,group:g.title,groupId:g.id,match,guide:guide?'wisdom-learning.html#'+guide:null})));
   const all=[...intros.map(([topic,title,meaning,affirmation,question],i)=>({id:'intro-'+i,deckTopic:topic,title,meaning,affirmation,question,source:'Samyama · Introductory overview',guide:'wisdom-learning.html#'+topic})),...records];
   const cardsById=new Map(),entries=all.map(r=>{
-   const decks={learning:[],affirmations:[],reflections:[]};
+   const decks={learning:[],affirmations:[],reflections:[],gratitude:[]};
    const add=(type,body,label)=>{
     const text=clean(body);if(!text)return;
     const title=clean(r.title)||'Wisdom', source=clean(r.source)||'Samyama';
     const identity=[type,title,source,text].join('\u001f'),id='wisdom-'+type+'-'+hash(identity);
     if(cardsById.has(id)&&cardsById.get(id).identity!==identity)throw Error('Wisdom card ID collision.');
-    if(!cardsById.has(id))cardsById.set(id,{id,identity,type,title,text,source,label,recordId:r.id,sourceHref:r.guide||'reflections.html#wisdom-'+encodeURIComponent(r.foundation)+'/'+encodeURIComponent(r.id)});
+    if(!cardsById.has(id))cardsById.set(id,{id,identity,type,title,text,source,label,sourceGroup:r.foundation||'intro',theme:themeOf(r),practiceGroup:r.kind==='prayer'?'prayer':'gratitude',recordId:r.id,sourceHref:r.guide||'reflections.html#wisdom-'+encodeURIComponent(r.foundation)+'/'+encodeURIComponent(r.id)});
     decks[type].push(cardsById.get(id));
    };
    add('learning',r.meaning,'Teaching');add('learning',r.wisdom,'Everyday wisdom');
    add('affirmations',r.affirmation,'Affirmation');
    add('reflections',r.question,'Reflection');
    for(const q of Array.isArray(r.deep)?r.deep:[])add('reflections',q,'Further enquiry');
+   if(r.foundation==='gratitude')add('gratitude',r.meaning,r.kind==='prayer'?'Prayer':'Gratitude practice');
+   else if(r.dimension==='Body'&&r.topic==='gratitude')add('gratitude',r.live,'Gratitude practice');
    return{r,decks};
   });
   function cards(topic='all',type='learning'){
-   const selected=topics.find(t=>t.id===topic);
-   return [...new Map(entries.filter(({r})=>topic==='all'||(r.deckTopic?r.deckTopic===topic:selected?.match(r))).flatMap(({decks})=>decks[type]||[]).map(c=>[c.id,c])).values()];
+   const selected=topics.find(t=>t.id===topic),scope=topics.filter(t=>t.groupId===topic);
+   const matches=(r,t)=>r.deckTopic?r.deckTopic===t.id:t.match(r);
+   return [...new Map(entries.filter(({r})=>topic==='all'||topic==='practice'||(selected&&matches(r,selected))||scope.some(t=>matches(r,t))).flatMap(({decks})=>decks[type]||[]).map(c=>[c.id,c])).values()];
   }
-  return{groups:groups.map(g=>({...g,topics:topics.filter(t=>t.group===g.title)})),topics,types:TYPES,cards,byId:id=>cardsById.get(id)};
+  function practiceCards(type,source='all',theme='all'){
+   return cards('all',type).filter(c=>(source==='all'||c.sourceGroup===source)&&(theme==='all'||(type==='gratitude'?c.practiceGroup:c.theme)===theme));
+  }
+  function groupCards(cards){
+   const grouped=new Map();
+   for(const card of cards){if(!grouped.has(card.title))grouped.set(card.title,{title:card.title,cards:[]});grouped.get(card.title).cards.push(card);}
+   return [...grouped.values()];
+  }
+  function parseRoute(hash){
+   const [scope='',requested='',part='',themePart='',last='']=String(hash||'').replace(/^#/,'').split('/');
+   const practice=scope==='practice'||((scope==='all'||!scope)&&['affirmations','reflections','gratitude'].includes(requested));
+   if(practice){
+    const type=['affirmations','reflections','gratitude'].includes(requested)?requested:'affirmations';
+    const legacy=part.startsWith('wisdom-');
+    const source=type==='gratitude'||legacy?'all':SOURCES.some(([id])=>id===part)?part:'all';
+    const possible=type==='gratitude'?['gratitude','prayer']:THEMES.map(([id])=>id);
+    const theme=possible.includes(themePart)?themePart:'all';
+    const id=legacy?part:last;
+    return {scope:'practice',type,source,theme,id};
+   }
+   const selected=topics.find(t=>t.id===scope);
+   return{scope:selected||groups.some(g=>g.id===scope)?scope:'all',type:Object.hasOwn(TYPES,requested)?requested:'learning',source:'all',theme:'all',id:part};
+  }
+  function routePath(route){
+   if(route.scope==='practice')return '#practice/'+route.type+'/'+(route.source||'all')+'/'+(route.theme||'all')+(route.id?'/'+route.id:'');
+   return '#'+route.scope+'/'+route.type+(route.id?'/'+route.id:'');
+  }
+  return{groups:groups.map(g=>({...g,topics:topics.filter(t=>t.group===g.title)})),topics,types:ALL_TYPES,cards,practiceCards,groupCards,parseRoute,routePath,byId:id=>cardsById.get(id)};
+
  }
- function findSaved(state,card){return state.items.find(i=>i.kind===TYPES[card.type].kind&&i.origin?.type==='library'&&i.origin?.id===card.id);}
+ function findSaved(state,card){return state.items.find(i=>i.kind===ALL_TYPES[card.type].kind&&i.origin?.type==='library'&&i.origin?.id===card.id);}
  function saveCard(M,state,card,{id,practice=false,days=7,today=M.dateKey(),replace=false,restore=false}={}){
   let item=findSaved(state,card),next=state;
   if(item?.archived){if(!restore)throw Error('Restore this archived card before using it.');next=M.archive(next,item.id,false);}
-  if(!item){next=M.saveItem(next,{kind:TYPES[card.type].kind,title:card.title,text:card.text,origin:{type:'library',id:card.id,label:card.source,version:'1'}},{id});item=findSaved(next,card);}
+  if(!item){next=M.saveItem(next,{kind:ALL_TYPES[card.type].kind,title:card.title,text:card.text,origin:{type:'library',id:card.id,label:card.source,version:'1'}},{id});item=findSaved(next,card);}
   // A return to the same focus must never silently reset days or resume a paused focus.
   if(practice&&next.focus?.itemId!==item.id)next=M.startFocus(next,item.id,days,today,replace);
   return next;
  }
- return{TYPES,build,findSaved,saveCard};
+ return{TYPES,ALL_TYPES,SOURCES,THEMES,build,findSaved,saveCard};
 });

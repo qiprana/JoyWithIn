@@ -6,10 +6,10 @@ require('../nourish-data.js');require('../gita-collection.js');require('../scrip
 const records=[...window.JOY_SCRIPTURE.records,...window.SAMYAMA_ADDITIONAL_WISDOM];
 const home=fs.readFileSync(path.join(root,'wisdom.html'),'utf8');
 const guide=fs.readFileSync(path.join(root,'wisdom-learning.html'),'utf8');
-const groups=[...home.matchAll(/<section class="sy-learning-collection" id="([^"]+)"/g)].map(m=>m[1]);
+const groups=[...home.matchAll(/<a class="sy-subject-card" id="([^"]+)"/g)].map(m=>m[1]);
 assert.deepEqual(groups,['ayurveda','yoga','philosophy','inner-world']);
 assert.equal((home.match(/class="sy-learning-photo"/g)||[]).length,4);
-assert.equal([...home.matchAll(/<ul class="sy-learning-topics">([\s\S]*?)<\/ul>/g)].flatMap(m=>[...m[1].matchAll(/<li>/g)]).length,25);
+assert.equal((home.match(/class="sy-subject-card"/g)||[]).length,4);assert(!home.includes('class="sy-learning-topics"'));
 assert(home.indexOf('id="ayurveda"')<home.indexOf('id="syDailyWisdom"'));
 const links=[...home.matchAll(/href="([^"]+)"/g),...guide.matchAll(/href="([^"]+)"/g)].map(m=>m[1].replace(/&amp;/g,'&'));
 const ids=new Set([...guide.matchAll(/<section class="sy-learning-guide-panel" id="([^"]+)"/g)].map(m=>m[1]));
@@ -34,5 +34,5 @@ for(const href of links){
 assert(fs.existsSync(path.join(root,'assets/samyama-wisdom-collections.webp')));
 const deckModel=require('../samyama-wisdom-decks.js').build(records);
 for(const oldFoundation of ['ayurveda','yoga','gita','sankhya','contemporary','archetypes','gratitude'])assert(deckModel.cards('all','learning').some(c=>c.sourceHref.startsWith('reflections.html#wisdom-'+oldFoundation)),'Preserve '+oldFoundation);
-for(const topic of deckModel.topics)assert(links.includes('wisdom-decks.html#'+topic.id+'/learning'));
-console.log('PASS: 4 illustrated collections; 25 topic links; 8 learning introductions; existing teaching and practice IDs resolve.');
+for(const group of deckModel.groups)assert(links.includes('wisdom-decks.html#'+group.id+'/learning'));assert.equal(deckModel.topics.length,25);for(const type of ['affirmations','reflections','gratitude'])assert(links.includes('wisdom-decks.html#practice/'+type));
+console.log('PASS: 4 clickable illustrated subject collections; 25 nested topics and separate practice panel; 8 learning introductions; existing teaching and practice IDs resolve.');
