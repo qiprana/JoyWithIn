@@ -1,0 +1,299 @@
+/* Samyama My Journey UI preview. No network calls or access to legacy private records. */
+(function(){
+'use strict';
+const M=window.SamyamaJourney,$=id=>document.getElementById(id);
+const defs={
+ affirmation:{label:'Affirmations',one:'affirmation',about:'Words I choose to cultivate and return to.',write:'Affirmation',placeholder:'I…',empty:'Create your own affirmation or take inspiration from the wisdom library.',href:'affirmations.html#explore',link:'Explore existing affirmations'},
+ reflection:{label:'Reflections',one:'reflection',about:'Questions and insights I wish to sit with.',write:'Reflection or question',placeholder:'What am I learning about myself?',empty:'Keep a reflection question or an insight you would like to revisit.',href:'reflections.html#wisdom',link:'Explore wisdom and prompts'},
+ lesson:{label:'Life lessons',one:'life lesson',about:'What life is teaching me, in my own words.',write:'My life lesson',placeholder:'What have I come to understand?',empty:'Capture a realization or something an experience has taught you.'},
+ emotion:{label:'Emotional work',one:'emotional reflection',about:'Make space for feelings without judgment.',write:'What is present for me?',placeholder:'What am I feeling? What might I need?',empty:'Start with any feeling or experience. You choose what to keep or leave unwritten.',href:'emotions.html',link:'Explore emotional awareness'},
+ parts:{label:'Inner parts',one:'parts reflection',about:'Explore the different parts of myself with curiosity.',write:'What I notice',placeholder:'What part of me needs attention today?',empty:'Write about a part of yourself you want to understand.',href:'wisdom-topics.html#parts',link:'Learn about inner parts'},
+ body:{label:'Body awareness',one:'body observation',about:'Listen to my body with curiosity and respect.',write:'Observation',placeholder:'What am I noticing in my body today?',empty:'Note rest, energy, comfort or other sensations in your own words without scoring or judging your body.',href:'body.html',link:'Explore body awareness'},
+ routine:{label:'My routines',one:'routine',about:'Daily rhythms, yoga and practices that support me.',write:'My routine steps',placeholder:'One step per line…',empty:'Create a simple personal routine by writing one step per line. The library-based routine builder will come in the next phase.'},
+ food:{label:'Food practices',one:'food practice',about:'Notice how I nourish myself with care.',write:'My food practice or observation',placeholder:'What helps me feel nourished and present?',empty:'Record a food or mealtime practice that supports presence and nourishment.'},
+ journal:{label:'Daily journal',one:'journal entry',about:'A personal space for what arises in everyday life.',write:'My writing',placeholder:'Write what is present for you…',empty:'Take a moment to write freely. A prompt is always optional.',href:'reflections.html#journal',link:'Open earlier saved journal'},
+ gratitude:{label:'Gratitude',one:'gratitude',about:'Recognize the people and moments that nourish me.',write:'What I am grateful for',placeholder:'Today I appreciate…',empty:'Save a small moment, person or experience you appreciate.',href:'reflections.html#wisdom-gratitude',link:'Explore gratitude and prayers'},
+ goal:{label:'Goals & visions',one:'goal or vision',about:'Make space for what matters and what I wish to move toward.',write:'My goal or vision',placeholder:'What would I like to cultivate?',empty:'Write an aspiration that feels meaningful to you.'},
+ value:{label:'Values & intentions',one:'value or intention',about:'Choose what I want to bring into my everyday life.',write:'My intention or value',placeholder:'What matters to me?',empty:'Name a value or intention and how you want to live it.'}
+};
+const groups=[
+ {label:'Inner growth',icon:'flower',color:'#e9e6fb',kinds:['affirmation','reflection','lesson','emotion','parts']},
+ {label:'Nourishing myself',icon:'leaf',color:'#e3f2e5',kinds:['body','routine','food']},
+ {label:'My journal',icon:'book',color:'#e7efff',kinds:['journal','gratitude']},
+ {label:'Living with intention',icon:'star',color:'#f7edcd',kinds:['goal','value']}
+];
+const icons={
+ home:'<path d="M3 10.5 12 3l9 7.5V21H3z"/><path d="M9 21v-7h6v7"/>',
+ flower:'<circle cx="12" cy="12" r="2.3"/><path d="M12 10c-9-1-6-8-2-6 2 1 2 4 2 6m2 2c1-9 8-6 6-2-1 2-4 2-6 2m-2 2c9 1 6 8 2 6-2-1-2-4-2-6m-2-2c-1 9-8 6-6 2 1-2 4-2 6-2"/>',
+ leaf:'<path d="M20 4C8 4 3 10 5 17c7 2 13-3 15-13Z"/><path d="M4 21c4-6 8-10 13-14"/>',
+ book:'<path d="M3 4.5h7a2 2 0 0 1 2 2v15a4 4 0 0 0-4-3H3Zm18 0h-7a2 2 0 0 0-2 2v15a4 4 0 0 1 4-3h5Z"/><path d="M6 9h3m-3 4h3m6-4h3m-3 4h3"/>',
+ star:'<path d="M12 2v5m0 10v5M2 12h5m10 0h5M5 5l3.5 3.5m7 7L19 19M19 5l-3.5 3.5m-7 7L5 19"/><circle cx="12" cy="12" r="3"/>'
+};
+const prompts=[
+ 'What is present within me today?',
+ 'What helped me feel more like myself today?',
+ 'Where could I offer myself a little more kindness?',
+ 'What is one thing I appreciate today?',
+ 'What am I learning about myself?',
+ 'What matters most to me right now?'
+];
+const suggested={kind:'affirmation',title:'Growing at my own pace',text:'I can grow at my own pace.',origin:{type:'suggestion',id:'grow-at-own-pace',label:'Samyama starting affirmation',version:'1'}};
+let state=M.initial(),storageReady=true,route='overview',archived=false,query='',editing=null,focusCandidate=null,focusOperation='start',journalFocus=null,focusJournalPending=false;
+const el=(tag,cls,words)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(words!==undefined)n.textContent=words;return n;};
+const icon=name=>{const n=el('span','mj-group-icon');n.setAttribute('aria-hidden','true');n.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+icons[name]+'</svg>';return n;};
+const button=(words,cls,fn)=>{const b=el('button',cls,words);b.type='button';b.addEventListener('click',fn);return b;};
+const link=(words,href,cls)=>{const a=el('a',cls,words);a.href=href;return a;};
+const option=(value,words)=>new Option(words,value);
+const typeLabel=item=>defs[item.kind]?.label||'My entry';
+const prettyDate=value=>{const date=new Date(/^\d{4}-\d{2}-\d{2}$/.test(value||'')?value+'T12:00:00':value);return Number.isNaN(date.getTime())?'':date.toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'});};
+const id=()=>globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
+function announce(message){$('notice').textContent=message;}
+function read(){try{state=M.read(localStorage);storageReady=true;}catch(e){storageReady=false;announce('Your preview data could not be read. Existing data has not been changed.');}}
+function write(fn,status=$('notice')){
+ try{
+  if(!storageReady)throw Error('Storage is unavailable. Your existing data has not been changed.');
+  state=M.transact(localStorage,fn);return true;
+ }catch(e){status.textContent=e?.message||'Could not save. Keep your writing and try again.';return false;}
+}
+function current(){return M.focusInfo(state);}
+function openRoute(kind){
+ const next=kind==='overview'?'#overview':'#'+kind;
+ if(location.hash===next)render();
+ else location.hash=next;
+}
+function renderNav(){
+ const nav=$('sectionNav');nav.replaceChildren();
+ const top=el('div','mj-nav-group'),overview=link('Overview','#overview','mj-nav-link');
+ overview.prepend(icon('home'));overview.classList.add('mj-nav-overview');if(route==='overview')overview.setAttribute('aria-current','page');top.append(overview);nav.append(top);
+ for(const g of groups){
+  const wrap=el('div','mj-nav-group');wrap.append(el('p','mj-nav-label',g.label));
+  for(const kind of g.kinds){
+   const a=link(defs[kind].label,'#'+kind,'mj-nav-link');
+   if(kind===route)a.setAttribute('aria-current','page');
+   const count=state.items.filter(x=>x.kind===kind&&!x.archived).length;
+   if(count)a.append(el('span','mj-count',String(count)));
+   wrap.append(a);
+  }
+  nav.append(wrap);
+ }
+}
+function focusCard(){
+ const area=$('focusCard'),f=current();area.replaceChildren();
+ const head=el('div','mj-card-head');const h=el('h2','', 'My current focus');h.id='focusHeading';head.append(h);
+ if(f){
+  const meta=el('div','mj-focus-meta');
+  meta.append(el('span','mj-chip',f.focus.status==='paused'?'Paused':f.complete?'Check in · planned period complete':f.focus.days?'Day '+f.day+' of '+f.focus.days:'At my own pace'));
+  head.append(meta);
+ }else head.append(el('span','mj-label','A place to begin'));
+ area.append(head);
+ const body=el('div','mj-focus-body');
+ if(!f){
+  body.append(el('p','mj-label','An affirmation to explore'),el('p','mj-focus-quote',suggested.text),el('p','mj-focus-description','Stay with one thought for as long as it feels meaningful.'));
+  area.append(body);
+  const actions=el('div','mj-actions');actions.append(button('Choose this affirmation','mj-btn mj-light',chooseSuggestion),button('Create my own','mj-focus-link',()=>openEditor('affirmation')));area.append(actions);
+ }else{
+  body.append(el('p','mj-label',f.item.title||typeLabel(f.item)));
+  const words=el('p','mj-focus-quote'+(f.item.text.length>180?' mj-long':''),f.item.text);
+  body.append(words,el('p','mj-focus-description',f.complete?'Keep working with this focus, extend it, or integrate it into your journey.':f.focus.status==='paused'?'Take your time. Resume whenever you are ready.':'Return to these words and notice what they mean to you today.'));
+  area.append(body);
+  const actions=el('div','mj-actions');
+  actions.append(button(f.focus.status==='paused'?'Resume focus':'▶ Practise','mj-btn mj-light',()=>f.focus.status==='paused'?handleFocus('resume'):play(f.item)),button('Reflect in my journal','mj-focus-link',()=>linkJournal(f.item)));area.append(actions);
+  const details=el('details','mj-focus-actions');details.append(el('summary','', 'Manage focus'));const tools=el('div','mj-actions');
+  if(f.focus.status==='active')tools.append(button('Pause','',()=>handleFocus('pause')));
+  tools.append(button('Extend','',()=>openFocus(f.item,'extend')),button('Integrate','',()=>handleFocus('integrate')),button('Stop practising','',()=>handleFocus('stop')));
+  details.append(tools);area.append(details);
+ }
+}
+function collectionShortcuts(){
+ const root=$('collectionShortcuts');root.replaceChildren();
+ for(const g of groups){
+  const card=el('div','mj-group-card');card.style.setProperty('--group-color',g.color);
+  const header=el('div','mj-group-head');header.append(icon(g.icon),el('h3','',g.label));card.append(header);
+  const list=el('div','mj-group-links');
+  for(const kind of g.kinds){
+   const a=link(defs[kind].label,'#'+kind,'');
+   const n=state.items.filter(x=>x.kind===kind&&!x.archived).length;
+   a.append(el('span','',n?String(n):'↗'));list.append(a);
+  }
+  card.append(list);root.append(card);
+ }
+}
+function recent(){
+ const root=$('recentItems');root.replaceChildren();
+ const latest=state.items.filter(x=>!x.archived).sort((a,b)=>b.updatedAt.localeCompare(a.updatedAt)).slice(0,4);
+ if(!latest.length){root.append(el('p','mj-empty','Your own affirmations, insights and practices will appear here as your journey unfolds.'));return;}
+ for(const item of latest){
+  const row=el('div','mj-recent-row'),label=el('div');
+  label.append(el('strong','',M.displayTitle(item)),el('p','',typeLabel(item)+' · '+prettyDate(item.updatedAt)));
+  const action=link('Open ↗','#'+item.kind,'mj-text-link');action.addEventListener('click',()=>{query='';archived=false;});
+  row.append(label,action);root.append(row);
+ }
+}
+function play(item){
+ const items=item.kind==='routine'?M.routineSteps(item).map((step,index)=>({id:item.id+'-'+index,title:M.displayTitle(item),text:step})):
+ [{id:item.id,title:item.title||typeLabel(item),text:item.text,source:item.origin?.label||''}];
+ window.SamyamaPlayer?.open({items,title:item.kind==='routine'?'My routine':'My contemplative practice',autoplay:true});
+}
+function chooseSuggestion(){
+ const existing=state.items.find(x=>x.kind==='affirmation'&&x.origin?.id===suggested.origin.id);
+ if(existing){
+  if(existing.archived){announce('This affirmation is archived. Restore it from your affirmations first.');openRoute('affirmation');archived=true;renderCollection();}
+  else openFocus(existing);
+  return;
+ }
+ const candidateId=id();
+ if(!write(s=>M.saveItem(s,suggested,{id:candidateId}))){return;}
+ render();openFocus(state.items.find(x=>x.id===candidateId));
+}
+function linkJournal(item){
+ journalFocus={id:item.id,title:M.displayTitle(item)};focusJournalPending=true;openRoute('overview');
+}
+function drawJournalLink(){
+ const label=$('linkedFocus');label.replaceChildren();label.hidden=!journalFocus;
+ if(journalFocus){label.append(document.createTextNode('Reflecting on: '+journalFocus.title+' '),button('Unlink','mj-text-btn',()=>{journalFocus=null;drawJournalLink();}));}
+}
+function itemCard(item){
+ const card=el('article','mj-entry'),head=el('div','mj-entry-header'),left=el('div'),title=el('h3','',M.displayTitle(item));
+ left.append(title);
+ const meta=[prettyDate(item.date||item.updatedAt)];
+ if(item.origin?.label)meta.push(item.origin.label);
+ if(item.kind==='journal'&&item.focusTitle)meta.push('Focus: '+item.focusTitle);
+ left.append(el('p','mj-entry-meta',meta.filter(Boolean).join(' · ')));
+ head.append(left);
+ if(state.focus?.itemId===item.id)head.append(el('span','mj-badge',state.focus.status==='paused'?'Paused focus':'Current focus'));
+ else if(item.integrated)head.append(el('span','mj-badge mj-integrated','Integrated'));
+ card.append(head);
+ if(item.kind==='journal'&&item.prompt)card.append(el('p','mj-entry-meta','Prompt: '+item.prompt));
+ if(item.kind==='routine'){
+  const list=el('ol','');
+  for(const step of M.routineSteps(item))list.append(el('li','',step));
+  card.append(list);
+ }else if(item.title||item.text!==M.displayTitle(item))card.append(el('p','mj-entry-text',item.text));
+ const actions=el('div','mj-actions');
+ if(!item.archived){
+  if(M.FOCUSABLE.includes(item.kind)){
+   if(state.focus?.itemId===item.id)actions.append(button('Reflect','mj-btn mj-primary',()=>linkJournal(item)));
+   else actions.append(button('Choose as focus','mj-btn mj-primary',()=>openFocus(item)));
+   actions.append(button('▶ Play','mj-btn mj-secondary',()=>play(item)));
+  }else if(item.kind==='routine')actions.append(button('▶ Begin routine','mj-btn mj-primary',()=>play(item)));
+  actions.append(button('Edit','mj-btn mj-plain',()=>openEditor(item.kind,item)));
+  actions.append(button('Archive','mj-btn mj-plain',()=>changeArchive(item,true)));
+ }else actions.append(button('Restore','mj-btn mj-secondary',()=>changeArchive(item,false)));
+ actions.append(button('Delete','mj-btn mj-plain',()=>removeItem(item)));
+ card.append(actions);return card;
+}
+function changeArchive(item,value){
+ if(value&&state.focus?.itemId===item.id&&!confirm('Archive this entry and stop using it as your current focus?'))return;
+ if(write(s=>M.archive(s,item.id,value))){announce(value?'Entry archived.':'Entry restored.');render();}
+}
+function removeItem(item){
+ if(!confirm('Delete this personal entry? This cannot be undone.'))return;
+ if(write(s=>M.remove(s,item.id))){announce('Entry deleted.');render();}
+}
+function renderCollection(){
+ if(route==='overview')return;
+ const def=defs[route],root=$('itemList');root.replaceChildren();$('showSaved').setAttribute('aria-pressed',String(!archived));$('showArchived').setAttribute('aria-pressed',String(archived));
+ let items=state.items.filter(x=>x.kind===route&&Boolean(x.archived)===archived);
+ if(query)items=items.filter(x=>(x.title+' '+x.text+' '+(x.prompt||'')).toLowerCase().includes(query.toLowerCase()));
+ items.sort((a,b)=>b.updatedAt.localeCompare(a.updatedAt));
+ if(!items.length){
+  const empty=el('div','mj-large-empty mj-empty');
+  empty.append(el('h3','',query?'No matching entries':archived?'Nothing archived':'Make this space yours'),el('p','',query?'Try another search.':archived?'Archived entries can be restored whenever you wish.':def.empty));
+  if(!query&&!archived){const actions=el('div','mj-actions');actions.append(button('Create '+article(def.one),'mj-btn mj-primary',()=>openEditor(route)));if(def.href)actions.append(link(def.link+' ↗',def.href,'mj-text-link'));empty.append(actions);}
+  root.append(empty);
+ }else for(const item of items)root.append(itemCard(item));
+ $('existingLinks').replaceChildren();
+ if(def.href){$('existingLinks').append(document.createTextNode('Existing resources: '),link(def.link+' ↗',def.href,''));}
+}
+function article(word){return (/^[aeiou]/i.test(word)?'an ':'a ')+word;}
+function render(){
+ renderNav();
+ $('overview').hidden=route!=='overview';$('collection').hidden=route==='overview';
+ if(route==='journal')$('collection').prepend($('quickJournal'));else if($('quickJournal').parentNode!==document.querySelector('.mj-overview-grid'))document.querySelector('.mj-overview-grid').append($('quickJournal'));
+ $('pageTitle').textContent=route==='overview'?'My Journey':defs[route].label;
+ $('pageDescription').textContent=route==='overview'?'A space to cultivate, reflect and grow at your own pace.':defs[route].about;
+ $('sectionContext').hidden=route==='overview';$('sectionContext').replaceChildren(link('My Journey ↗','#overview','mj-text-link'));
+ $('addItem').textContent=route==='overview'?'+ Create':route==='journal'?'+ Write':'+ New '+defs[route].one;
+ if(route==='overview'){focusCard();collectionShortcuts();recent();drawJournalLink();}else{renderCollection();if(route==='journal')drawJournalLink();}
+ if(focusJournalPending&&(route==='overview'||route==='journal')){focusJournalPending=false;requestAnimationFrame(()=>{$('journalText').focus();$('quickJournal').scrollIntoView({behavior:'smooth',block:'nearest'});});}
+}
+function onRoute(){
+ const key=decodeURIComponent(location.hash.slice(1));route=defs[key]?key:'overview';archived=false;query='';$('searchItems').value='';announce('');render();
+}
+function updateEditorKind(){
+ const kind=$('itemKind').value,def=defs[kind];
+ if(!editing)$('itemDialogTitle').textContent='Create '+article(def.one);
+ $('itemTextLabel').textContent=def.write;$('itemText').placeholder=def.placeholder;
+ $('routineTypeField').hidden=kind!=='routine';$('itemHint').textContent=kind==='routine'?'Write each practice on a new line. You can play the steps in order.':kind==='journal'?'Your entry is saved only when you choose Save.':'';
+ $('saveAndFocus').hidden=!M.FOCUSABLE.includes(kind)||Boolean(editing);
+}
+function openEditor(kind='affirmation',item=null){
+ editing=item;
+ $('itemForm').reset();$('itemStatus').textContent='';
+ $('itemDialogTitle').textContent=item?'Edit '+defs[item.kind].one:'Create '+article(defs[kind].one);
+ $('itemKind').disabled=Boolean(item);$('itemKind').value=item?.kind||kind;
+ $('itemTitle').value=item?.title||'';$('itemText').value=item?.text||'';$('routineType').value=item?.routineType||'dinacarya';
+ updateEditorKind();$('itemDialog').showModal();$('itemText').focus();
+}
+function openFocus(item,operation='start'){
+ focusCandidate=item;focusOperation=operation;
+ $('focusDialogTitle').textContent=operation==='extend'?'Extend my focus':'Choose a focus';
+ $('focusPreview').textContent=item.text;
+ $('focusDuration').value='7';
+ $('startFocus').textContent=operation==='extend'?'Extend practice':'Start practising';
+ $('focusExplanation').textContent=operation==='extend'?'Add time to your current focus, or keep it open-ended.':current()&&current().item.id!==item.id?'This will replace your current focus. Previous entries and observations remain saved.':'This is your own practice, not a requirement or a streak.';
+ $('focusStatus').textContent='';$('focusDialog').showModal();
+}
+function handleFocus(action){
+ if(action==='integrate'&&!confirm('Keep this entry as integrated and end the current focus?'))return;
+ if(action==='stop'&&!confirm('Stop practising this focus? The entry and your journal stay saved.'))return;
+ if(write(s=>M.manageFocus(s,action))){announce({pause:'Focus paused.',resume:'Focus resumed.',integrate:'Focus integrated.',stop:'Focus saved for later.'}[action]);render();}
+}
+function saveQuickJournal(e){
+ e.preventDefault();const text=$('journalText').value.trim();
+ if(!text){$('journalStatus').textContent='Write a few words before saving.';$('journalText').focus();return;}
+ const prompt=$('journalPrompt').value;
+ const input={kind:'journal',title:'',text,prompt,focusId:journalFocus?.id||'',focusTitle:journalFocus?.title||'',date:M.dateKey()};
+ if(write(s=>M.saveItem(s,input,{id:id()}),$('journalStatus'))){$('journalText').value='';journalFocus=null;$('journalStatus').textContent='Saved on this device.';render();}
+}
+function init(){
+ for(const [key,def] of Object.entries(defs))$('itemKind').append(option(key,def.label));
+ $('journalPrompt').append(option('','No prompt — free-flow writing'));
+ for(const p of prompts)$('journalPrompt').append(option(p,p));
+ $('journalPrompt').value=prompts[0];$('journalDate').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
+ $('addItem').addEventListener('click',()=>{if(route==='journal'){$('journalText').focus();$('quickJournal').scrollIntoView({behavior:'smooth',block:'nearest'});}else openEditor(route==='overview'?'affirmation':route);});
+ $('itemKind').addEventListener('change',updateEditorKind);
+ $('itemForm').addEventListener('submit',e=>{
+  e.preventDefault();const kind=$('itemKind').value,input={id:editing?.id,kind,title:$('itemTitle').value,text:$('itemText').value,routineType:$('routineType').value};
+  if(kind==='journal'&&!editing)input.date=M.dateKey();
+  const itemId=editing?.id||id();
+  if(!write(s=>M.saveItem(s,input,{id:itemId}),$('itemStatus')))return;
+  $('itemDialog').close();announce('Saved to My Journey.');archived=false;query='';$('searchItems').value='';render();
+  if(e.submitter?.value==='focus'){openFocus(state.items.find(x=>x.id===itemId));}
+  else if(route!=='overview'&&route!==kind)openRoute(kind);
+ });
+ $('focusForm').addEventListener('submit',e=>{
+  e.preventDefault();const days=Number($('focusDuration').value);
+  if(!write(s=>focusOperation==='extend'?M.manageFocus(s,'extend',M.dateKey(),days):M.startFocus(s,focusCandidate.id,days,M.dateKey(),true),$('focusStatus')))return;
+  $('focusDialog').close();openRoute('overview');render();announce(focusOperation==='extend'?'Focus extended.':'Your focus is ready.');
+ });
+ document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>$(b.dataset.close).close()));
+ $('quickJournalForm').addEventListener('submit',saveQuickJournal);
+ $('releaseJournal').addEventListener('click',()=>{
+  if(!$('journalText').value.trim())return;
+  if(!confirm('Release this unsaved writing? Previously saved entries will stay in your journal.'))return;
+  $('journalText').value='';journalFocus=null;drawJournalLink();$('journalStatus').textContent='Released without saving.';
+ });
+ $('showSaved').addEventListener('click',()=>{archived=false;renderCollection();});
+ $('showArchived').addEventListener('click',()=>{archived=true;renderCollection();});
+ $('searchItems').addEventListener('input',e=>{query=e.target.value;renderCollection();});
+ $('exportJourney').addEventListener('click',()=>{
+  if(!storageReady){announce('Preview data is not readable. Export cancelled.');return;}
+  const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob),a=el('a');a.href=url;a.download='samyama-journey-preview.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+ });
+ window.addEventListener('hashchange',onRoute);
+ window.addEventListener('storage',e=>{if(e.key===M.KEY){read();render();}});
+ read();onRoute();if(!storageReady)announce('Your preview data could not be read. Existing data has not been changed.');
+}
+init();
+})();
