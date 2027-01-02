@@ -20,7 +20,7 @@ const server=http.createServer((req,res)=>{
   await page.goto(url);
   await page.getByRole('heading',{name:'My Journey',exact:true}).waitFor();
   assert(!(await page.getByRole('heading',{name:'My current focus'}).isVisible()));
-  assert(await page.getByRole('link',{name:'Open Today →'}).isVisible());
+  assert(await page.getByRole('link',{name:'Open My Practice →'}).isVisible());
   assert.equal(await page.locator('#collectionShortcuts .mj-group-card').count(),4);
   assert.equal(await page.locator('#collectionShortcuts .mj-group-links a').count(),18);
   assert.equal(await page.locator('#collectionShortcuts .mj-group-about').count(),4);
@@ -31,8 +31,8 @@ const server=http.createServer((req,res)=>{
   assert(await page.getByText('Purpose, direction & the life I envision',{exact:true}).isVisible());
 
   if(process.env.SCREENSHOT_DIR)await page.screenshot({path:path.join(process.env.SCREENSHOT_DIR,'journey-desktop.png'),fullPage:true});
-  await page.getByRole('link',{name:'Today',exact:true}).click();
-  await page.getByRole('heading',{name:'Today',exact:true}).waitFor();
+  await page.getByRole('link',{name:'My Practice',exact:true}).click();
+  await page.getByRole('heading',{name:'My Practice',exact:true}).waitFor();
   await page.getByRole('button',{name:'Choose this affirmation'}).click();
   await page.getByRole('button',{name:'Start practising'}).click();
   assert(await page.getByText('Day 1 of 7',{exact:true}).isVisible());
@@ -86,7 +86,7 @@ const server=http.createServer((req,res)=>{
   await page.getByRole('button',{name:'Cancel',exact:true}).click();
   await page.locator('#sectionNav').getByRole('link',{name:'Overview',exact:true}).click();
   await page.getByRole('heading',{name:'My Journey',exact:true}).waitFor();
-  await page.getByRole('link',{name:'Today',exact:true}).click();
+  await page.getByRole('link',{name:'My Practice',exact:true}).click();
   assert(await page.getByText('Morning practice',{exact:true}).isVisible());
   await page.getByText('Manage focus',{exact:true}).click();
   await page.getByRole('button',{name:'Pause',exact:true}).click();
@@ -96,7 +96,7 @@ const server=http.createServer((req,res)=>{
   const mobile=await browser.newContext({viewport:{width:390,height:844},isMobile:true,deviceScaleFactor:1,hasTouch:true});
   const phone=await mobile.newPage();phone.on('pageerror',e=>errors.push(e.message));await phone.goto(url);
   assert(await phone.getByRole('heading',{name:'My Journey',exact:true}).isVisible());
-  assert(await phone.getByRole('link',{name:'Open Today →'}).isVisible());
+  assert(await phone.getByRole('link',{name:'Open My Practice →'}).isVisible());
   assert.equal(await phone.locator('#collectionShortcuts .mj-group-links a').count(),18);
   assert(await phone.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1));
   await phone.locator('#collectionShortcuts').getByRole('link',{name:'My affirmations'}).click();

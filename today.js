@@ -1,12 +1,13 @@
 (function(){
 'use strict';
-const M=window.SamyamaJourney,T=window.SamyamaToday,$=id=>document.getElementById(id);
-let state=M.initial(),ready=true,linked=null,operation='choose',lastFocusId=null;
+const M=window.SamyamaJourney,T=window.SamyamaToday,P=window.SamyamaPractice,D=window.SamyamaWisdomDecks,$=id=>document.getElementById(id);
+const catalog=D.build([...(window.JOY_SCRIPTURE?.records||[]),...(window.SAMYAMA_ADDITIONAL_WISDOM||[])]);
+let state=M.initial(),ready=true,linked=null,operation='choose',lastFocusId=null,areaEditing=null,areaDraft=[],checkinKind='emotion',feeling='';
 const el=(tag,cls,words)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(words!==undefined)n.textContent=words;return n;};
 const button=(words,cls,fn)=>{const b=el('button',cls,words);b.type='button';b.addEventListener('click',fn);return b;};
 const anchor=(words,href,cls)=>{const a=el('a',cls,words);a.href=href;return a;};
 const newId=()=>globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
-const types={affirmation:'Affirmation',reflection:'Reflection',lesson:'Life lesson',gratitude:'Gratitude',enquiry:'Guided enquiry',insight:'Personal insight',goal:'Goal',vision:'Vision',intention:'Intention',value:'Value'};
+const types={affirmation:'Affirmation',reflection:'Reflection',lesson:'Life lesson',gratitude:'Gratitude',routine:'Routine',enquiry:'Guided enquiry',insight:'Personal insight',goal:'Goal',vision:'Vision',intention:'Intention',value:'Value'};
 const routineTypes={dinacarya:'Dinacaryā',yoga:'Yoga',seasonal:'Seasonal practice',centering:'Centering',other:'Personal routine'};
 const view=()=>T.view(state);
 function read(){try{state=M.read(localStorage);ready=true;}catch(e){ready=false;$('todayNotice').textContent='Your Journey data could not be read. Existing data has not been changed.';}}
@@ -42,7 +43,7 @@ function focusCard(){
  root.append(head);
  const body=el('div','mj-focus-body'),actions=el('div','mj-actions');
  if(!f){
-  const candidate=v.choices.find(i=>!i.integrated)||(v.suggestionItem&&!v.suggestionItem.archived?v.suggestionItem:null);
+  const candidate=P.pinnedItems(state).find(i=>M.FOCUSABLE.includes(i.kind)&&!i.integrated)||v.choices.find(i=>!i.integrated)||(v.suggestionItem&&!v.suggestionItem.archived?v.suggestionItem:null);
   const item=candidate||T.suggestion;
   body.append(el('p','mj-label',candidate?'From My Journey · '+(types[item.kind]||'Personal focus'):'An affirmation to explore'));
   body.append(el('p','mj-focus-quote'+(item.text.length>180?' mj-long':''),item.text),el('p','mj-focus-description','Choose one thought to return to for a few days, as long as it feels meaningful.'));
@@ -58,6 +59,8 @@ function focusCard(){
   body.append(el('p','mj-focus-description',f.focus.status==='paused'?'Take your time. Resume whenever you are ready.':f.complete?'Return to this focus, extend it, or integrate it into your journey.':'Return to this thought and notice what it means to you today.'));
   actions.append(button(f.focus.status==='paused'?'Resume focus':'▶ Practise','mj-btn mj-light',()=>f.focus.status==='paused'?manage('resume'):play(item)),button('Reflect in my journal','mj-focus-link',()=>linkJournal(item)));
  }
+ const ornament=el('div','sy-invite-ornament','ॐ');ornament.setAttribute('aria-hidden','true');body.prepend(ornament);
+ const quote=body.querySelector('.mj-focus-quote');const frame=el('div','td-focus-frame');quote.replaceWith(frame);frame.append(quote);
  root.append(body,actions);
  if(f){const details=el('details','mj-focus-actions td-focus-actions');details.append(el('summary','','Manage focus'));const tools=el('div','mj-actions');if(f.focus.status==='active')tools.append(button('Pause','',()=>manage('pause')));
   tools.append(button('Extend','',()=>openFocus(f.item.id,'extend')),button('Integrate','',()=>manage('integrate')),button('Stop practising','',()=>manage('stop')),button('Change focus','',()=>openFocus('')));details.append(tools);root.append(details);
@@ -81,18 +84,108 @@ function previewChoice(){
  $('todayFocusPreview').textContent=item?.text||'Choose an available focus.';
 }
 function routines(){
- const items=view().routines,root=$('todayRoutineList');root.replaceChildren();$('todayRoutines').hidden=!items.length;
+ const items=view().routines.filter(i=>!P.preferences(state).pinned.includes(i.id)),root=$('todayRoutineList');root.replaceChildren();$('todayRoutines').hidden=!items.length;
  for(const item of items.slice(0,3)){
   const card=el('article','td-routine');card.append(el('p','td-routine-kind',routineTypes[item.routineType]||'Personal routine'),el('h3','',M.displayTitle(item)),el('p','',M.routineSteps(item).length+' '+(M.routineSteps(item).length===1?'practice':'practices')));
   const row=el('div','mj-actions');row.append(button('▶ Begin routine','mj-btn mj-secondary',()=>play(item)));card.append(row);root.append(card);
  }
+}
+function renderAreas(){
+ const prefs=P.preferences(state),editing=areaEditing===null?!prefs.areas.length:areaEditing;
+ $('areaEditor').hidden=!editing;$('areaSummary').hidden=editing;$('editAreas').hidden=editing;
+ $('practiceAreasTitle').textContent=editing?'What would you like to work on?':'My areas of focus';
+ $('practiceAreasHint').textContent=editing?'Choose one or two areas. You can change them whenever you like.':prefs.areas.length?'Your suggestions are shaped by these areas.':'Choose areas whenever you are ready.';
+ const summary=$('areaSummary');summary.replaceChildren();
+ for(const area of P.areas.filter(a=>prefs.areas.includes(a.id))){const chip=el('span','td-area-chip '+area.tone,area.title);summary.append(chip);}
+ if(!prefs.areas.length)summary.append(el('span','td-summary-neutral','Exploring at my own pace'));
+ if(editing){
+  const choices=$('areaChoices');choices.replaceChildren();
+  for(const area of P.areas){
+   const selected=areaDraft.includes(area.id),card=button('','td-area '+area.tone,()=>{
+    if(!selected&&areaDraft.length===2){$('areaSelectionStatus').textContent='Choose up to two areas. Deselect one to choose another.';return;}
+    areaDraft=selected?areaDraft.filter(id=>id!==area.id):[...areaDraft,area.id];renderAreas();
+    // Restore focus after rebuilding the group for keyboard users.
+    document.getElementById('area-'+area.id)?.focus({preventScroll:true});
+   });
+   card.id='area-'+area.id;card.setAttribute('aria-pressed',String(selected));card.disabled=!ready;
+   const top=el('span','td-area-top');const icon=el('span','td-area-symbol',area.symbol);icon.setAttribute('aria-hidden','true');const mark=el('span','td-area-check',selected?'✓':'');mark.setAttribute('aria-hidden','true');top.append(icon,mark);
+   card.append(top,el('strong','',area.title),el('small','',area.description));choices.append(card);
+  }
+  $('areaSelectionStatus').textContent=areaDraft.length?areaDraft.length+' of 2 areas selected':'Choose up to two areas.';
+  $('saveAreas').disabled=!ready||!areaDraft.length&&!prefs.areas.length;
+  $('cancelAreas').textContent=prefs.areas.length?'Cancel':'Explore without choosing';
+ }
+}
+function addPractice(suggestion){
+ const saved=P.findSaved(state,suggestion);
+ if(saved?.archived&&!confirm('Restore this saved entry and add it to My Practice?'))return;
+ if(write(s=>P.addSuggestion(s,suggestion,{id:newId(),restore:!!saved?.archived}))){
+  $('todayNotice').textContent='Added “'+suggestion.title+'” to My Practice and My Journey.';render();
+  // Keep the current position and offer a clear confirmation at the clicked card.
+  document.getElementById('suggestion-'+suggestion.id)?.focus({preventScroll:true});
+ }
+}
+function renderSuggestions(){
+ const {areas,pinned}=P.preferences(state),suggestions=P.getSuggestions(catalog,areas),root=$('practiceSuggestions');root.replaceChildren();
+ $('suggestionIntro').textContent=areas.length?'Choose what resonates. Adding a suggestion does not change your current focus.':'A few invitations to begin with. Choose areas above for personal suggestions.';
+ for(const suggestion of suggestions){
+  const current=P.findSaved(state,suggestion),isPinned=current&&!current.archived&&pinned.includes(current.id),isFocus=current&&!current.archived&&state.focus?.itemId===current.id;
+  const card=el('article','td-practice-card td-suggestion-card');card.id='suggestion-'+suggestion.id;card.tabIndex=-1;
+  const type=suggestion.type==='routine'?routineTypes[suggestion.item.routineType]:D.ALL_TYPES[suggestion.type].label;
+  const ornament=el('span','td-card-ornament',suggestion.type==='routine'?'◌':suggestion.type==='reflections'?'◇':suggestion.type==='gratitude'?'✿':suggestion.type==='learning'?'✧':'ॐ');ornament.setAttribute('aria-hidden','true');
+  const meta=el('div','td-practice-meta'),top=el('div','td-practice-top');meta.append(el('span','td-practice-type',type));if(suggestion.area)meta.append(el('span','td-practice-area',P.areas.find(a=>a.id===suggestion.area).title));
+  top.append(ornament,meta);card.append(top,el('h3','',suggestion.title));
+  const words=suggestion.type==='routine'?suggestion.text.split('\n')[0]+' '+suggestion.text.split('\n')[1]:suggestion.text;
+  const frame=el('div','td-practice-words');frame.append(el('p','',words));card.append(frame,el('p','td-practice-source',suggestion.source));
+  const actions=el('div','td-card-actions');
+  if(isFocus)actions.append(anchor('Current focus ↑','#todayFocus','td-on-dashboard'));
+  else if(isPinned)actions.append(anchor('✓ On my dashboard','#mySelectedPractices','td-on-dashboard'));
+  else{const add=button(current?.archived?'Restore & add':'+ Add to My Practice','mj-btn mj-secondary',()=>addPractice(suggestion));add.disabled=!ready;actions.append(add);}
+  card.append(actions);root.append(card);
+ }
+}
+function renderSelected(){
+ const items=P.pinnedItems(state),root=$('selectedPracticeList');root.replaceChildren();
+ $('selectedEmpty').hidden=items.length>0;
+ for(const item of items){
+  const active=state.focus?.itemId===item.id,card=el('article','td-practice-card td-selected-card');
+  const top=el('div','td-practice-top');const type=el('span','td-practice-type',item.kind==='routine'?(routineTypes[item.routineType]||'Routine'):(types[item.kind]||'Practice'));top.append(type);
+  if(active)top.append(el('span','td-focus-badge','Current focus'));
+  card.append(top,el('h3','',M.displayTitle(item)));
+  const frame=el('div','td-practice-words');frame.append(el('p','',item.kind==='routine'?M.routineSteps(item).length+' steps · '+M.routineSteps(item)[0]:item.text));card.append(frame);
+  if(item.origin?.label)card.append(el('p','td-practice-source',item.origin.label));
+  const actions=el('div','td-card-actions');actions.append(button('▶ Practise','mj-btn mj-primary',()=>play(item)));
+  if(M.FOCUSABLE.includes(item.kind)&&!active)actions.append(button('Make my focus','mj-btn mj-secondary',()=>openFocus(item.id)));
+  card.append(actions);
+  const bottom=el('div','td-selected-footer');bottom.append(anchor('View in My Journey','my-journey.html#'+M.routeFor(item),'mj-text-link'),button('Remove','mj-text-btn',()=>{
+   if(write(s=>P.unpin(s,item.id))){$('todayNotice').textContent='Removed from My Practice. It is still saved in My Journey.';render();}
+  }));card.append(bottom);root.append(card);
+ }
+}
+function openCheckin(kind){
+ checkinKind=kind;feeling='';$('checkinStatus').textContent='';$('checkinText').value='';
+ $('checkinTitle').textContent=kind==='emotion'?'Emotional check-in':'A moment of gratitude';
+ $('checkinPrompt').textContent=kind==='emotion'?'Pause and notice what is present. There is no need to change how you feel.':'What is one thing, however small, that you appreciate in this moment?';
+ $('checkinLabel').textContent=kind==='emotion'?'What would I like to express? (optional)':'What I appreciate';
+ $('checkinText').placeholder=kind==='emotion'?'Write what is present for you…':'I appreciate…';
+ $('emotionChoiceField').hidden=kind!=='emotion';
+ const root=$('emotionChoices');root.replaceChildren();
+ for(const word of ['Calm','Joyful','Anxious','Sad','Frustrated','Overwhelmed','Unsure','Something else']){
+  const b=button(word,'td-emotion',()=>{feeling=feeling===word?'':word;for(const choice of root.children)choice.setAttribute('aria-pressed',String(choice.textContent===feeling));});
+  b.setAttribute('aria-pressed','false');root.append(b);
+ }
+ $('checkinSave').disabled=!ready;$('checkinDialog').showModal();
+}
+function closeCheckin(){
+ if(($('checkinText').value.trim()||feeling)&&!confirm('Release this unsaved check-in?'))return;
+ $('checkinDialog').close();$('checkinText').value='';feeling='';
 }
 function render(){
  const v=view(),focusId=v.focus?.item.id||null;
  if(lastFocusId!==focusId&&!$('todayText').value.trim()){
   linked=v.focus?.item||null;$('todayPrompt').value=v.defaultPrompt;
  }
- lastFocusId=focusId;focusCard();routines();renderLinked();
+ lastFocusId=focusId;renderAreas();focusCard();renderSelected();renderSuggestions();routines();renderLinked();
  $('todayJournalCount').textContent=v.dailyJournal.length?v.dailyJournal.length+' '+(v.dailyJournal.length===1?'entry':'entries')+' saved today.':'A moment to notice what is within.';
  $('todaySave').disabled=!ready;
  const focusOption=Array.from($('todayPrompt').options).find(o=>o.value===T.focusPrompt);focusOption.disabled=!v.focus;
@@ -118,7 +211,25 @@ $('todayRelease').addEventListener('click',()=>{
  if(!confirm('Release this unsaved writing? Previously saved entries will stay in your journal.'))return;
  $('todayText').value='';$('todayJournalStatus').textContent='Released without saving.';
 });
+$('editAreas').addEventListener('click',()=>{areaDraft=P.preferences(state).areas;areaEditing=true;renderAreas();});
+$('cancelAreas').addEventListener('click',()=>{areaEditing=false;areaDraft=P.preferences(state).areas;renderAreas();});
+$('saveAreas').addEventListener('click',()=>{
+ if(write(s=>P.selectAreas(s,areaDraft))){areaEditing=false;render();$('todayNotice').textContent='Your areas are saved. Explore the suggestions below.';$('practiceSuggestionsTitle').scrollIntoView({behavior:'smooth',block:'start'});}
+});
+$('startCenter').addEventListener('click',()=>play({...P.routines.centering,id:'centering-preview'}));
+$('openJournal').addEventListener('click',()=>{$('todayJournal').scrollIntoView({behavior:'smooth',block:'start'});$('todayText').focus({preventScroll:true});});
+$('emotionalCheckin').addEventListener('click',()=>openCheckin('emotion'));
+$('openGratitude').addEventListener('click',()=>openCheckin('gratitude'));
+$('checkinClose').addEventListener('click',closeCheckin);$('checkinRelease').addEventListener('click',closeCheckin);
+$('checkinDialog').addEventListener('cancel',e=>{e.preventDefault();closeCheckin();});
+$('checkinForm').addEventListener('submit',e=>{
+ e.preventDefault();const words=$('checkinText').value.trim(),emotion=checkinKind==='emotion';
+ if(!words&&(!emotion||!feeling)){ $('checkinStatus').textContent=emotion?'Choose a feeling or write a few words.':'Write a few words of gratitude.';return;}
+ if(write(s=>M.saveItem(s,{kind:checkinKind,title:emotion?(feeling?'Feeling: '+feeling:'Emotional check-in'):'Gratitude',text:emotion&&feeling?'Feeling: '+feeling+(words?'\n'+words:''):words},{id:newId()}),$('checkinStatus'))){
+  $('checkinDialog').close();$('checkinText').value='';feeling='';$('todayNotice').textContent=emotion?'Your emotional check-in is saved in My Journey.':'Your gratitude is saved in My Journey.';render();
+ }
+});
 window.addEventListener('storage',e=>{if(e.key===M.KEY){read();render();}});
 window.addEventListener('pageshow',()=>{read();render();});
-read();if(view().focus){linked=view().focus.item;$('todayPrompt').value=T.focusPrompt;}render();
+read();areaDraft=P.preferences(state).areas;if(view().focus){linked=view().focus.item;$('todayPrompt').value=T.focusPrompt;}render();
 })();

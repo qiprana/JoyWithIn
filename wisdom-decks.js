@@ -119,8 +119,8 @@ function renderCard(){
  const saved=D.findSaved(state,card),isFocus=saved&&state.focus?.itemId===saved.id;
  $('savedCardStatus').hidden=!saved;
  $('saveTitle').textContent=isFocus?'Your current focus':saved?(saved.archived?'Archived in '+def.section:'Saved in '+def.section):'Make it part of your journey';
- $('saveDescription').textContent=isFocus?'Continue with this card in Today.':saved?(saved.archived?'Restore this card when you want to revisit it.':'Choose when to begin practising, or revisit it from My Journey.'):'Add this card to '+def.section+' and choose how long to practise.';
- $('addCard').textContent=isFocus?'Open Today →':saved?(saved.archived?'Restore card':'Practise this card'):'+ Add to My Journey';
+ $('saveDescription').textContent=isFocus?'Continue with this card in My Practice.':saved?(saved.archived?'Restore this card when you want to revisit it.':'Choose when to begin practising, or revisit it from My Journey.'):'Add this card to '+def.section+' and choose how long to practise.';
+ $('addCard').textContent=isFocus?'Open My Practice →':saved?(saved.archived?'Restore card':'Practise this card'):'+ Add to My Journey';
  $('addCard').disabled=!!storageIssue;if(storageIssue)$('saveNotice').textContent=storageIssue;
 }
 function openSave(card){
@@ -135,7 +135,7 @@ function openSave(card){
  const other=state.focus&&state.focus.itemId!==saved?.id;
  $('focusWarning').hidden=!other;
  if(other){const current=state.items.find(i=>i.id===state.focus.itemId);$('focusWarning').textContent='You have a current focus: '+M.displayTitle(current)+'. Starting this card replaces that focus, but keeps it in My Journey. Saving for later leaves it unchanged.';}
- $('savePractice').textContent=other?'Replace focus & practise':saved?.archived?'Restore & practise in Today':'Save & practise in Today';
+ $('savePractice').textContent=other?'Replace focus & practise':saved?.archived?'Restore & practise in My Practice':'Save & practise in My Practice';
  if(saved&&state.focus?.itemId===saved.id){
   $('durationField').hidden=true;$('savePractice').hidden=true;$('saveOnly').hidden=true;$('openToday').hidden=false;$('dialogStatus').textContent='This card is already your focus. Your practice dates will not change.';
  }

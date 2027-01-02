@@ -29,7 +29,7 @@ class HubTests(unittest.TestCase):
             if not d.n:continue # redirect pages
             with self.subTest(page=d.path.name):
                 self.assertEqual(d.n,1);self.assertEqual(d.marks,1)
-                self.assertEqual(d.nav[1:],['today.html','my-journey.html','wisdom.html','about.html']) if d.path.name in ('wisdom.html','wisdom-learning.html') else self.assertEqual(d.nav[1:6],expected)
+                self.assertEqual(d.nav[1:],['today.html','my-journey.html','wisdom.html','about.html']) if d.path.name in ('index.html','wisdom.html','wisdom-learning.html') else self.assertEqual(d.nav[1:6],expected)
                 for p in ['about.html','inspiration.html','how-to-use.html','acknowledgements.html']:self.assertIn(p,d.footer)
                 self.assertIn('samyama.css?v=20261230editorial',d.path.read_text())
     def test_new_local_links(self):
@@ -47,7 +47,7 @@ class HubTests(unittest.TestCase):
     def test_reflect_and_new_sections(self):
         for name in ('index.html','practice.html','explore.html','about.html'):
             d=Document(ROOT/name)
-            self.assertIn('reflections.html#journal', d.nav)
+            self.assertIn('today.html' if name=='index.html' else 'reflections.html#journal', d.nav)
             self.assertIn('about.html#aatmikjoy',d.hrefs)
         self.assertIn('today.html',Document(ROOT/'wisdom.html').nav)
         self.assertIn('my-journey.html',Document(ROOT/'wisdom.html').nav)
