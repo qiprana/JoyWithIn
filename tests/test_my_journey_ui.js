@@ -35,6 +35,15 @@ const server=http.createServer((req,res)=>{
   await page.getByRole('heading',{name:'My Practice',exact:true}).waitFor();
   for(const id of ['startCenter','myReflection','emotionalCheckin','openJournal','openGratitude','openRoutine'])assert(await page.locator('#'+id).isVisible(),id);
   assert(!(await page.locator('#areaEditor').isVisible()));
+  for(const [id,title] of [['openMorning','Morning connection'],['openEvening','Evening release']]){
+   await page.locator('#'+id).click();
+   assert.equal(await page.locator('#ritualTitle').innerText(),title);
+   assert.equal(await page.locator('#ritualCards article').count(),4);
+   await page.locator('#playRitual').click();
+   assert(await page.getByText('Card 1 of 4',{exact:true}).isVisible());
+   await page.getByRole('button',{name:'Close practice player'}).click();
+   await page.locator('#ritualClose').click();
+  }
   await page.locator('#myReflection').click();
   assert(await page.getByText('What expectations am I placing on myself?',{exact:true}).last().isVisible());
   await page.locator('#checkinClose').click();
@@ -110,7 +119,15 @@ const server=http.createServer((req,res)=>{
   assert(await phone.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1));
   await phone.locator('#collectionShortcuts').getByRole('link',{name:'My affirmations'}).click();
   await phone.getByRole('heading',{name:'My affirmations',exact:true}).waitFor();
-  assert(await phone.getByRole('button',{name:'+ New affirmation'}).isVisible());
+  assert(await phone.getByRole('button',{name:'+ Write my own'}).isVisible());
+  await phone.locator('#maThemes button[data-theme="evening"]').click();
+  assert.equal(await phone.locator('#maHeadingList button').count(),4);
+  await phone.locator('#maHeadingList button').nth(2).click();
+  assert(await phone.locator('#maReader').getByRole('heading',{name:'Release expectations'}).isVisible());
+  await phone.locator('#maReader').getByRole('button',{name:'+ Save to My Journey',exact:true}).click();
+  assert(await phone.locator('#itemList').getByRole('heading',{name:'Release expectations'}).isVisible());
+  await phone.locator('#maReader').getByRole('button',{name:'+ Add to My Practice',exact:true}).click();
+  assert(await phone.locator('#maReader').getByRole('button',{name:'✓ On My Practice',exact:true}).isVisible());
   assert(await phone.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1));
   await phone.locator('.mj-primary-nav').getByRole('link',{name:'My Journey',exact:true}).click();
   await phone.getByRole('heading',{name:'My Journey',exact:true}).waitFor();

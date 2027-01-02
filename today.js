@@ -19,6 +19,23 @@ function play(item){
  [{id:item.id,title:item.title||types[item.kind]||'My focus',text:item.text,source:item.origin?.label||''}];
  window.SamyamaPlayer?.open({items,title:item.kind==='routine'?'My routine':'My contemplative practice',autoplay:true});
 }
+let ritualKey='morning';
+function playRitual(cards,title){window.SamyamaPlayer?.open({items:cards,title,autoplay:true});}
+function renderRitual(){
+ const root=$('ritualCards');root.replaceChildren();
+ for(const card of catalog.ritualCards(ritualKey)){
+  const row=el('article','td-ritual-entry');row.append(el('h3','',card.title),el('p','td-ritual-words',card.text),el('p','td-practice-source',card.source));
+  const actions=el('div','mj-actions'),saved=D.findSaved(state,card);
+  actions.append(button('▶ Play','mj-btn mj-secondary',()=>playRitual([card],D.RITUALS[ritualKey].title)));
+  const add=button(saved&&!saved.archived?'✓ Saved':saved?.archived?'Restore affirmation':'+ Save to My affirmations','mj-btn mj-plain',()=>{
+   if(saved?.archived&&!confirm('Restore this affirmation to My Journey?'))return;
+   if(write(s=>D.saveCard(M,s,card,{id:newId(),restore:!!saved?.archived}),$('ritualStatus'))){render();$('ritualStatus').textContent='Saved “'+card.title+'” to My affirmations.';}
+  });add.disabled=!ready||!!(saved&&!saved.archived);actions.append(add);row.append(actions);root.append(row);
+ }
+}
+function openRitual(key){
+ ritualKey=key;const ritual=D.RITUALS[key];$('ritualTitle').textContent=ritual.title;$('ritualDescription').textContent=ritual.description;$('ritualStatus').textContent='';renderRitual();$('ritualDialog').showModal();
+}
 function manage(action){
  if(action==='integrate'&&!confirm('Keep this entry as integrated and end the current focus?'))return;
  if(action==='stop'&&!confirm('Stop practising this focus? The entry and your journal stay saved.'))return;
@@ -55,7 +72,7 @@ function focusCard(){
  actions.append(button(f?.focus.status==='paused'?'Resume focus':'▶ Practise','mj-btn mj-primary',()=>f?.focus.status==='paused'?manage('resume'):play(item)));
  if(f)actions.append(button('Reflect in my journal','mj-focus-link',()=>linkJournal(item)));
  else{const choose=button('Choose this affirmation','mj-btn mj-secondary',()=>openFocus(focusSelection(card)));choose.disabled=!ready;actions.append(choose);}
- if(!f)actions.append(anchor('Explore affirmations','wisdom-decks.html#practice/affirmations','td-focus-link'));
+ if(!f)actions.append(anchor('Explore affirmations','my-journey.html#affirmation','td-focus-link'));
  root.append(actions);
  if(f)root.append(manageTools(f));
  // Keep any other active focus available without hiding the everyday affirmation.
@@ -206,6 +223,7 @@ function closeCheckin(){
  $('checkinDialog').close();$('checkinText').value='';feeling='';
 }
 function render(){
+ if($('ritualDialog').open)renderRitual();
  const v=view(),focusId=v.focus?.item.id||null;
  if(lastFocusId!==focusId&&!$('todayText').value.trim()){
   linked=null;$('todayPrompt').value=T.prompts[0];
@@ -248,6 +266,10 @@ $('cancelAreas').addEventListener('click',()=>{areaEditing=false;areaDraft=P.pre
 $('saveAreas').addEventListener('click',()=>{
  if(write(s=>P.selectAreas(s,areaDraft))){areaEditing=false;render();$('todayNotice').textContent='Your areas are saved. Explore the suggestions below.';$('practiceSuggestionsTitle').scrollIntoView({behavior:'smooth',block:'start'});}
 });
+$('openMorning').addEventListener('click',()=>openRitual('morning'));
+$('openEvening').addEventListener('click',()=>openRitual('evening'));
+$('ritualClose').addEventListener('click',()=>$('ritualDialog').close());
+$('playRitual').addEventListener('click',()=>playRitual(catalog.ritualCards(ritualKey),D.RITUALS[ritualKey].title));
 $('startCenter').addEventListener('click',()=>play(view().routines.find(i=>i.routineType==='centering')||{...P.routines.centering,id:'centering-preview'}));
 $('openJournal').addEventListener('click',()=>{if(!$('todayText').value.trim()){linked=null;$('todayPrompt').value=T.prompts[0];renderLinked();}openJournal();});
 $('journalClose').addEventListener('click',()=>$('todayJournal').close());

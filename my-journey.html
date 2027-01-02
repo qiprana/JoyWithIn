@@ -7,11 +7,17 @@
 <meta name="theme-color" content="#fcf5ea">
 <title>My Journey · Samyama</title>
 <link rel="stylesheet" href="samyama-player.css?v=20261230editorial">
-<link rel="stylesheet" href="my-journey.css?v=3">
+<link rel="stylesheet" href="my-journey.css?v=4">
 <link rel="stylesheet" href="samyama-contemplative-card.css?v=1">
 <script src="samyama-journey-store.js?v=2" defer></script>
 <script src="samyama-player.js?v=20270101card" defer></script>
-<script src="my-journey.js?v=6" defer></script>
+<script src="gita-collection.js?v=20261216" defer></script>
+<script src="nourish-data.js?v=20261218" defer></script>
+<script src="scripture-wisdom.js?v=20261221patanjali" defer></script>
+<script src="additional-wisdom.js?v=20261222f" defer></script>
+<script src="samyama-wisdom-decks.js?v=4" defer></script>
+<script src="samyama-practice-model.js?v=2" defer></script>
+<script src="my-journey.js?v=7" defer></script>
 </head>
 <body class="mj-app">
 <a class="mj-skip" href="#main-content">Skip to content</a>
@@ -33,7 +39,7 @@
   <div class="mj-main">
     <div class="mj-pagehead">
       <div><p id="sectionContext" class="mj-context" hidden></p><h1 id="pageTitle">My Journey</h1><p id="pageDescription">A space to cultivate, reflect and grow at your own pace.</p></div>
-      <div class="mj-page-actions"><a href="today.html" class="mj-btn mj-secondary" id="continueFocus" hidden>Open My Practice →</a><a id="browseWisdomDecks" class="mj-btn mj-secondary" href="wisdom-decks.html#practice/affirmations" hidden>Browse Wisdom cards</a><button id="addItem" class="mj-btn mj-primary" type="button"><span aria-hidden="true">+</span> Create</button></div>
+      <div class="mj-page-actions"><a href="today.html" class="mj-btn mj-secondary" id="continueFocus" hidden>Open My Practice →</a><a id="browseWisdomDecks" class="mj-btn mj-secondary" href="wisdom-decks.html#practice/affirmations" hidden>Browse Wisdom cards</a><button id="maExploreShortcut" type="button" class="mj-btn mj-secondary" aria-controls="affirmationExplorer" hidden>Explore affirmations ↓</button><button id="addItem" class="mj-btn mj-primary" type="button"><span aria-hidden="true">+</span> Create</button></div>
     </div>
     <p class="mj-status" id="notice" role="status" aria-live="polite"></p>
     <section id="overview" aria-label="My Journey overview">
@@ -63,6 +69,8 @@
       </section>
     </section>
     <section id="collection" hidden aria-label="Personal collection">
+      <section id="affirmationFocus" class="ma-focus" hidden aria-label="My affirmation practice"></section>
+      <div id="affirmationCollectionHead" class="ma-section-head" hidden><div><h2>My collection</h2><p id="maCollectionCount">Affirmations I want to return to.</p></div></div>
       <div class="mj-collection-toolbar">
         <div class="mj-tabs" role="group" aria-label="Show entries">
           <button type="button" id="showSaved" aria-pressed="true">My entries</button><button type="button" id="showArchived" aria-pressed="false">Archived</button>
@@ -71,6 +79,22 @@
       </div>
       <div class="mj-collection-list" id="itemList"></div>
       <div class="mj-source-link" id="existingLinks"></div>
+      <section id="affirmationExplorer" class="ma-explorer" hidden aria-labelledby="maExplorerTitle">
+        <div class="ma-section-head"><div><h2 id="maExplorerTitle">Explore affirmations</h2><p>Find words that resonate with you, and make them part of your journey.</p></div></div>
+        <div class="ma-themes" id="maThemes" role="group" aria-label="Affirmation themes"></div>
+        <div class="ma-explorer-tools"><div><h3 id="maThemeTitle"></h3><p id="maThemeCount"></p></div><button type="button" class="mj-btn mj-secondary" id="maPlayDeck">▶ Play deck</button></div>
+        <div class="ma-deck-layout">
+          <div class="ma-heading-panel">
+            <label class="mj-search ma-wisdom-search"><span aria-hidden="true">⌕</span><span class="mj-sr">Search affirmation headings</span><input type="search" id="maSearch" placeholder="Search headings or words"></label>
+            <div id="maHeadingList" class="ma-heading-list" aria-label="Affirmation headings"></div>
+          </div>
+          <div class="ma-reader-panel">
+            <div id="maReader"></div>
+            <div class="ma-card-nav" id="maCardNav" hidden><button class="mj-btn mj-secondary" type="button" id="maPrev" aria-label="Previous affirmation">‹ Previous</button><span id="maCardPosition" aria-live="polite"></span><button class="mj-btn mj-secondary" type="button" id="maNext" aria-label="Next affirmation">Next ›</button></div>
+            <p id="maStatus" role="status" class="mj-inline-notice" aria-live="polite"></p>
+          </div>
+        </div>
+      </section>
     </section>
   </div>
 </main>

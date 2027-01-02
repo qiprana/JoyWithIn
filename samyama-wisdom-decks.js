@@ -65,11 +65,37 @@
  ['yama-niyama','Yama and niyama','In the eight-limbed path of yoga, yama concerns ethical conduct and relationships; niyama concerns personal observances. Explore how these principles appear in daily life.','I can live my values through small choices.','Which value would I like to bring into my next interaction?'],
  ['layers-of-self','The five layers of self','The traditional five-kośa framework invites exploration of physical embodiment (annamaya), vital energy (prāṇamaya), mind (manomaya), discernment (vijñānamaya) and bliss (ānandamaya).','I honor the many dimensions of my experience.','Which dimension of my experience calls for attention today?']
  ];
+ // A small shared starter deck: the same cards are available in Wisdom, My Journey and My Practice.
+ const RITUALS={
+  morning:{title:'Morning connection',description:'Begin with presence, intention and an open heart.',records:[
+   ['morning-presence','Return to myself','I begin this day with awareness, a steady mind and an open heart.','contemporary','Mind'],
+   ['morning-intention','Act with care','I choose to approach my responsibilities with sincerity, care and attention.','gita','Intellect'],
+   ['morning-trust','Let go of outcomes','I offer my best to what is mine to do, without needing to control the outcome.','gita','Wisdom'],
+   ['morning-gratitude','Welcome the day','I welcome this day with gratitude for the opportunity to learn and grow.','contemporary','Sense of self']
+  ]},
+  evening:{title:'Evening release',description:'Acknowledge the day, release what you carry and prepare to rest.',records:[
+   ['evening-effort','Honor my efforts','I have given the best I could today. I acknowledge my efforts with kindness.','contemporary','Sense of self'],
+   ['evening-duty','Honor my responsibilities','I honor the responsibilities I attended to today. What remains can wait until I am ready to return.','gita','Intellect'],
+   ['evening-expectations','Release expectations','I release my attachment to the outcomes of my actions. I allow the day to be as it was.','gita','Wisdom'],
+   ['evening-rest','Set down the day','I give myself permission to set down the burdens of this day. I make space for peace and rest.','contemporary','Mind']
+  ]}
+ };
+ const CONTEXT_THEMES=[
+  {id:'self-worth',title:'Self-worth & confidence',tone:'lilac',symbol:'✧',picks:['awareness-self-worth-1','awareness-self-kindness-1','samyama-compassion','journal-theme-ge7zr4'],themes:['self','parts','archetypes']},
+  {id:'peace',title:'Inner peace & acceptance',tone:'blue',symbol:'◌',picks:['intro-8','samyama-rain','journal-theme-8a4wjp','journal-theme-fi88g6','journal-theme-bqfzrc'],themes:['breath','emotions','mind']},
+  {id:'relationships',title:'Love & relationships',tone:'rose',symbol:'♡',picks:['journal-theme-1hegcdh','journal-theme-f1g0ep','journal-theme-1svft5','archetype-caregiver','prayer-harmony'],themes:[]},
+  {id:'purpose',title:'Purpose & clarity',tone:'mint',symbol:'◇',picks:['journal-theme-b4gllo','awareness-intellect-values-1','journal-theme-yixaai','journal-theme-xzpylt'],themes:['intellect','wisdom']},
+  {id:'body',title:'Health & wellbeing',tone:'blue',symbol:'☼',picks:['awareness-body-signals-1','intro-4','gratitude-body'],themes:['body','nature']},
+  {id:'gratitude',title:'Gratitude & connection',tone:'mint',symbol:'✿',picks:['gratitude-arrival','gratitude-world','gratitude-body','prayer-peace'],themes:['gratitude','prayer']},
+  {id:'morning',title:'Morning connection',tone:'sand',symbol:'☀'},
+  {id:'evening',title:'Evening release',tone:'lilac',symbol:'☾'}
+ ];
+ const ritualRecords=Object.values(RITUALS).flatMap(r=>r.records.map(([id,title,affirmation,foundation,dimension])=>({id,title,affirmation,foundation,dimension,topic:'daily-practice',source:foundation==='gita'?'Samyama · Inspired by the Bhagavad Gītā':'Samyama · Daily contemplation',guide:'today.html#dailyRituals'})));
  const hash=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return(h>>>0).toString(36);};
  const clean=s=>typeof s==='string'?s.trim():'';
  function build(records){
   const topics=groups.flatMap(g=>g.topics.map(([id,title,match,guide])=>({id,title,group:g.title,groupId:g.id,match,guide:guide?'wisdom-learning.html#'+guide:null})));
-  const all=[...intros.map(([topic,title,meaning,affirmation,question],i)=>({id:'intro-'+i,deckTopic:topic,title,meaning,affirmation,question,source:'Samyama · Introductory overview',guide:'wisdom-learning.html#'+topic})),...records];
+  const all=[...intros.map(([topic,title,meaning,affirmation,question],i)=>({id:'intro-'+i,deckTopic:topic,title,meaning,affirmation,question,source:'Samyama · Introductory overview',guide:'wisdom-learning.html#'+topic})),...records,...ritualRecords];
   const cardsById=new Map(),entries=all.map(r=>{
    const decks={learning:[],affirmations:[],reflections:[],gratitude:[]};
    const add=(type,body,label)=>{
@@ -96,6 +122,18 @@
   function practiceCards(type,source='all',theme='all'){
    return cards('all',type).filter(c=>(source==='all'||c.sourceGroup===source)&&(theme==='all'||(type==='gratitude'?c.practiceGroup:c.theme)===theme));
   }
+  function ritualCards(key){
+   const ritual=RITUALS[key];if(!ritual)return [];
+   return ritual.records.flatMap(([id])=>cards('all','affirmations').filter(c=>c.recordId===id));
+  }
+  function contextCards(key='all'){
+   if(key==='all')return cards('all','affirmations');
+   if(Object.hasOwn(RITUALS,key))return ritualCards(key);
+   const theme=CONTEXT_THEMES.find(t=>t.id===key),all=cards('all','affirmations');
+   if(!theme)return all;
+   const picked=theme.picks.flatMap(id=>all.filter(c=>c.recordId===id));
+   return [...new Map([...picked,...all.filter(c=>theme.themes.includes(c.theme)&&!ritualRecords.some(r=>r.id===c.recordId))].map(c=>[c.id,c])).values()];
+  }
   function groupCards(cards){
    const grouped=new Map();
    for(const card of cards){if(!grouped.has(card.title))grouped.set(card.title,{title:card.title,cards:[]});grouped.get(card.title).cards.push(card);}
@@ -120,7 +158,7 @@
    if(route.scope==='practice')return '#practice/'+route.type+'/'+(route.source||'all')+'/'+(route.theme||'all')+(route.id?'/'+route.id:'');
    return '#'+route.scope+'/'+route.type+(route.id?'/'+route.id:'');
   }
-  return{groups:groups.map(g=>({...g,topics:topics.filter(t=>t.group===g.title)})),topics,types:ALL_TYPES,cards,practiceCards,groupCards,parseRoute,routePath,byId:id=>cardsById.get(id)};
+  return{groups:groups.map(g=>({...g,topics:topics.filter(t=>t.group===g.title)})),topics,types:ALL_TYPES,cards,practiceCards,ritualCards,contextCards,groupCards,parseRoute,routePath,byId:id=>cardsById.get(id)};
 
  }
  function findSaved(state,card){return state.items.find(i=>i.kind===ALL_TYPES[card.type].kind&&i.origin?.type==='library'&&i.origin?.id===card.id);}
@@ -132,5 +170,5 @@
   if(practice&&next.focus?.itemId!==item.id)next=M.startFocus(next,item.id,days,today,replace);
   return next;
  }
- return{TYPES,ALL_TYPES,SOURCES,THEMES,build,findSaved,saveCard};
+ return{TYPES,ALL_TYPES,SOURCES,THEMES,RITUALS,CONTEXT_THEMES,build,findSaved,saveCard};
 });

@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="samyama-player.css?v=20261230editorial">
 <link rel="stylesheet" href="my-journey.css?v=3">
 <link rel="stylesheet" href="samyama-contemplative-card.css?v=1">
-<link rel="stylesheet" href="today.css?v=3">
+<link rel="stylesheet" href="today.css?v=4">
 <script src="samyama-journey-store.js?v=2" defer></script>
 <script src="samyama-today-model.js?v=1" defer></script>
 <script src="samyama-player.js?v=20270101card" defer></script>
@@ -17,9 +17,9 @@
 <script src="nourish-data.js?v=20261218" defer></script>
 <script src="scripture-wisdom.js?v=20261221patanjali" defer></script>
 <script src="additional-wisdom.js?v=20261222f" defer></script>
-<script src="samyama-wisdom-decks.js?v=3" defer></script>
+<script src="samyama-wisdom-decks.js?v=4" defer></script>
 <script src="samyama-practice-model.js?v=2" defer></script>
-<script src="today.js?v=3" defer></script>
+<script src="today.js?v=4" defer></script>
 </head>
 <body class="mj-app sy-today">
 <a class="mj-skip" href="#main-content">Skip to content</a>
@@ -33,6 +33,10 @@
  <p class="mj-status" id="todayNotice" role="status" aria-live="polite"></p>
  <section class="td-core" aria-label="My everyday practices">
   <article class="td-focus td-affirmation" id="todayFocus" aria-labelledby="todayFocusTitle"></article>
+  <div id="dailyRituals" class="td-rituals" aria-label="Morning and evening practices">
+   <button class="td-moment td-ritual-morning" type="button" id="openMorning"><span class="td-moment-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18h18M6 22h12M5 12l2 2m12-2-2 2M12 2v4m-3-3 3 3 3-3M7 18a5 5 0 0 1 10 0"/></svg></span><span class="td-moment-copy"><strong>Morning connection</strong><small>Begin with presence, intention and an open heart.</small></span><span class="td-chevron" aria-hidden="true">›</span></button>
+   <button class="td-moment td-ritual-evening" type="button" id="openEvening"><span class="td-moment-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.7 14.5A9 9 0 0 1 9.5 3.3a9 9 0 1 0 11.2 11.2ZM17 3v6m-3-3h6"/></svg></span><span class="td-moment-copy"><strong>Evening release</strong><small>Honor my efforts, let go and make space for rest.</small></span><span class="td-chevron" aria-hidden="true">›</span></button>
+  </div>
   <div class="td-moment-list">
 <button class="td-moment td-tone-blue" type="button" id="startCenter"><span class="td-moment-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h12a2.5 2.5 0 1 0-2.5-2.5M3 12h16a2.5 2.5 0 1 0-2.5-2.5M3 16h10a2.5 2.5 0 1 1-2.5 2.5"/></svg></span><span class="td-moment-copy"><strong>Center myself</strong><small>Take a few moments to return to myself.</small></span><span class="td-chevron" aria-hidden="true">›</span></button>
 <button class="td-moment td-tone-lilac" type="button" id="myReflection"><span class="td-moment-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5c4-1 6-.2 9 2 3-2.2 5-3 9-2v14c-4-1-6-.2-9 2-3-2.2-5-3-9-2zM12 7v14"/></svg></span><span class="td-moment-copy"><strong>My reflection</strong><small id="reflectionDescription">What expectations am I placing on myself?</small></span><span class="td-chevron" aria-hidden="true">›</span></button>
@@ -64,6 +68,11 @@
  <noscript><p class="mj-noscript">Enable JavaScript to see your saved focus and write in your journal. <a href="wisdom.html">Explore Wisdom &amp; Learning.</a></p></noscript>
 </main>
 <footer class="mj-footer"><span>A personal companion for conscious living and self-discovery.</span><span><a href="data-privacy.html">Data &amp; privacy</a> · <a href="index.html">Home</a></span><div class="mj-footer-preview">Your personal entries stay in this browser. <a class="mj-text-link" href="my-journey.html">Manage or export them in My Journey.</a></div></footer>
+<dialog class="mj-dialog td-ritual-dialog" id="ritualDialog" aria-labelledby="ritualTitle">
+ <div class="mj-dialog-head"><div><h2 id="ritualTitle"></h2><p id="ritualDescription" class="td-checkin-intro"></p></div><button type="button" class="mj-close" id="ritualClose" aria-label="Close daily practice">×</button></div>
+ <div class="td-ritual-tools"><button type="button" id="playRitual" class="mj-btn mj-primary">▶ Play all</button><a href="my-journey.html#affirmation" class="mj-text-link">My affirmations ↗</a></div>
+ <div id="ritualCards" class="td-ritual-cards"></div><p id="ritualStatus" class="mj-inline-notice" role="status"></p>
+</dialog>
 <dialog class="mj-dialog td-journal-dialog" id="todayJournal" aria-labelledby="todayJournalTitle">
  <div class="mj-dialog-head"><div><h2 id="todayJournalTitle">My daily journal</h2><p class="td-checkin-intro" id="todayJournalCount">A moment to notice what is within.</p></div><button type="button" class="mj-close" id="journalClose" aria-label="Close journal">×</button></div>
    <form id="todayJournalForm">

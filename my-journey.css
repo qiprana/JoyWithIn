@@ -192,3 +192,40 @@ html body.mj-app .sy-player-progress progress{accent-color:var(--navy)}
 .mj-group-links .mj-exploration-marker{color:var(--muted);font-size:1.13rem;flex:0 0 auto;padding:0 4px;font-weight:450}
 @media(max-width:850px){.mj-overview-collections .mj-group-card{padding:17px 15px 12px}.mj-group-about{font-size:.88rem}.mj-group-links .mj-exploration-link{padding:8px 3px 8px 5px;gap:6px}.mj-group-links .mj-exploration-topics{font-size:.8rem}}
 @media(max-width:580px){.mj-overview-collections .mj-group-card{padding:17px 15px 14px}.mj-group-about{min-height:0;margin-bottom:12px}.mj-exploration-heading{margin-bottom:3px}.mj-group-links .mj-exploration-link{min-height:48px;padding:7px 4px}.mj-exploration-title{font-size:1rem}}
+
+/* Contextual Wisdom in My Affirmations – existing Journey navigation and colors remain unchanged. */
+.ma-section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px}
+.ma-section-head h2{font:600 clamp(1.4rem,2vw,1.7rem)/1.25 var(--serif);color:var(--ink)}
+.ma-section-head p{font-size:.91rem;color:var(--muted);margin-top:4px}
+.ma-focus{margin-bottom:27px}
+.ma-focus-head h2{font:600 1.12rem/1.25 var(--font)}
+.ma-focus .sy-inviting-card{padding:17px clamp(15px,3vw,32px) 20px}
+.mj-affirmation-page #affirmationCollectionHead{margin-top:8px}
+.mj-affirmation-page .mj-large-empty{padding:18px 20px;text-align:left;border-radius:12px}
+.mj-affirmation-page .mj-large-empty p{margin:0}
+.mj-affirmation-page .mj-entry{padding:15px 18px}
+.mj-affirmation-page .mj-entry-text{margin:8px 0 11px}
+.mj-affirmation-page .mj-source-link:empty{display:none}
+.ma-explorer{margin-top:32px;padding-top:24px;border-top:1px solid var(--line);scroll-margin-top:105px}
+.ma-themes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:17px 0 21px}
+.ma-theme{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:5px;min-height:75px;padding:11px 13px;border:1px solid transparent;border-radius:11px;text-align:left;font-size:.88rem;font-weight:650;line-height:1.35;color:var(--ink)}
+.ma-theme-symbol{font:400 1.35rem/1 Georgia,serif;color:#6b5047}
+.ma-tone-lilac{background:#eee7f4}.ma-tone-blue{background:#e2eff2}.ma-tone-rose{background:#f7e6e8}.ma-tone-mint{background:#e2eee6}.ma-tone-sand{background:#faf0dd}.ma-tone-neutral{background:#fffdfa;border-color:var(--line);grid-column:1/-1;min-height:43px;flex-direction:row;align-items:center;justify-content:center;gap:8px}
+.ma-theme:hover{border-color:#ad887a}.ma-theme[aria-pressed=true]{border-color:var(--navy);box-shadow:0 0 0 1px var(--navy) inset}
+.ma-explorer-tools{display:flex;align-items:center;justify-content:space-between;gap:11px;margin-bottom:12px}
+.ma-explorer-tools h3{font-size:1.04rem}.ma-explorer-tools p{font-size:.81rem;color:var(--muted);margin-top:3px}
+.ma-deck-layout{display:grid;grid-template-columns:minmax(205px,.79fr) minmax(0,1.9fr);gap:12px;align-items:start}
+.ma-heading-panel{border:1px solid var(--line);border-radius:12px;background:var(--paper);padding:10px;min-width:0}
+.ma-wisdom-search{width:100%;margin:0 0 10px;min-width:0;box-sizing:border-box}.ma-wisdom-search input{width:100%;min-width:0}
+.ma-heading-list{display:grid;gap:4px;max-height:410px;overflow:auto;scrollbar-width:thin;padding:2px}
+.ma-heading-row{display:flex;flex-direction:column;align-items:flex-start;gap:3px;background:transparent;border:1px solid transparent;border-radius:8px;padding:10px 9px;text-align:left;line-height:1.32;color:var(--ink)}
+.ma-heading-row:hover{background:#f8f0e8}.ma-heading-row[aria-pressed=true]{background:#f5e6dc;border-color:#e4cdbd}
+.ma-heading-row strong{font-size:.88rem;font-weight:650}.ma-heading-meta{color:var(--muted);font-size:.72rem;line-height:1.35}
+.ma-reader-panel{min-width:0}.ma-reader-panel .sy-inviting-card{padding:15px 15px 17px}
+.ma-reader-panel .sy-inviting-card h2{font-size:clamp(1.45rem,2.1vw,1.8rem)}
+.ma-reader-panel .sy-invite-actions{gap:7px}.ma-reader-panel .sy-invite-actions .mj-btn{font-size:.79rem;padding:8px 11px;min-height:39px}
+.ma-card-nav{margin-top:10px;display:flex;align-items:center;justify-content:space-between;gap:5px;font-size:.8rem;color:var(--muted)}
+.ma-card-nav .mj-btn{min-height:35px;font-size:.79rem;padding:6px 10px}
+.ma-no-result{padding:12px 8px;font-size:.91rem;color:var(--muted)}
+@media(max-width:950px){.ma-themes{grid-template-columns:repeat(2,minmax(0,1fr))}.ma-deck-layout{grid-template-columns:minmax(170px,.75fr) minmax(0,1.5fr)}}
+@media(max-width:720px){.ma-deck-layout{grid-template-columns:1fr}.ma-heading-list{max-height:170px}.ma-theme{min-height:63px}.ma-tone-neutral{min-height:39px}.ma-focus{margin-bottom:22px}.ma-explorer{margin-top:26px;padding-top:20px}}

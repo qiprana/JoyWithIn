@@ -250,3 +250,18 @@
  .td-personalization .td-area-head h2{font-size:1.25rem}
  .td-reflection-prompt{font-size:1.27rem;padding:15px}
 }
+
+/* Morning and evening rituals use the same daily-practice panels. */
+.td-rituals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0;scroll-margin-top:110px}
+.td-rituals .td-moment{height:100%;min-height:102px}
+.td-ritual-morning{background:#fbefd8!important;border-color:#ecdfc3!important}
+.td-ritual-evening{background:#eae5f3!important;border-color:#dcd3e9!important}
+.td-ritual-dialog{width:min(680px,calc(100% - 28px))}
+.td-ritual-tools{display:flex;flex-wrap:wrap;align-items:center;gap:15px;margin:5px 0 17px}
+.td-ritual-cards{display:grid;gap:11px}
+.td-ritual-entry{border:1px solid var(--line);border-radius:13px;padding:16px 18px;background:var(--paper)}
+.td-ritual-entry h3{font:600 1.15rem/1.3 var(--serif)}
+.td-ritual-words{color:var(--ink);font:400 1.23rem/1.5 var(--serif);margin:7px 0}
+.td-ritual-entry .td-practice-source{margin:6px 0 10px}
+.td-ritual-entry .mj-actions{gap:8px}
+@media(max-width:640px){.td-rituals{grid-template-columns:1fr;gap:10px}.td-rituals .td-moment{min-height:85px}}
