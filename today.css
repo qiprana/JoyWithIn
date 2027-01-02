@@ -166,3 +166,87 @@
  .td-empty{padding:12px;font-size:.83rem}
  .td-moment-list{gap:8px}
 }
+
+/* Everyday practice panels · the six essentials are visible without setup. */
+.td-shell{width:min(1000px,calc(100% - 64px));padding:24px 0 42px}
+.td-pagehead{margin-bottom:18px;align-items:center}
+.td-pagehead h1{font-size:clamp(2.35rem,4vw,3rem)}
+.td-personalize{flex-shrink:0;background:transparent!important;white-space:nowrap}
+.td-core{display:flex;flex-direction:column;gap:13px}
+.td-core .td-affirmation{min-height:0;gap:8px;padding:19px clamp(18px,3.5vw,34px) 17px;background:#f8efdc;border-color:#e7d9b9;border-radius:21px}
+.td-core .td-affirmation .mj-card-head h2{font:600 1.11rem/1.3 var(--font);letter-spacing:-.02em}
+.td-core .td-affirmation .mj-chip{background:#fff8e8;border:1px solid #e8d6b3;color:#74552e}
+.td-affirmation-body{padding:0 0 3px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
+.td-affirmation-body .sy-invite-ornament{font-size:29px;margin:0;height:28px;color:#a46e41}
+.td-affirmation-title{font:500 italic 1.02rem/1.25 var(--serif);color:#775d43}
+.td-affirmation .mj-focus-quote{font:500 italic clamp(1.6rem,2.85vw,2.24rem)/1.38 var(--serif);letter-spacing:-.025em;color:#382c23;margin:0;max-width:850px;overflow-wrap:anywhere}
+.td-affirmation .mj-focus-quote.mj-long{font-size:1.5rem}
+.td-affirmation-cue{font-size:1rem;line-height:1.35;font-style:italic;color:#775d43}
+.td-affirmation-actions{gap:8px 15px!important;margin:0}
+.td-affirmation-actions .mj-btn{min-height:39px;padding:8px 14px;font-size:.85rem}
+.td-affirmation .td-focus-actions{padding-top:8px;margin-top:3px}
+.td-affirmation .td-focus-actions summary{font-size:.81rem}
+.td-core .td-moment-list{margin:0;display:flex;flex-direction:column;gap:12px}
+.td-core .td-moment{width:100%;position:relative;display:grid;grid-template-columns:38px minmax(0,1fr) 18px;gap:18px;align-items:center;border:1px solid transparent;border-radius:17px;padding:15px 22px;min-height:86px;text-align:left;transition:border-color .16s,box-shadow .16s,transform .16s}
+.td-core .td-moment:hover{border-color:#ad9b91;box-shadow:0 3px 10px #543b2b0b;transform:translateY(-1px)}
+.td-core .td-moment:active{transform:translateY(0)}
+.td-core .td-moment:focus-visible{outline:3px solid #9c634f;outline-offset:3px}
+.td-core .td-tone-blue{background:#dcebf0}
+.td-core .td-tone-lilac{background:#ece6f5}
+.td-core .td-tone-rose{background:#f7e4e6}
+.td-core .td-tone-peach{background:#f7ebdc}
+.td-core .td-tone-mint{background:#dceae2}
+.td-core .td-tone-sand{background:#f8efd9}
+.td-core .td-moment-icon{width:38px;height:38px;border-radius:0;background:none;color:#333331;display:flex;align-items:center;justify-content:center}
+.td-core .td-moment svg{width:30px;height:30px;display:block}
+.td-core .td-moment strong{color:#282725;font:650 clamp(1.05rem,1.65vw,1.23rem)/1.35 var(--font);letter-spacing:-.025em}
+.td-core .td-moment small{font-size:clamp(.92rem,1.4vw,1.04rem);line-height:1.45;color:#514a45;display:block;margin-top:3px;overflow-wrap:anywhere}
+.td-core .td-moment .td-chevron{font:400 1.8rem/1 var(--font);color:#34322d;text-align:center}
+.td-core .td-other-focus{min-height:0;padding:20px;gap:12px}
+.td-other-focus-text{font:400 1.24rem/1.5 var(--serif);text-align:center}
+.td-personalization{margin-top:27px;margin-bottom:0;padding:18px 20px}
+.td-personalization .td-area-head{margin-bottom:9px}
+.td-personalization .td-area-head h2{font-size:1.45rem}
+.td-personalization .td-area-grid{margin-top:14px}
+.td-reflection-prompt{background:#f0e9f6;border:1px solid #e1d6ed;border-radius:15px;padding:18px 16px;text-align:center;font:400 1.45rem/1.45 var(--serif);color:#413a49;margin:0 0 8px}
+.td-reflection-actions{margin:0 0 19px}
+.td-reflection-actions .mj-actions{margin:8px 0;gap:8px}
+.td-reflection-actions .mj-btn{font-size:.83rem;min-height:36px;padding:8px 11px}
+.td-reflection-actions .td-focus-actions{border-top:1px solid var(--line);margin:9px 0;padding-top:7px}
+.td-reflection-actions .td-focus-actions summary{color:var(--muted);font-size:.85rem}
+.td-reflection-actions .td-focus-actions button{background:var(--paper);border:1px solid var(--line);color:var(--navy-dark)}
+.td-reflection-actions .mj-text-link{font-size:.8rem}
+.td-routine-dialog .td-routine-grid{grid-template-columns:1fr;gap:9px}
+.td-routine-dialog .td-routine{padding:15px 16px}
+.td-routine-dialog .td-routine h3{font-family:var(--serif);font-size:1.2rem}
+.td-routine-dialog>.mj-actions{gap:14px}
+.td-journal-dialog .mj-dialog-head{align-items:flex-start;margin-bottom:13px}
+.td-journal-dialog .td-checkin-intro{margin:4px 0 0}
+.td-journal-dialog textarea{min-height:142px}
+.td-dialog-link{display:inline-block;margin-top:16px;font-size:.86rem}
+@media(max-width:850px){
+ .td-shell{width:calc(100% - 40px)}
+ .td-core .td-moment{padding:14px 19px;min-height:82px}
+}
+@media(max-width:650px){
+ .td-shell{width:calc(100% - 28px);padding-top:17px}
+ .td-pagehead{align-items:flex-start;gap:10px}
+ .td-pagehead>div>p:last-child{font-size:.92rem}
+ .td-personalize{font-size:.78rem;min-height:36px;padding:7px 10px;margin-top:24px}
+ .td-core{gap:10px}
+ .td-core .td-affirmation{border-radius:17px;padding:16px 14px 13px}
+ .td-core .td-affirmation .mj-card-head h2{font-size:1.04rem}
+ .td-affirmation .mj-focus-quote{font-size:1.65rem}
+ .td-affirmation-cue{font-size:.9rem}
+ .td-affirmation-actions .mj-btn{font-size:.8rem;min-height:37px}
+ .td-core .td-moment-list{gap:10px}
+ .td-core .td-moment{grid-template-columns:30px minmax(0,1fr) 12px;gap:13px;min-height:80px;padding:13px 14px;border-radius:14px}
+ .td-core .td-moment-icon{width:30px;height:30px}
+ .td-core .td-moment svg{width:26px;height:26px}
+ .td-core .td-moment strong{font-size:1.03rem}
+ .td-core .td-moment small{font-size:.88rem;margin-top:3px;line-height:1.4}
+ .td-core .td-moment .td-chevron{font-size:1.5rem}
+ .td-personalization{margin-top:20px;padding:16px}
+ .td-personalization .td-area-head h2{font-size:1.25rem}
+ .td-reflection-prompt{font-size:1.27rem;padding:15px}
+}

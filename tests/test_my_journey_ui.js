@@ -33,6 +33,14 @@ const server=http.createServer((req,res)=>{
   if(process.env.SCREENSHOT_DIR)await page.screenshot({path:path.join(process.env.SCREENSHOT_DIR,'journey-desktop.png'),fullPage:true});
   await page.getByRole('link',{name:'My Practice',exact:true}).click();
   await page.getByRole('heading',{name:'My Practice',exact:true}).waitFor();
+  for(const id of ['startCenter','myReflection','emotionalCheckin','openJournal','openGratitude','openRoutine'])assert(await page.locator('#'+id).isVisible(),id);
+  assert(!(await page.locator('#areaEditor').isVisible()));
+  await page.locator('#myReflection').click();
+  assert(await page.getByText('What expectations am I placing on myself?',{exact:true}).last().isVisible());
+  await page.locator('#checkinClose').click();
+  await page.locator('#openRoutine').click();
+  assert(await page.getByRole('button',{name:'▶ Try routine'}).isVisible());
+  await page.locator('#routineClose').click();
   await page.getByRole('button',{name:'Choose this affirmation'}).click();
   await page.getByRole('button',{name:'Start practising'}).click();
   assert(await page.getByText('Day 1 of 7',{exact:true}).isVisible());
@@ -52,6 +60,7 @@ const server=http.createServer((req,res)=>{
   await page.reload();
   assert(await page.getByText('Day 1 of 7',{exact:true}).isVisible());
   // Direct journal route has editable prompt/writing area plus previously stored entries.
+  await page.locator('#openJournal').click();
   await page.getByRole('link',{name:'Open my journal',exact:true}).click();
   await page.getByRole('heading',{name:'Daily journal',exact:true}).waitFor();
   assert(await page.locator('#journalText').isVisible());
@@ -87,7 +96,7 @@ const server=http.createServer((req,res)=>{
   await page.locator('#sectionNav').getByRole('link',{name:'Overview',exact:true}).click();
   await page.getByRole('heading',{name:'My Journey',exact:true}).waitFor();
   await page.getByRole('link',{name:'My Practice',exact:true}).click();
-  assert(await page.getByText('Morning practice',{exact:true}).isVisible());
+  assert.equal(await page.locator('#routineDescription').innerText(),'Morning practice');
   await page.getByText('Manage focus',{exact:true}).click();
   await page.getByRole('button',{name:'Pause',exact:true}).click();
   assert(await page.getByRole('button',{name:'Resume focus'}).isVisible());

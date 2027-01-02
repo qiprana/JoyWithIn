@@ -19,6 +19,11 @@
   morning:{kind:'routine',routineType:'dinacarya',title:'A gentle morning rhythm',text:'Take a moment to notice how you feel on waking.\nMake space for your usual personal care.\nChoose one small intention for your day.\nNotice what feels supportive as the morning unfolds.',origin:{type:'suggestion',id:'practice-morning-rhythm',label:'Samyama · Daily rhythm',version:'1'}}
  };
  const defaults=[['affirmations','intro-8'],['routine','centering'],['gratitude','gratitude-arrival']];
+ const coreDefaults={
+  affirmation:{kind:'affirmation',title:'Growing at my own pace',text:'I am enough as I am, and I allow myself to grow at my own pace.',origin:{type:'suggestion',id:'practice-affirmation-enough',label:'Samyama · Starting affirmation',version:'1'}},
+  reflection:{kind:'reflection',title:'Expectations of myself',text:'What expectations am I placing on myself?',origin:{type:'suggestion',id:'practice-reflection-expectations',label:'Samyama · Starting reflection',version:'1'}}
+ };
+ function personalSuggestion(item,type){return {id:item.origin.id,type,title:item.title,text:item.text,source:item.origin.label,item,area:null};}
  function selection(ids){return [...new Set(Array.isArray(ids)?ids:[])].filter(id=>areas.some(a=>a.id===id)).slice(0,2);}
  function preferences(state){
   const p=state.practice||{},valid=new Set(state.items.filter(i=>!i.archived).map(i=>i.id));
@@ -47,6 +52,21 @@
   else if(!existing)next=M.saveItem(next,suggestion.item,{id});
   return pin(next,findSaved(next,suggestion).id);
  }
+ // Core cards are available independently; only an explicit choice changes the multi-day focus.
+ function coreCard(state,catalog,kind){
+  const focus=state.items.find(i=>i.id===state.focus?.itemId&&i.kind===kind&&!i.archived);
+  if(focus)return {item:focus,saved:true,active:true,suggestion:null};
+  const pinned=pinnedItems(state).find(i=>i.kind===kind&&!i.integrated);
+  if(pinned)return {item:pinned,saved:true,active:false,suggestion:null};
+  const type=kind==='affirmation'?'affirmations':'reflections',prefs=preferences(state);
+  const suggested=prefs.areas.length?getSuggestions(catalog,prefs.areas).find(c=>c.type===type&&!findSaved(state,c)?.archived):null;
+  const previous=state.items.find(i=>i.kind===kind&&!i.archived&&!i.integrated);
+  if(!suggested&&previous)return {item:previous,saved:true,active:false,suggestion:null};
+  const suggestion=suggested||personalSuggestion(coreDefaults[kind],type);
+  const existing=findSaved(state,suggestion);
+  if(existing&&!existing.archived)return {item:existing,saved:true,active:false,suggestion:null};
+  return {item:suggestion.item?{...suggestion.item,id:suggestion.id}:{id:suggestion.id,kind,title:suggestion.title,text:suggestion.text,origin:{type:'library',id:suggestion.id,label:suggestion.source,version:'1'}},saved:false,active:false,suggestion};
+ }
  function pinnedItems(state){return preferences(state).pinned.map(id=>state.items.find(i=>i.id===id)).filter(Boolean);}
- return {areas,routines,selection,preferences,selectAreas,pin,unpin,getSuggestions,findSaved,addSuggestion,pinnedItems};
+ return {areas,routines,coreDefaults,personalSuggestion,coreCard,selection,preferences,selectAreas,pin,unpin,getSuggestions,findSaved,addSuggestion,pinnedItems};
 });

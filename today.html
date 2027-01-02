@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="samyama-player.css?v=20261230editorial">
 <link rel="stylesheet" href="my-journey.css?v=3">
 <link rel="stylesheet" href="samyama-contemplative-card.css?v=1">
-<link rel="stylesheet" href="today.css?v=2">
+<link rel="stylesheet" href="today.css?v=3">
 <script src="samyama-journey-store.js?v=2" defer></script>
 <script src="samyama-today-model.js?v=1" defer></script>
 <script src="samyama-player.js?v=20270101card" defer></script>
@@ -18,8 +18,8 @@
 <script src="scripture-wisdom.js?v=20261221patanjali" defer></script>
 <script src="additional-wisdom.js?v=20261222f" defer></script>
 <script src="samyama-wisdom-decks.js?v=3" defer></script>
-<script src="samyama-practice-model.js?v=1" defer></script>
-<script src="today.js?v=2" defer></script>
+<script src="samyama-practice-model.js?v=2" defer></script>
+<script src="today.js?v=3" defer></script>
 </head>
 <body class="mj-app sy-today">
 <a class="mj-skip" href="#main-content">Skip to content</a>
@@ -29,26 +29,25 @@
  <a class="mj-about" href="about.html">About</a>
 </div></header>
 <main class="td-shell" id="main-content">
- <header class="td-pagehead"><div><p class="td-date" id="todayDate"></p><h1>My Practice</h1><p>Make space for what matters to you, one small practice at a time.</p></div></header>
+ <header class="td-pagehead"><div><p class="td-date" id="todayDate"></p><h1>My Practice</h1><p>Make space for yourself, one small practice at a time.</p></div><button type="button" id="personalizePractice" class="mj-btn mj-secondary td-personalize">Personalize</button></header>
  <p class="mj-status" id="todayNotice" role="status" aria-live="polite"></p>
- <section class="td-areas" id="practiceAreas" aria-labelledby="practiceAreasTitle">
-  <div class="td-area-head"><div><h2 id="practiceAreasTitle">What would you like to work on?</h2><p id="practiceAreasHint">Choose one or two areas to receive suggestions that are meaningful to you.</p></div><button type="button" id="editAreas" class="mj-btn mj-secondary" hidden>Edit areas</button></div>
-  <div id="areaSummary" class="td-area-summary" hidden></div>
-  <div id="areaEditor"><div class="td-area-grid" id="areaChoices" role="group" aria-label="Areas of focus"></div><div class="td-area-footer"><p id="areaSelectionStatus" role="status">Choose up to two areas.</p><div class="mj-actions"><button type="button" id="saveAreas" class="mj-btn mj-primary">Save my areas</button><button type="button" id="cancelAreas" class="mj-btn mj-plain">Explore without choosing</button></div></div></div>
+ <section class="td-core" aria-label="My everyday practices">
+  <article class="td-focus td-affirmation" id="todayFocus" aria-labelledby="todayFocusTitle"></article>
+  <div class="td-moment-list">
+<button class="td-moment td-tone-blue" type="button" id="startCenter"><span class="td-moment-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h12a2.5 2.5 0 1 0-2.5-2.5M3 12h16a2.5 2.5 0 1 0-2.5-2.5M3 16h10a2.5 2.5 0 1 1-2.5 2.5"/></svg></span><span class="td-moment-copy"><strong>Center myself</strong><small>Take a few moments to return to myself.</small></span><span class="td-chevron" aria-hidden="true">›</span></button>
+<button class="td-moment td-tone-lilac" type="button" id="myReflection"><span class="td-moment-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5c4-1 6-.2 9 2 3-2.2 5-3 9-2v14c-4-1-6-.2-9 2-3-2.2-5-3-9-2zM12 7v14"/></svg></span><span class="td-moment-copy"><strong>My reflection</strong><small id="reflectionDescription">What expectations am I placing on myself?</small></span><span class="td-chevron" aria-hidden="true">›</span></button>
+<button class="td-moment td-tone-rose" type="button" id="emotionalCheckin"><span class="td-moment-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 8.6c0 4.2-8.8 9.7-8.8 9.7S3.2 12.8 3.2 8.6A4.6 4.6 0 0 1 12 6.6a4.6 4.6 0 0 1 8.8 2z"/></svg></span><span class="td-moment-copy"><strong>Emotional check-in</strong><small>Notice what I am feeling and give it space.</small></span><span class="td-chevron" aria-hidden="true">›</span></button>
+<button class="td-moment td-tone-peach" type="button" id="openJournal"><span class="td-moment-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 20H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v6M8 2v4M15 2v4M8 9h7M8 13h4m3 7 1-4 5-5 2 2-5 5z"/></svg></span><span class="td-moment-copy"><strong>Daily journal</strong><small>Express what is present for me today.</small></span><span class="td-chevron" aria-hidden="true">›</span></button>
+<button class="td-moment td-tone-mint" type="button" id="openGratitude"><span class="td-moment-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.3"/><path d="M12 10c-9-1-6-8-2-6 2 1 2 4 2 6m2 2c1-9 8-6 6-2-1 2-4 2-6 2m-2 2c9 1 6 8 2 6-2-1-2-4-2-6m-2-2c-1 9-8 6-6 2 1-2 4-2 6-2"/></svg></span><span class="td-moment-copy"><strong>Gratitude</strong><small>Recognize something I appreciate.</small></span><span class="td-chevron" aria-hidden="true">›</span></button>
+<button class="td-moment td-tone-sand" type="button" id="openRoutine"><span class="td-moment-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2.5 2.5m9 9L19 19M19 5l-2.5 2.5m-9 9L5 19"/><circle cx="12" cy="12" r="4"/></svg></span><span class="td-moment-copy"><strong>My daily routine</strong><small id="routineDescription">Build a rhythm that supports me.</small></span><span class="td-chevron" aria-hidden="true">›</span></button>
+  </div>
+  <article class="td-focus td-other-focus" id="otherFocus" hidden aria-label="Current multi-day focus"></article>
  </section>
- <div class="td-main-grid">
-  <article class="td-focus" id="todayFocus" aria-labelledby="todayFocusTitle"></article>
-  <article class="td-moments" aria-labelledby="momentsTitle">
-   <h2 id="momentsTitle">Make a little space for yourself</h2>
-   <p>Choose what you need in this moment.</p>
-   <div class="td-moment-list">
-    <button class="td-moment" type="button" id="startCenter"><span class="td-moment-icon mint" aria-hidden="true">◌</span><span><strong>Center myself</strong><small>A quiet pause to return to the present</small></span><span aria-hidden="true">›</span></button>
-    <button class="td-moment" type="button" id="emotionalCheckin"><span class="td-moment-icon rose" aria-hidden="true">♡</span><span><strong>Emotional check-in</strong><small>Notice and express what I am feeling</small></span><span aria-hidden="true">›</span></button>
-    <button class="td-moment" type="button" id="openJournal"><span class="td-moment-icon lilac" aria-hidden="true">✎</span><span><strong>Daily journal</strong><small>Write freely or use a gentle prompt</small></span><span aria-hidden="true">›</span></button>
-    <button class="td-moment" type="button" id="openGratitude"><span class="td-moment-icon sand" aria-hidden="true">✿</span><span><strong>Gratitude</strong><small>Notice something I appreciate</small></span><span aria-hidden="true">›</span></button>
-   </div>
-  </article>
- </div>
+ <section class="td-areas td-personalization" id="practiceAreas" aria-labelledby="practiceAreasTitle">
+  <div class="td-area-head"><div><h2 id="practiceAreasTitle">Personalize my practice</h2><p id="practiceAreasHint">Choose areas whenever you are ready.</p></div><button type="button" id="editAreas" class="mj-btn mj-secondary">Choose areas</button></div>
+  <div id="areaSummary" class="td-area-summary"></div>
+  <div id="areaEditor" hidden><div class="td-area-grid" id="areaChoices" role="group" aria-label="Areas of focus"></div><div class="td-area-footer"><p id="areaSelectionStatus" role="status">Choose up to two areas.</p><div class="mj-actions"><button type="button" id="saveAreas" class="mj-btn mj-primary">Save my areas</button><button type="button" id="cancelAreas" class="mj-btn mj-plain">Explore without choosing</button></div></div></div>
+ </section>
  <section id="mySelectedPractices" class="td-selected" aria-labelledby="mySelectedTitle">
   <div class="td-section-head"><div><h2 id="mySelectedTitle">My selected practices</h2><p>Keep the practices you want to return to here.</p></div><a class="mj-text-link" href="my-journey.html">My Journey ↗</a></div>
   <div id="selectedPracticeList" class="td-practice-grid"></div>
@@ -58,9 +57,15 @@
   <div class="td-section-head"><div><h2 id="practiceSuggestionsTitle">Suggestions for you</h2><p id="suggestionIntro">A few invitations to begin with.</p></div><a class="mj-text-link" href="wisdom.html">Explore wisdom ↗</a></div>
   <div class="td-practice-grid" id="practiceSuggestions"></div>
  </section>
- <section class="td-journal-section" aria-label="Daily journal">
-  <article class="mj-journal-card td-journal" id="todayJournal" aria-labelledby="todayJournalTitle">
-   <div class="mj-card-head"><div><h2 id="todayJournalTitle">My daily journal</h2><p id="todayJournalCount">A moment to notice what is within.</p></div><a class="mj-icon-link" href="my-journey.html#journal" aria-label="Open my journal">↗</a></div>
+ <section class="td-more" aria-label="Explore and manage">
+  <a class="td-shortcut" href="wisdom.html#syDailyWisdom"><span class="td-art" aria-hidden="true"></span><div><strong>Today's wisdom</strong><span>Read one teaching for inspiration.</span></div><span class="td-arrow" aria-hidden="true">›</span></a>
+  <a class="td-shortcut" href="my-journey.html"><div><strong>My Journey</strong><span>Revisit my saved practices, reflections and insights.</span></div><span class="td-arrow" aria-hidden="true">›</span></a>
+ </section>
+ <noscript><p class="mj-noscript">Enable JavaScript to see your saved focus and write in your journal. <a href="wisdom.html">Explore Wisdom &amp; Learning.</a></p></noscript>
+</main>
+<footer class="mj-footer"><span>A personal companion for conscious living and self-discovery.</span><span><a href="data-privacy.html">Data &amp; privacy</a> · <a href="index.html">Home</a></span><div class="mj-footer-preview">Your personal entries stay in this browser. <a class="mj-text-link" href="my-journey.html">Manage or export them in My Journey.</a></div></footer>
+<dialog class="mj-dialog td-journal-dialog" id="todayJournal" aria-labelledby="todayJournalTitle">
+ <div class="mj-dialog-head"><div><h2 id="todayJournalTitle">My daily journal</h2><p class="td-checkin-intro" id="todayJournalCount">A moment to notice what is within.</p></div><button type="button" class="mj-close" id="journalClose" aria-label="Close journal">×</button></div>
    <form id="todayJournalForm">
     <div class="mj-field"><label for="todayPrompt">Reflection prompt <span>(optional)</span></label><select id="todayPrompt"></select></div>
     <p class="mj-linked" id="todayLinked" hidden></p>
@@ -69,19 +74,13 @@
     <div class="mj-actions"><button class="mj-btn mj-primary" type="submit" id="todaySave">Save to journal</button><button class="mj-btn mj-plain" type="button" id="todayRelease">Release without saving</button></div>
     <p id="todayJournalStatus" class="mj-inline-notice" role="status"></p>
    </form>
-  </article>
- </section>
- <section class="td-routines" id="todayRoutines" hidden aria-labelledby="todayRoutinesTitle">
-  <div class="td-section-head"><h2 id="todayRoutinesTitle">My saved routines</h2><a href="my-journey.html#routine" class="mj-text-link">All routines ↗</a></div>
-  <div class="td-routine-grid" id="todayRoutineList"></div>
- </section>
- <section class="td-more" aria-label="Explore and manage">
-  <a class="td-shortcut" href="wisdom.html#syDailyWisdom"><span class="td-art" aria-hidden="true"></span><div><strong>Today's wisdom</strong><span>Read one teaching for inspiration.</span></div><span class="td-arrow" aria-hidden="true">›</span></a>
-  <a class="td-shortcut" href="my-journey.html"><div><strong>My Journey</strong><span>Revisit my saved practices, reflections and insights.</span></div><span class="td-arrow" aria-hidden="true">›</span></a>
- </section>
- <noscript><p class="mj-noscript">Enable JavaScript to see your saved focus and write in your journal. <a href="wisdom.html">Explore Wisdom &amp; Learning.</a></p></noscript>
-</main>
-<footer class="mj-footer"><span>A personal companion for conscious living and self-discovery.</span><span><a href="data-privacy.html">Data &amp; privacy</a> · <a href="index.html">Home</a></span><div class="mj-footer-preview">Your personal entries stay in this browser. <a class="mj-text-link" href="my-journey.html">Manage or export them in My Journey.</a></div></footer>
+ <a class="mj-text-link td-dialog-link" href="my-journey.html#journal" aria-label="Open my journal">View my journal in My Journey ↗</a>
+</dialog>
+<dialog class="mj-dialog td-routine-dialog" id="routineDialog" aria-labelledby="todayRoutinesTitle">
+ <div class="mj-dialog-head"><h2 id="todayRoutinesTitle">My daily routine</h2><button type="button" class="mj-close" id="routineClose" aria-label="Close routines">×</button></div>
+ <div id="todayRoutines"><div class="td-routine-grid" id="todayRoutineList"></div></div>
+ <div class="mj-actions"><a class="mj-btn mj-secondary" href="my-journey.html#dinacarya">Create my own dinacaryā</a><a class="mj-text-link" href="my-journey.html#routine">All my routines ↗</a></div>
+</dialog>
 <dialog class="mj-dialog mj-dialog-small" id="todayFocusDialog" aria-labelledby="todayFocusDialogTitle">
  <form id="todayFocusForm">
   <div class="mj-dialog-head"><h2 id="todayFocusDialogTitle">Choose a focus</h2><button type="button" class="mj-close" id="todayFocusClose" aria-label="Close focus settings">×</button></div>
@@ -94,7 +93,7 @@
 </dialog>
 <dialog class="mj-dialog mj-dialog-small" id="checkinDialog" aria-labelledby="checkinTitle">
  <form id="checkinForm"><div class="mj-dialog-head"><h2 id="checkinTitle">Emotional check-in</h2><button type="button" class="mj-close" id="checkinClose" aria-label="Close">×</button></div>
- <p class="td-checkin-intro" id="checkinPrompt"></p>
+ <p class="td-checkin-intro" id="checkinPrompt"></p><div id="reflectionActions" class="td-reflection-actions" hidden></div>
  <div id="emotionChoiceField" class="mj-field"><label>What am I feeling?</label><div id="emotionChoices" class="td-emotion-choices" role="group" aria-label="Choose a feeling"></div></div>
  <div class="mj-field"><label for="checkinText" id="checkinLabel">What is present for me?</label><textarea id="checkinText" rows="4" maxlength="20000"></textarea></div>
  <div class="mj-actions"><button type="submit" class="mj-btn mj-primary" id="checkinSave">Save to My Journey</button><button type="button" class="mj-btn mj-plain" id="checkinRelease">Release without saving</button></div>

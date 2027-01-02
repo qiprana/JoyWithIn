@@ -36,3 +36,23 @@ state=M.transact(storage,s=>M.saveItem(s,{kind:'journal',text:'A private entry',
 assert.deepEqual(P.preferences(M.read(storage)),{areas:['self-worth','peace'],pinned:['new','centering']});
 assert.equal(P.getSuggestions(C,[]).length,3);
 console.log('My Practice: area recommendations, duplicate-safe adds, restore, pinning, shared state, focus preservation passed');
+
+// Core practices are available without onboarding, and the chosen focus stays independent.
+let everyday=M.initial();
+const baselineAff=P.coreCard(everyday,C,'affirmation'),baselineRef=P.coreCard(everyday,C,'reflection');
+assert.equal(baselineAff.item.kind,'affirmation');assert.equal(baselineRef.item.kind,'reflection');
+assert.equal(baselineRef.item.text,'What expectations am I placing on myself?');
+assert.equal(baselineAff.saved,false);assert.equal(everyday.items.length,0);
+everyday=P.selectAreas(everyday,['self-worth']);
+const tailored=P.coreCard(everyday,C,'reflection');
+assert.equal(tailored.item.kind,'reflection');assert.equal(tailored.suggestion.area,'self-worth');
+everyday=P.addSuggestion(everyday,tailored.suggestion,{id:'my-reflection'});
+everyday=M.startFocus(everyday,'my-reflection',7,'2027-01-01');
+assert.equal(P.coreCard(everyday,C,'reflection').item.id,'my-reflection');
+assert.equal(P.coreCard(everyday,C,'affirmation').active,false);
+assert.equal(P.coreCard(everyday,C,'affirmation').item.kind,'affirmation');
+everyday=P.selectAreas(everyday,['peace']);
+assert.equal(P.coreCard(everyday,C,'reflection').item.id,'my-reflection');
+assert.equal(everyday.focus.itemId,'my-reflection');
+assert.equal(everyday.focus.startedOn,'2027-01-01');
+console.log('Everyday affirmation and reflection: defaults, personalization, independent focus retention passed');
