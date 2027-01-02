@@ -3,6 +3,12 @@
 const D=window.SamyamaWisdomDecks,M=window.SamyamaJourney,$=id=>document.getElementById(id);
 const catalog=D.build([...(window.JOY_SCRIPTURE?.records||[]),...(window.SAMYAMA_ADDITIONAL_WISDOM||[])]);
 const types=D.ALL_TYPES;
+const cardRituals={
+ learning:{cue:'Pause · Read · Understand',intention:'Carry the wisdom into everyday life.'},
+ affirmations:{cue:'Center · Breathe · Read · Internalize · Reflect',intention:'Feel it. Embody it. Live it.'},
+ reflections:{cue:'Center · Breathe · Observe · Contemplate · Journal',intention:'Pause. Explore. Discover.'},
+ gratitude:{cue:'Pause · Notice · Appreciate',intention:'Let appreciation guide your day.'}
+};
 let route=catalog.parseRoute(location.hash),type=route.type,selected='',query='',visible=[],state=M.initial(),storageIssue='',pending=null,focusAtOpen=null;
 function el(tag,cls,text){const node=document.createElement(tag);if(cls)node.className=cls;if(text!==undefined)node.textContent=text;return node;}
 function readState(){try{state=M.read(localStorage);storageIssue='';}catch(e){storageIssue='Your personal Journey could not be read in this browser. No saved records have been changed.';}}
@@ -106,9 +112,12 @@ function renderCard(){
  for(const id of ['selectedCard','cardNavigation','savePanel'])$(id).hidden=!card;
  $('emptyDeck').hidden=!!card;$('playDeck').disabled=!card;$('cardPosition').textContent=card?'Card '+(index+1)+' of '+visible.length:'No cards';
  if(!card)return;
- $('selectedCard').dataset.type=type;$('cardLabel').textContent=card.label;$('cardTitle').textContent=card.title;$('cardText').textContent=card.text;$('cardSource').textContent=card.source;$('sourceLink').href=card.sourceHref;
+ $('selectedCard').dataset.type=type;$('selectedCard').classList.toggle('sy-invite-long',card.text.length>360);
+ $('cardLabel').textContent=card.label;$('cardTitle').textContent=card.title;$('cardText').textContent=card.text;$('cardSource').textContent=card.source;$('sourceLink').href=card.sourceHref;$('sourceLink').setAttribute('aria-label','Read source and context: '+card.source);
+ const ritual=cardRituals[type];$('cardCue').textContent=card.label==='Prayer'?'Center · Breathe · Recite · Contemplate':ritual.cue;$('cardIntention').textContent=card.label==='Prayer'?'Carry the intention with you.':ritual.intention;
  $('prevCard').disabled=index===0;$('nextCard').disabled=index===visible.length-1;
  const saved=D.findSaved(state,card),isFocus=saved&&state.focus?.itemId===saved.id;
+ $('savedCardStatus').hidden=!saved;
  $('saveTitle').textContent=isFocus?'Your current focus':saved?(saved.archived?'Archived in '+def.section:'Saved in '+def.section):'Make it part of your journey';
  $('saveDescription').textContent=isFocus?'Continue with this card in Today.':saved?(saved.archived?'Restore this card when you want to revisit it.':'Choose when to begin practising, or revisit it from My Journey.'):'Add this card to '+def.section+' and choose how long to practise.';
  $('addCard').textContent=isFocus?'Open Today →':saved?(saved.archived?'Restore card':'Practise this card'):'+ Add to My Journey';
@@ -151,7 +160,11 @@ function save(event){
 $('cardSearch').addEventListener('input',e=>{query=e.target.value;drawCards();});
 $('prevCard').addEventListener('click',()=>{const i=visible.findIndex(c=>c.id===selected);if(i>0)selectCard(visible[i-1].id);});
 $('nextCard').addEventListener('click',()=>{const i=visible.findIndex(c=>c.id===selected);if(i<visible.length-1)selectCard(visible[i+1].id);});
-$('playDeck').addEventListener('click',()=>window.SamyamaPlayer.open({items:visible,startId:selected,title:$('deckTitle').textContent===types[type].label?$('topicTitle').textContent+' · '+types[type].label:$('deckTitle').textContent+' · '+types[type].label,autoplay:false,onAddCard:id=>{const card=catalog.byId(id);if(card){selectCard(id);openSave(card);}}}));
+function playCards(items,title){
+ window.SamyamaPlayer.open({items,startId:selected,title,autoplay:false,onAddCard:id=>{const card=catalog.byId(id);if(card){selectCard(id);openSave(card);}}});
+}
+$('playDeck').addEventListener('click',()=>playCards(visible,$('deckTitle').textContent===types[type].label?$('topicTitle').textContent+' · '+types[type].label:$('deckTitle').textContent+' · '+types[type].label));
+$('playCard').addEventListener('click',()=>{const card=visible.find(c=>c.id===selected);if(card)playCards([card],types[type].label);});
 $('addCard').addEventListener('click',()=>{const card=catalog.byId(selected),saved=card&&D.findSaved(state,card);if(saved&&state.focus?.itemId===saved.id){location.href='today.html';return;}openSave(card);});
 $('closeSave').addEventListener('click',()=>$('saveDialog').close());$('saveForm').addEventListener('submit',save);
 window.addEventListener('hashchange',onRoute);window.addEventListener('popstate',onRoute);window.addEventListener('storage',event=>{if(event.key===M.KEY||event.key===null){readState();drawCards();}});window.addEventListener('pageshow',()=>{readState();drawCards();});

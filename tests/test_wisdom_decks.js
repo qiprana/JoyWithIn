@@ -3,6 +3,13 @@ global.window={};for(const f of ['nourish-data','gita-collection','scripture-wis
 const D=require('../samyama-wisdom-decks.js'),M=require('../samyama-journey-store.js'),T=require('../samyama-today-model.js');
 const records=[...window.JOY_SCRIPTURE.records,...window.SAMYAMA_ADDITIONAL_WISDOM],C=D.build(records),types=Object.keys(D.TYPES),home=fs.readFileSync(path.join(__dirname,'../wisdom.html'),'utf8');
 assert.equal(C.topics.length,25);assert.equal(C.groups.length,4);
+const deckPage=fs.readFileSync(path.join(__dirname,'../wisdom-decks.html'),'utf8');
+for(const id of ['selectedCard','cardLabel','cardTitle','cardCue','cardText','cardIntention','cardSource','sourceLink','playCard','playDeck','addCard','savePanel','savedCardStatus'])assert(deckPage.includes('id="'+id+'"'),id);
+assert(deckPage.includes('samyama-contemplative-card.css'));assert(deckPage.includes('sy-invite-frame'));assert(deckPage.includes('ॐ'));
+for(const page of ['today.html','my-journey.html'])assert(fs.readFileSync(path.join(__dirname,'../'+page),'utf8').includes('samyama-contemplative-card.css'));
+const reader=fs.readFileSync(path.join(__dirname,'../wisdom-decks.js'),'utf8');
+assert(reader.includes('playCards([card],types[type].label)'));assert(reader.includes('playCards(visible,'));
+
 for(const topic of C.topics){
  assert(C.groups.some(g=>g.id===topic.groupId&&g.topics.some(t=>t.id===topic.id)),topic.id);
  for(const type of types){const cards=C.cards(topic.id,type);assert(cards.length>0,topic.id+' '+type);assert.equal(new Set(cards.map(c=>c.id)).size,cards.length);assert(cards.every(c=>c.text&&c.source&&C.byId(c.id)===c&&C.cards('all',type).includes(c)));}

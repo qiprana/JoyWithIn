@@ -26,6 +26,7 @@
  }
  function renderCard(){
   const item=deck.current;if(!item)return;
+  els.ornament.hidden=!doc.body.classList.contains('mj-app');
   els.count.textContent='Card '+(deck.index+1)+' of '+deck.length;
   els.title.textContent=item.title;
   els.words.textContent=item.text;
@@ -93,7 +94,7 @@
     <div class="sy-player-stage" id="syPlayerStage">
      <div class="sy-player-stage-top"><p id="syPlayerCount"></p></div>
      <div class="sy-player-reading" aria-live="polite" aria-atomic="true">
-      <h3 id="syPlayerTitle"></h3><p id="syPlayerWords"></p><p id="syPlayerSource"></p>
+      <span class="sy-player-ornament" id="syPlayerOrnament" aria-hidden="true" hidden>ॐ</span><h3 id="syPlayerTitle"></h3><p id="syPlayerWords"></p><p id="syPlayerSource"></p>
      </div>
     </div>
     <div class="sy-player-progress"><progress id="syPlayerProgress" aria-label="Reading time remaining"></progress><span id="syPlayerTime"></span></div>
@@ -105,7 +106,7 @@
    </div>`;
   doc.body.append(dialog);
   const $=id=>doc.getElementById(id);
-  els={heading:$('syPlayerHeading'),collection:$('syPlayerCollection'),count:$('syPlayerCount'),title:$('syPlayerTitle'),words:$('syPlayerWords'),source:$('syPlayerSource'),stage:$('syPlayerStage'),progress:$('syPlayerProgress'),time:$('syPlayerTime'),previous:$('syPlayerPrev'),next:$('syPlayerNext'),toggle:$('syPlayerToggle'),duration:$('syPlayerDuration'),status:$('syPlayerStatus'),expand:$('syPlayerExpand'),close:$('syPlayerClose'),add:$('syPlayerAdd')};
+  els={heading:$('syPlayerHeading'),collection:$('syPlayerCollection'),count:$('syPlayerCount'),title:$('syPlayerTitle'),ornament:$('syPlayerOrnament'),words:$('syPlayerWords'),source:$('syPlayerSource'),stage:$('syPlayerStage'),progress:$('syPlayerProgress'),time:$('syPlayerTime'),previous:$('syPlayerPrev'),next:$('syPlayerNext'),toggle:$('syPlayerToggle'),duration:$('syPlayerDuration'),status:$('syPlayerStatus'),expand:$('syPlayerExpand'),close:$('syPlayerClose'),add:$('syPlayerAdd')};
   els.previous.addEventListener('click',()=>step(-1));els.next.addEventListener('click',()=>step(1));
   els.toggle.addEventListener('click',()=>playing?pause():begin());
   els.duration.addEventListener('change',changeDuration);

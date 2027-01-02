@@ -1,0 +1,53 @@
+/* The inviting card identity from Samyama's original affirmation reader.
+   This styles the new workspace's card reader and shared player, not its lists. */
+.mj-app .sy-inviting-card {
+ --card-accent:#c69a50;--card-edge:#e3cebc;--card-fill:#fcf7f0;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:0;
+ background:#fffdfa;border:1px solid #e7d9cb;border-radius:18px;box-shadow:0 5px 20px #5e3c2708;
+ min-height:0;padding:16px clamp(15px,2.7vw,35px) 18px;position:relative;overflow-wrap:anywhere;
+}
+.mj-app .sy-inviting-card[data-type=learning]{--card-accent:#9ba887;--card-edge:#d6dfcf;--card-fill:#f5f8f1;background:#fffdfa;border-color:#e2ddcd}
+.mj-app .sy-inviting-card[data-type=affirmations]{--card-accent:#c69a50;--card-edge:#e5cfb8;--card-fill:#fcf7f0;background:#fffdfa;border-color:#e7d9cb}
+.mj-app .sy-inviting-card[data-type=reflections]{--card-accent:#b47d78;--card-edge:#e5cfc9;--card-fill:#fdf5f3;background:#fffdfa;border-color:#e7d9cb}
+.mj-app .sy-inviting-card[data-type=gratitude]{--card-accent:#b6a36c;--card-edge:#ded6b9;--card-fill:#f9f7ed;background:#fffdfa;border-color:#e7d9cb}
+.sy-invite-ornament{display:flex;align-items:center;justify-content:center;gap:13px;color:#a45d45;line-height:1;margin:0 0 9px;height:35px;font:400 34px/1.05 Georgia,"Noto Sans Devanagari",serif}
+.sy-invite-ornament::before,.sy-invite-ornament::after{content:"";width:30px;height:1px;background:linear-gradient(90deg,transparent,#c6a477);opacity:.75}
+.sy-invite-ornament::after{transform:scaleX(-1)}
+.sy-invite-meta{display:flex;align-items:center;justify-content:center;gap:4px 7px;flex-wrap:wrap;margin:0 0 8px;color:#855748;font-size:.7rem;font-weight:700;letter-spacing:.055em;line-height:1.5;text-transform:uppercase}
+.sy-invite-meta .wd-card-label{margin:0;font:inherit;letter-spacing:inherit;color:inherit}
+.sy-invite-source{color:#855748;text-decoration:none;font:inherit}
+.sy-invite-source:hover{text-decoration:underline;text-underline-offset:3px}
+.sy-invite-reading{width:100%;min-width:0}
+.mj-app .sy-inviting-card h2{font:500 italic clamp(1.55rem,2.6vw,2rem)/1.22 var(--serif);letter-spacing:-.025em;margin:0 0 9px;color:var(--ink)}
+.sy-invite-cue{font-size:clamp(.8rem,1.15vw,.93rem);font-weight:600;color:#66534a;line-height:1.5;margin:0 0 13px}
+.sy-invite-frame{width:100%;border:1px solid var(--card-edge);border-top:4px solid var(--card-accent);border-radius:19px;background:var(--card-fill);padding:17px clamp(15px,3vw,31px);display:flex;align-items:center;justify-content:center;min-height:110px;box-shadow:0 2px 8px #72533c05}
+.mj-app .sy-inviting-card .wd-words{font:400 clamp(1.34rem,2.05vw,1.72rem)/1.48 var(--serif);letter-spacing:-.012em;color:var(--ink);margin:0;text-align:center;white-space:pre-wrap;overflow-wrap:anywhere}
+.mj-app .sy-inviting-card[data-type=learning] .wd-words{font-size:clamp(1.12rem,1.75vw,1.38rem);line-height:1.58}
+.mj-app .sy-inviting-card.sy-invite-long .wd-words{font-size:clamp(1.09rem,1.6vw,1.26rem);line-height:1.55}
+.sy-invite-actions{display:flex;flex-wrap:wrap;gap:9px;align-items:center;justify-content:center;margin:13px 0 10px}
+.sy-invite-actions .mj-btn{min-height:41px;padding:9px 14px;font-size:.86rem;white-space:normal}
+.sy-invite-actions .mj-primary{background:#78473c;border-color:#78473c}
+.sy-invite-intention{font:italic 600 clamp(.94rem,1.4vw,1.12rem)/1.35 var(--serif);color:#66534a;margin:0}
+.sy-invite-saved{margin:10px auto 0;max-width:100%;font-size:.78rem;color:var(--muted);line-height:1.4}
+.sy-invite-saved strong{color:var(--navy)}
+.wd-reading .wd-card-nav{margin:11px 0 4px}
+.wd-reading .wd-related{margin-top:12px}
+/* The same quiet frame follows a card into the shared practice player. */
+html body.mj-app .sy-player-stage{background:#fffdfa;border-color:#e5d5c6;border-radius:16px;padding:16px clamp(17px,4vw,45px) 23px;min-height:clamp(250px,41vh,385px)}
+html body.mj-app .sy-player-reading{gap:10px;padding:9px 0 0}
+html body.mj-app .sy-player-ornament{color:#a45d45;font:400 38px/1.05 Georgia,"Noto Sans Devanagari",serif;order:0}
+html body.mj-app #syPlayerSource{order:1;color:#855748!important;text-transform:uppercase;font-size:.75rem!important;font-weight:650;letter-spacing:.045em}
+html body.mj-app #syPlayerTitle{order:2;font:500 italic clamp(1.45rem,2.6vw,2rem)/1.25 Georgia,serif!important;color:#382a25!important}
+html body.mj-app #syPlayerWords{order:3;width:100%;max-width:800px;background:#fcf7f0;border:1px solid #e5cfb8;border-top:4px solid #c69a50;border-radius:20px;padding:clamp(20px,3.2vw,34px) clamp(16px,4vw,44px);font-size:clamp(1.4rem,2.75vw,2.05rem)!important;line-height:1.5!important;box-sizing:border-box}
+html body.mj-app #syPlayerWords.sy-player-long{font-size:clamp(1.12rem,2.05vw,1.55rem)!important;line-height:1.58!important}
+@media(max-width:640px){
+ .mj-app .sy-inviting-card{padding:15px 13px 16px;border-radius:13px}
+ .sy-invite-ornament{height:31px;font-size:30px;margin-bottom:7px}
+ .sy-invite-meta{font-size:.66rem;letter-spacing:.035em}
+ .sy-invite-frame{border-radius:14px;padding:17px 13px;min-height:106px}
+ .sy-invite-cue{font-size:.78rem;margin-bottom:11px}
+ .sy-invite-actions{width:100%;gap:7px;margin:12px 0 9px}
+ .sy-invite-actions .mj-btn{flex:1 1 150px;padding:9px 10px;font-size:.82rem;min-height:40px}
+ html body.mj-app .sy-player-reading{gap:9px}
+ html body.mj-app #syPlayerWords{border-radius:14px}
+}

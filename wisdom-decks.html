@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="en">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#fcf5ea"><title>Wisdom card decks · Samyama</title>
-<link rel="stylesheet" href="my-journey.css?v=3"><link rel="stylesheet" href="samyama-player.css?v=20261230editorial"><link rel="stylesheet" href="wisdom-decks.css?v=2">
+<link rel="stylesheet" href="my-journey.css?v=3"><link rel="stylesheet" href="samyama-player.css?v=20261230editorial"><link rel="stylesheet" href="wisdom-decks.css?v=2"><link rel="stylesheet" href="samyama-contemplative-card.css?v=1">
 <script src="gita-collection.js?v=20261216" defer></script><script src="nourish-data.js?v=20261218" defer></script><script src="scripture-wisdom.js?v=20261221patanjali" defer></script><script src="additional-wisdom.js?v=20261222f" defer></script>
-<script src="samyama-journey-store.js?v=2" defer></script><script src="samyama-wisdom-decks.js?v=2" defer></script><script src="samyama-player.js?v=20261231decks" defer></script><script src="wisdom-decks.js?v=2" defer></script>
+<script src="samyama-journey-store.js?v=2" defer></script><script src="samyama-wisdom-decks.js?v=3" defer></script><script src="samyama-player.js?v=20270101card" defer></script><script src="wisdom-decks.js?v=3" defer></script>
 </head><body class="mj-app">
 <a class="mj-skip" href="#main-content">Skip to content</a>
 <header class="mj-header"><div class="mj-header-inner"><a class="mj-brand" href="index.html"><span class="mj-mark" aria-hidden="true"></span><span>Samyama</span></a><nav class="mj-primary-nav" aria-label="Main navigation"><a href="today.html">Today</a><a href="my-journey.html">My Journey</a><a href="wisdom.html" aria-current="page">Wisdom &amp; Learning</a></nav><a class="mj-about" href="about.html">About</a></div></header>
@@ -20,10 +20,22 @@
   <aside class="wd-list-panel" aria-label="Cards in this deck"><div class="wd-list-head"><h2 id="deckTitle">Cards</h2><span id="cardTotal"></span></div><label class="wd-search"><span aria-hidden="true">⌕</span><input type="search" id="cardSearch" placeholder="Search headings or cards" aria-label="Search cards"></label><div id="cardList" class="wd-list"></div></aside>
   <section class="wd-reading" aria-label="Selected wisdom card">
    <div class="wd-read-toolbar"><span id="cardPosition"></span><button type="button" id="playDeck" class="mj-btn mj-secondary">▶ Play deck</button></div>
-   <article class="wd-card" id="selectedCard" aria-live="polite"><p id="cardLabel" class="wd-card-label"></p><h2 id="cardTitle"></h2><p id="cardText" class="wd-words"></p><p id="cardSource" class="wd-source"></p><a id="sourceLink" class="mj-text-link" href="wisdom.html">Source &amp; context ↗</a></article>
+   <article class="wd-card sy-inviting-card" id="selectedCard">
+    <div class="sy-invite-ornament" aria-hidden="true"><span>ॐ</span></div>
+    <div class="sy-invite-meta"><span id="cardLabel" class="wd-card-label"></span><span aria-hidden="true">·</span><a id="sourceLink" class="sy-invite-source" href="wisdom.html"><span id="cardSource"></span> <span aria-hidden="true">↗</span></a></div>
+    <div class="sy-invite-reading" aria-live="polite" aria-atomic="true">
+     <h2 id="cardTitle"></h2><p id="cardCue" class="sy-invite-cue"></p>
+     <div class="sy-invite-frame"><p id="cardText" class="wd-words"></p></div>
+    </div>
+    <div id="savePanel" class="sy-invite-actions">
+     <button type="button" id="playCard" class="mj-btn mj-primary">▶ Practice in player</button>
+     <button type="button" id="addCard" class="mj-btn mj-secondary">+ Add to My Journey</button>
+    </div>
+    <p id="cardIntention" class="sy-invite-intention"></p>
+    <div id="savedCardStatus" class="sy-invite-saved" hidden><strong id="saveTitle"></strong><p id="saveDescription"></p></div>
+   </article>
    <div id="emptyDeck" class="wd-empty" hidden>No matching cards. Try a different search.</div>
    <div class="wd-card-nav" id="cardNavigation"><button id="prevCard" type="button" class="mj-btn mj-secondary">← Previous</button><button id="nextCard" type="button" class="mj-btn mj-secondary">Next →</button></div>
-   <div id="savePanel" class="wd-save-panel"><div><strong id="saveTitle">Make it part of your journey</strong><p id="saveDescription">Save this card to return to it in your own time.</p></div><button type="button" id="addCard" class="mj-btn mj-primary">+ Add to My Journey</button></div>
    <div id="saveNotice" role="status" class="mj-status"></div>
    <div class="wd-related"><a id="topicGuide" class="mj-text-link" href="wisdom-learning.html" hidden>Topic overview ↗</a><a id="journeyLink" class="mj-text-link" href="my-journey.html">Open My Journey ↗</a><a id="legacyAffirmations" class="mj-text-link" href="affirmations.html#explore" hidden>Existing affirmation collections ↗</a></div>
   </section>
